@@ -1,0 +1,18 @@
+# SSIS local connection and deployment parameters
+Project.params
+**/Project.params
+
+# Visual Studio user-specific files
+.vs/
+*.suo
+*.user
+*.dtproj.user
+
+# Build and deployment output
+bin/
+obj/
+*.ispac
+
+# Operating system files
+.DS_Store
+Thumbs.db
