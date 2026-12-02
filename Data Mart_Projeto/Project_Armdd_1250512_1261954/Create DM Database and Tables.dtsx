@@ -11,37 +11,11 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Create DM Database and Tables"
   DTS:PackageType="5"
-  DTS:VersionBuild="13"
-  DTS:VersionGUID="{1DF382D8-FDF8-40A8-8B73-C7EB91876B00}">
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{52BE1A97-91CF-420E-B936-19EFCA999092}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[(local).Data Mart]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{58FC85FD-C554-4D82-8075-A416C6767C41}"
-      DTS:ObjectName="(local).Data Mart">
-      <DTS:PropertyExpression
-        DTS:Name="InitialCatalog">@[$Project::DataMartDBName]</DTS:PropertyExpression>
-      <DTS:PropertyExpression
-        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=(local);Initial Catalog=MoreRhythm_DataMart;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Create DM Database and Tables-{58FC85FD-C554-4D82-8075-A416C6767C41}(local).MoreRhythm_DataMart;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[(local).master]"
-      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
-      DTS:DTSID="{9C626F8F-40CF-42E3-9EDD-ECE9AE758B59}"
-      DTS:ObjectName="(local).master">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectionString="Data Source=(local);Initial Catalog=master;Integrated Security=True;TrustServerCertificate=True;Application Name=SSIS-Create DM Database and Tables-{9C626F8F-40CF-42E3-9EDD-ECE9AE758B59}(local).master1;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[Create DM Tables]"
       DTS:CreationName="FILE"

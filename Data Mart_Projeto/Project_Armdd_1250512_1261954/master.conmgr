@@ -1,0 +1,10 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="(local).master"
+  DTS:DTSID="{9C626F8F-40CF-42E3-9EDD-ECE9AE758B59}"
+  DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=(local);Initial Catalog=master;Integrated Security=True;TrustServerCertificate=True;Application Name=SSIS-Create DM Database and Tables-{9C626F8F-40CF-42E3-9EDD-ECE9AE758B59}(local).master1;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
