@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-BNFIONE</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAPDAHidBGTES8Zu+d/H+cSAAAAAACAAAAAAAQZgAAAAEAACAAAADqzAsU7w610IxU7H+QWXJKHY8qZFnpg4zH3boy8OGpIAAAAAAOgAAAAAIAACAAAADlco9BemGPshm5kzZbR7/WSYgZUIg5AHPjcaC7pI73KJAAAADq2FKQS6L48GA/FzZJUHVidApqlerJFYcW12DqE/pjRFdH9l0wsgfuXaF+G77ciMrYXKHD9oRold1hP76XByI2MOJt1UUHVaCYpatY31/vse69jb8WQZQFR0McQ+mtOdhpUglXZMsNAAAfFlRxD7s9+lMuAsh2XG5c3drJ+eshuXv/1dSvuuCwvJMh1VZAmjVAAAAAjCh0HH2MXb7KKomlf6rUDpe4bH56cu02qRhevhrvPtHTCy9g9tvhgby8A200n+CoumlaxeT/H0A1+9+lev6hJw==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAPDAHidBGTES8Zu+d/H+cSAAAAAACAAAAAAAQZgAAAAEAACAAAAAc05cz5VyqZpB3Aa27AKuVP16PfaUKxAJ9NyYkozUDZAAAAAAOgAAAAAIAACAAAABYyyuDeDoJcMJsRvqHNiykwp3Mgg8g9qc+8lBuKSkbFJAAAACoh786lnRB69yOoa8njn4pLjLA3AlczXAihzNVtEKuHB1g1ikhZ/nWklmPZL4JzsylbeWdzZ+4k/Sww97KnyNLGaeEsiVwpFxt7pJVd8gkX/AMAQVgNBSzsBoBdGkT9CLBnRCt/4a5QFEl0TtVQJuuSuARQGDhsCPI+l10nizlCjWE3YVEPWQfO99gCtXtOwBAAAAA0HHm/FetEKH5pwvLG829pXyCwp5tVGt2ULh49JsG4y0gq8O6I1sZS9qjpCirMFq9SARSR3ixmGNieSRyuIsJOQ==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -35,6 +35,7 @@
           <SSIS:Package SSIS:Name="Create SA Database and Tables.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Load Date Dimension.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Load Business Dimensions.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="Load Staging Area.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="master.conmgr" />
@@ -1091,6 +1092,23 @@
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionGUID">{B6636BE7-3897-4EB3-B78E-19AE3BAE728A}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="Load Staging Area.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{004C1FE3-33D6-44EE-AD05-E581E42DF6F9}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">Load Staging Area</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">5</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{42A4561F-F889-4A52-921F-A8880934BA95}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
