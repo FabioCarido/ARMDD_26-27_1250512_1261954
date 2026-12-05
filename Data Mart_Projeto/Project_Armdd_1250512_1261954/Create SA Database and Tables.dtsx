@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="12"
-  DTS:VersionGUID="{45273F39-C6DA-4E63-BC99-A286CF2CBCC3}">
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{F410A8F8-DAB8-4642-97A3-74A08DD6C015}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -82,7 +82,7 @@
         <DTS:ObjectData>
           <ForEachFileEnumeratorProperties>
             <FEFEProperty
-              Folder="D:\semestre1isep\Armazém de Dados\projeto\BD\ARMDD_26-27_1250512_1261954\Data Mart_Projeto\SQL Scripts\Staging Area" />
+              Folder="C:\Users\fabio\Documents\isep\Engenharia de Dados\ARMDD\ARMDD_26-27_1250512_1261954\Data Mart_Projeto\SQL Scripts\Staging Area" />
             <FEFEProperty
               FileSpec="*.sql" />
             <FEFEProperty
@@ -153,12 +153,12 @@
         <NodeLayout
           Size="160.8,41.6"
           Id="Package\Foreach SA Create Table Script\Execute SA Script"
-          TopLeft="124.971429547607,6.39999972651998" />
+          TopLeft="51.400000819564,17.1058820700771" />
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
-          PanelSize="292,103.2"
-          Size="292,146.4"
+          PanelSize="292,113.6"
+          Size="292,156.8"
           Id="Package\Foreach SA Create Table Script"
           TopLeft="333.571429281515,262.294117417148" />
         <EdgeLayout
@@ -167,9 +167,9 @@
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="74.5714286535366,79.9882351875409"
+              EndConnector="74.571428653537,79.9882351875411"
               Start="0,0"
-              End="74.5714286535366,72.4882351875409">
+              End="74.571428653537,72.4882351875411">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
@@ -180,13 +180,13 @@
                     Point2="0,39.9941175937705"
                     Point3="4,39.9941175937705" />
                   <mssgle:LineSegment
-                    End="70.5714286535366,39.9941175937705" />
+                    End="70.571428653537,39.9941175937705" />
                   <mssgle:CubicBezierSegment
-                    Point1="70.5714286535366,39.9941175937705"
-                    Point2="74.5714286535366,39.9941175937705"
-                    Point3="74.5714286535366,43.9941175937705" />
+                    Point1="70.571428653537,39.9941175937705"
+                    Point2="74.571428653537,39.9941175937705"
+                    Point3="74.571428653537,43.9941175937705" />
                   <mssgle:LineSegment
-                    End="74.5714286535366,72.4882351875409" />
+                    End="74.571428653537,72.4882351875411" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

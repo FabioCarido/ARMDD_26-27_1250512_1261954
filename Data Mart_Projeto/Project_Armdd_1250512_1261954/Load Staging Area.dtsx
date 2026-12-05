@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Load Staging Area"
   DTS:PackageType="5"
-  DTS:VersionBuild="24"
-  DTS:VersionGUID="{6E84A712-D41C-449E-ABC2-7E7EE4F0F9D3}">
+  DTS:VersionBuild="25"
+  DTS:VersionGUID="{21B8550A-FCC4-426C-B9C7-1648FFBE472E}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -36,6 +36,7 @@
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
+              localeId="2057"
               name="OLE DB Destination"
               usesDispositions="true"
               version="4">
@@ -5921,9 +5922,73 @@ FROM dbo.zones;</property>
           Id="Package\Carregar categories"
           TopLeft="26.4285714848314,87.1764705118213" />
         <NodeLayout
+          Size="183.2,41.6"
+          Id="Package\Carregar Customers"
+          TopLeft="30.7142857796683,261.529411535465" />
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\Carregar employees"
+          TopLeft="39.2857143693433,429.764705505648" />
+        <NodeLayout
+          Size="158.4,41.6"
+          Id="Package\Carregar families"
+          TopLeft="60.0000001277242,607.799999555595" />
+        <NodeLayout
+          Size="160,41.6"
+          Id="Package\Carregar invoices"
+          TopLeft="67.1428572857866,755.576470124392" />
+        <NodeLayout
+          Size="202.4,41.6"
+          Id="Package\Carregar invoices_lines"
+          TopLeft="81.4285716019115,888.858823105115" />
+        <NodeLayout
+          Size="163.2,41.6"
+          Id="Package\Carregar products"
+          TopLeft="125.000000266092,1056.30588188776" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\Carregar suplliers"
+          TopLeft="117.142857392224,1214.83529377647" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Carregar zones"
+          TopLeft="115.000000244805,1364.52941127338" />
+        <NodeLayout
           Size="177.6,41.6"
           Id="Package\Limpar categories SA"
           TopLeft="28.5714286322497,19.1176470420662" />
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\Limpar customers SA"
+          TopLeft="31.4285714954747,175.117646905326" />
+        <NodeLayout
+          Size="182.4,41.6"
+          Id="Package\Limpar employees SA"
+          TopLeft="37.1428572219245,343.352940875508" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Limpar families SA"
+          TopLeft="50.7142858222431,513.294117200643" />
+        <NodeLayout
+          Size="221.6,41.6"
+          Id="Package\Limpar invoice_lines SA"
+          TopLeft="65.000000138368,823.388234902666" />
+        <NodeLayout
+          Size="166.4,41.6"
+          Id="Package\Limpar invoices SA"
+          TopLeft="72.8571430122366,675.59999956699" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Limpar products SA"
+          TopLeft="105.000000223517,974.023528964008" />
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\Limpar suplliers SA"
+          TopLeft="125.714285981898,1132.8117642655" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\Limpar zones SA"
+          TopLeft="110.000000234161,1294.27058779223" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="114.500000058541,60.7176470420662">
@@ -5946,14 +6011,6 @@ FROM dbo.zones;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="177.6,41.6"
-          Id="Package\Limpar customers SA"
-          TopLeft="31.4285714954747,175.117646905326" />
-        <NodeLayout
-          Size="183.2,41.6"
-          Id="Package\Carregar Customers"
-          TopLeft="30.7142857796683,261.529411535465" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
           TopLeft="111.628571484831,128.776470511821">
@@ -5989,6 +6046,196 @@ FROM dbo.zones;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 10]"
+          TopLeft="179.21428587014,864.988234902666">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,23.8705882024498"
+              Start="0,0"
+              End="0,16.3705882024498">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.3705882024498" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 11]"
+          TopLeft="186.414285912714,930.458823105115">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.5647058588926"
+              Start="0,0"
+              End="0,36.0647058588926">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.0647058588926" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 12]"
+          TopLeft="190.200000223517,1015.62352896401">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="16.4000000425747,40.682352923749"
+              Start="0,0"
+              End="16.4000000425747,33.182352923749">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.3411764618745" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.3411764618745"
+                    Point2="0,20.3411764618745"
+                    Point3="4,20.3411764618745" />
+                  <mssgle:LineSegment
+                    End="12.4000000425747,20.3411764618745" />
+                  <mssgle:CubicBezierSegment
+                    Point1="12.4000000425747,20.3411764618745"
+                    Point2="16.4000000425747,20.3411764618745"
+                    Point3="16.4000000425747,24.3411764618745" />
+                  <mssgle:LineSegment
+                    End="16.4000000425747,33.182352923749" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 13]"
+          TopLeft="208.957143123995,1097.90588188776">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.905882377742"
+              Start="0,0"
+              End="0,27.405882377742">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.405882377742" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 14]"
+          TopLeft="211.314285981898,1174.4117642655">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-12.1714285896749,40.4235295109679"
+              Start="0,0"
+              End="-12.1714285896749,32.9235295109679">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.211764755484" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.211764755484"
+                    Point2="0,20.211764755484"
+                    Point3="-4,20.211764755484" />
+                  <mssgle:LineSegment
+                    End="-8.17142858967486,20.211764755484" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-8.17142858967486,20.211764755484"
+                    Point2="-12.1714285896749,20.211764755484"
+                    Point3="-12.1714285896749,24.211764755484" />
+                  <mssgle:LineSegment
+                    End="-12.1714285896749,32.9235295109679" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 15]"
+          TopLeft="197.542857392224,1256.43529377647">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-9.54285715806239,37.8352940157629"
+              Start="0,0"
+              End="-9.54285715806239,30.3352940157629">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.9176470078814" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.9176470078814"
+                    Point2="0,18.9176470078814"
+                    Point3="-4,18.9176470078814" />
+                  <mssgle:LineSegment
+                    End="-5.54285715806239,18.9176470078814" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-5.54285715806239,18.9176470078814"
+                    Point2="-9.54285715806239,18.9176470078814"
+                    Point3="-9.54285715806239,22.9176470078814" />
+                  <mssgle:LineSegment
+                    End="-9.54285715806239,30.3352940157629" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 16]"
+          TopLeft="188.900000239483,1335.87058779223">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28.6588234811504"
+              Start="0,0"
+              End="0,21.1588234811504">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.1588234811504" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
           TopLeft="121.271428637571,216.717646905326">
           <EdgeLayout.Curve>
@@ -6010,14 +6257,6 @@ FROM dbo.zones;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="182.4,41.6"
-          Id="Package\Limpar employees SA"
-          TopLeft="37.1428572219245,343.352940875508" />
-        <NodeLayout
-          Size="176.8,41.6"
-          Id="Package\Carregar employees"
-          TopLeft="39.2857143693433,429.764705505648" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
           TopLeft="125.328571500796,303.129411535465">
@@ -6062,14 +6301,6 @@ FROM dbo.zones;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="164.8,41.6"
-          Id="Package\Limpar families SA"
-          TopLeft="50.7142858222431,513.294117200643" />
-        <NodeLayout
-          Size="158.4,41.6"
-          Id="Package\Carregar families"
-          TopLeft="60.0000001277242,607.799999555595" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
           TopLeft="130.400000095793,471.364705505648">
@@ -6114,14 +6345,6 @@ FROM dbo.zones;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="166.4,41.6"
-          Id="Package\Limpar invoices SA"
-          TopLeft="72.8571430122366,675.59999956699" />
-        <NodeLayout
-          Size="160,41.6"
-          Id="Package\Carregar invoices"
-          TopLeft="67.1428572857866,755.576470124392" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 7]"
           TopLeft="139.200000127724,649.399999555595">
@@ -6190,14 +6413,6 @@ FROM dbo.zones;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="221.6,41.6"
-          Id="Package\Limpar invoice_lines SA"
-          TopLeft="65.000000138368,823.388234902666" />
-        <NodeLayout
-          Size="202.4,41.6"
-          Id="Package\Carregar invoices_lines"
-          TopLeft="81.4285716019115,888.858823105115" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 9]"
           TopLeft="147.142857285787,797.176470124392">
@@ -6224,220 +6439,6 @@ FROM dbo.zones;</property>
                     Point3="28.6571428525814,17.105882389137" />
                   <mssgle:LineSegment
                     End="28.6571428525814,18.711764778274" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 10]"
-          TopLeft="179.21428587014,864.988234902666">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,23.8705882024498"
-              Start="0,0"
-              End="0,16.3705882024498">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.3705882024498" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\Limpar products SA"
-          TopLeft="105.000000223517,974.023528964008" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 11]"
-          TopLeft="186.414285912714,930.458823105115">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,43.5647058588926"
-              Start="0,0"
-              End="0,36.0647058588926">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,36.0647058588926" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="163.2,41.6"
-          Id="Package\Carregar products"
-          TopLeft="125.000000266092,1056.30588188776" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 12]"
-          TopLeft="190.200000223517,1015.62352896401">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="16.4000000425747,40.682352923749"
-              Start="0,0"
-              End="16.4000000425747,33.182352923749">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.3411764618745" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.3411764618745"
-                    Point2="0,20.3411764618745"
-                    Point3="4,20.3411764618745" />
-                  <mssgle:LineSegment
-                    End="12.4000000425747,20.3411764618745" />
-                  <mssgle:CubicBezierSegment
-                    Point1="12.4000000425747,20.3411764618745"
-                    Point2="16.4000000425747,20.3411764618745"
-                    Point3="16.4000000425747,24.3411764618745" />
-                  <mssgle:LineSegment
-                    End="16.4000000425747,33.182352923749" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="167.2,41.6"
-          Id="Package\Limpar suplliers SA"
-          TopLeft="125.714285981898,1132.8117642655" />
-        <NodeLayout
-          Size="160.8,41.6"
-          Id="Package\Carregar suplliers"
-          TopLeft="117.142857392224,1214.83529377647" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 13]"
-          TopLeft="208.957143123995,1097.90588188776">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,34.905882377742"
-              Start="0,0"
-              End="0,27.405882377742">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,27.405882377742" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 14]"
-          TopLeft="211.314285981898,1174.4117642655">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-12.1714285896749,40.4235295109679"
-              Start="0,0"
-              End="-12.1714285896749,32.9235295109679">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.211764755484" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.211764755484"
-                    Point2="0,20.211764755484"
-                    Point3="-4,20.211764755484" />
-                  <mssgle:LineSegment
-                    End="-8.17142858967486,20.211764755484" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-8.17142858967486,20.211764755484"
-                    Point2="-12.1714285896749,20.211764755484"
-                    Point3="-12.1714285896749,24.211764755484" />
-                  <mssgle:LineSegment
-                    End="-12.1714285896749,32.9235295109679" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\Carregar zones"
-          TopLeft="115.000000244805,1364.52941127338" />
-        <NodeLayout
-          Size="156,41.6"
-          Id="Package\Limpar zones SA"
-          TopLeft="110.000000234161,1294.27058779223" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 15]"
-          TopLeft="197.542857392224,1256.43529377647">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-9.54285715806239,37.8352940157629"
-              Start="0,0"
-              End="-9.54285715806239,30.3352940157629">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,14.9176470078814" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,14.9176470078814"
-                    Point2="0,18.9176470078814"
-                    Point3="-4,18.9176470078814" />
-                  <mssgle:LineSegment
-                    End="-5.54285715806239,18.9176470078814" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-5.54285715806239,18.9176470078814"
-                    Point2="-9.54285715806239,18.9176470078814"
-                    Point3="-9.54285715806239,22.9176470078814" />
-                  <mssgle:LineSegment
-                    End="-9.54285715806239,30.3352940157629" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 16]"
-          TopLeft="188.900000239483,1335.87058779223">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,28.6588234811504"
-              Start="0,0"
-              End="0,21.1588234811504">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,21.1588234811504" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6500,14 +6501,6 @@ FROM dbo.zones;</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Carregar categories\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Carregar categories\OLE DB Destination">
     <Properties>
       <Property>
@@ -6520,11 +6513,19 @@ FROM dbo.zones;</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar categories\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Carregar Customers">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\Carregar Customers\OLE DB Source"
@@ -6564,20 +6565,14 @@ FROM dbo.zones;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar Customers\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Carregar Customers\OLE DB Destination">
     <Properties>
@@ -6588,6 +6583,14 @@ FROM dbo.zones;</property>
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Customers\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -6642,14 +6645,6 @@ FROM dbo.zones;</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Carregar employees\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Carregar employees\OLE DB Destination">
     <Properties>
       <Property>
@@ -6662,11 +6657,19 @@ FROM dbo.zones;</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar employees\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Carregar families">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\Carregar families\OLE DB Source"
@@ -6706,20 +6709,14 @@ FROM dbo.zones;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar families\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Carregar families\OLE DB Destination">
     <Properties>
@@ -6733,19 +6730,27 @@ FROM dbo.zones;</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar families\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Carregar invoices">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\Carregar invoices\OLE DB Source"
-          TopLeft="239.999996423721,76.9999988526106" />
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="170.4,41.6"
           Id="Package\Carregar invoices\OLE DB Destination"
           TopLeft="328.999995097518,236.999996468425" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Carregar invoices\OLE DB Source"
+          TopLeft="239.999996423721,76.9999988526106" />
         <EdgeLayout
           Id="Package\Carregar invoices.Paths[OLE DB Source Output]"
           TopLeft="314.799996423721,118.599998852611">
@@ -6777,20 +6782,14 @@ FROM dbo.zones;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar invoices\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Carregar invoices\OLE DB Destination">
     <Properties>
@@ -6804,11 +6803,19 @@ FROM dbo.zones;</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar invoices\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Carregar invoices_lines">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\Carregar invoices_lines\OLE DB Source"
@@ -6848,20 +6855,14 @@ FROM dbo.zones;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar invoices_lines\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Carregar invoices_lines\OLE DB Destination">
     <Properties>
@@ -6875,19 +6876,27 @@ FROM dbo.zones;</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar invoices_lines\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Carregar products">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\Carregar products\OLE DB Source"
-          TopLeft="168.999997481704,110.999998345971" />
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="170.4,41.6"
           Id="Package\Carregar products\OLE DB Destination"
           TopLeft="208.999996885657,241.999996393919" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Carregar products\OLE DB Source"
+          TopLeft="168.999997481704,110.999998345971" />
         <EdgeLayout
           Id="Package\Carregar products.Paths[OLE DB Source Output]"
           TopLeft="243.799997481704,152.599998345971">
@@ -6919,20 +6928,14 @@ FROM dbo.zones;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar products\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Carregar products\OLE DB Destination">
     <Properties>
@@ -6946,19 +6949,27 @@ FROM dbo.zones;</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar products\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Carregar suplliers">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\Carregar suplliers\OLE DB Source"
-          TopLeft="232.999996528029,70.9999989420176" />
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="170.4,41.6"
           Id="Package\Carregar suplliers\OLE DB Destination"
           TopLeft="293.999995619059,202.999996975064" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Carregar suplliers\OLE DB Source"
+          TopLeft="232.999996528029,70.9999989420176" />
         <EdgeLayout
           Id="Package\Carregar suplliers.Paths[OLE DB Source Output]"
           TopLeft="307.79999652803,112.599998942018">
@@ -6990,20 +7001,14 @@ FROM dbo.zones;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar suplliers\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Carregar suplliers\OLE DB Destination">
     <Properties>
@@ -7017,11 +7022,19 @@ FROM dbo.zones;</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar suplliers\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Carregar zones">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\Carregar zones\OLE DB Source"
@@ -7061,20 +7074,14 @@ FROM dbo.zones;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar zones\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Carregar zones\OLE DB Destination">
     <Properties>
@@ -7085,6 +7092,14 @@ FROM dbo.zones;</property>
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar zones\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
