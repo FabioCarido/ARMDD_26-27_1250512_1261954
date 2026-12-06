@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Load Staging Area"
   DTS:PackageType="5"
-  DTS:VersionBuild="51"
-  DTS:VersionGUID="{18BA0BA9-5E2A-4498-8C59-A22DE9DD733E}">
+  DTS:VersionBuild="59"
+  DTS:VersionGUID="{0F2E2FCA-E99A-448B-9935-7ED33844BD60}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -5940,7 +5940,7 @@ FROM dbo.zones;</property>
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
               SQLTask:Connection="{D6C48AB8-055B-4E6E-9CB4-CC5B557AD2EE}"
-              SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.customers_prepared;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.customers_prepared;&#xA;&#xA;TRUNCATE TABLE dbo.customers_dqp;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
           </DTS:ObjectData>
         </DTS:Executable>
         <DTS:Executable
@@ -5957,6 +5957,458 @@ FROM dbo.zones;</property>
             <pipeline
               version="1">
               <components>
+                <component
+                  refId="Package\SA Preparation\Prepare clients\Add missing name DQP"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Add missing name DQP"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SA Preparation\Prepare clients\Add missing name DQP.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SA Preparation\Prepare clients\Add missing name DQP.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\SA Preparation\Prepare clients\Add missing name DQP.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SA Preparation\Prepare clients\Add missing name DQP.Outputs[Derived Column Output].Columns[DQP]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="100"
+                          lineageId="Package\SA Preparation\Prepare clients\Add missing name DQP.Outputs[Derived Column Output].Columns[DQP]"
+                          name="DQP"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">(DT_STR,100,1252)"CUST_NAME_MISSING: Client with no name"</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">(DT_STR,100,1252)"CUST_NAME_MISSING: Client with no name"</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SA Preparation\Prepare clients\Add missing name DQP.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\SA Preparation\Prepare clients\Add missing name DQP.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SA Preparation\Prepare clients\Add missing name DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SA Preparation\Prepare clients\Add missing name DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SA Preparation\Prepare clients\Add missing name DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SA Preparation\Prepare clients\Add missing name DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SA Preparation\Prepare clients\Customers DPQ"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Customers DPQ"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[customers_dqp]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">true</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SA Preparation\Prepare clients\Customers DPQ.Connections[OleDbConnection]"
+                      connectionManagerID="{D6C48AB8-055B-4E6E-9CB4-CC5B557AD2EE}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[number]"
+                          cachedDataType="numeric"
+                          cachedName="number"
+                          cachedPrecision="10"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[number]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[name]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="55"
+                          cachedName="name"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[name]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[taxpayer_number]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="taxpayer_number"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[taxpayer_number]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[phone]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="60"
+                          cachedName="phone"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[phone]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[phone]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[mobile]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="45"
+                          cachedName="mobile"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[mobile]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[mobile]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[contact]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="30"
+                          cachedName="contact"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[contact]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[contact]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[email]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="45"
+                          cachedName="email"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[email]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[email]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[address]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="55"
+                          cachedName="address"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[address]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[address]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[clity]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="43"
+                          cachedName="clity"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[clity]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[clity]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[zip_code]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="45"
+                          cachedName="zip_code"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[zip_code]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[zip_code]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[zone]"
+                          cachedDataType="numeric"
+                          cachedName="zone"
+                          cachedPrecision="5"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[zone]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[type]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="type"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[type]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[seller]"
+                          cachedDataType="numeric"
+                          cachedName="seller"
+                          cachedPrecision="4"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[seller]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[seller]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[days_pay_invoices]"
+                          cachedDataType="numeric"
+                          cachedName="days_pay_invoices"
+                          cachedPrecision="3"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[days_pay_invoices]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[days_pay_invoices]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[BBAN]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="28"
+                          cachedName="BBAN"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[BBAN]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[BBAN]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[segment]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="25"
+                          cachedName="segment"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[segment]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[segment]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[create_date]"
+                          cachedDataType="dbDate"
+                          cachedName="create_date"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[create_date]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[create_time]"
+                          cachedDataType="dbTime2"
+                          cachedName="create_time"
+                          cachedScale="7"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[create_time]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                          cachedDataType="dbDate"
+                          cachedName="last_update_date"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                          cachedDataType="dbTime2"
+                          cachedName="last_update_time"
+                          cachedScale="7"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].Columns[DQP]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="100"
+                          cachedName="DQP"
+                          externalMetadataColumnId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[DQP]"
+                          lineageId="Package\SA Preparation\Prepare clients\Add missing name DQP.Outputs[Derived Column Output].Columns[DQP]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                          dataType="numeric"
+                          name="number"
+                          precision="10" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                          codePage="1252"
+                          dataType="str"
+                          length="55"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          name="taxpayer_number" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[phone]"
+                          codePage="1252"
+                          dataType="str"
+                          length="60"
+                          name="phone" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[mobile]"
+                          codePage="1252"
+                          dataType="str"
+                          length="45"
+                          name="mobile" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[contact]"
+                          codePage="1252"
+                          dataType="str"
+                          length="30"
+                          name="contact" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[email]"
+                          codePage="1252"
+                          dataType="str"
+                          length="45"
+                          name="email" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[address]"
+                          codePage="1252"
+                          dataType="str"
+                          length="55"
+                          name="address" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[clity]"
+                          codePage="1252"
+                          dataType="str"
+                          length="43"
+                          name="clity" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[zip_code]"
+                          codePage="1252"
+                          dataType="str"
+                          length="45"
+                          name="zip_code" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                          dataType="numeric"
+                          name="zone"
+                          precision="5" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          name="type" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[seller]"
+                          dataType="numeric"
+                          name="seller"
+                          precision="4" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[days_pay_invoices]"
+                          dataType="numeric"
+                          name="days_pay_invoices"
+                          precision="3" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[BBAN]"
+                          codePage="1252"
+                          dataType="str"
+                          length="28"
+                          name="BBAN" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[segment]"
+                          codePage="1252"
+                          dataType="str"
+                          length="25"
+                          name="segment" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          name="create_time"
+                          scale="7" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          name="last_update_time"
+                          scale="7" />
+                        <externalMetadataColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input].ExternalColumns[DQP]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="DQP" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SA Preparation\Prepare clients\Customers DPQ.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers DPQ.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SA Preparation\Prepare clients\Customers DPQ.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers DPQ.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
                 <component
                   refId="Package\SA Preparation\Prepare clients\Customers Prepared"
                   componentClassID="Microsoft.OLEDBDestination"
@@ -6329,7 +6781,24 @@ FROM dbo.zones;</property>
                       dataType="System.String"
                       description="The SQL command to be executed."
                       name="SqlCommand"
-                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    c.[number], t.[name], c.taxpayer_number,
+    c.phone, c.mobile, c.contact, c.email, c.[address],
+    c.clity, c.zip_code, c.[zone], c.[type], c.seller,
+    c.days_pay_invoices, c.BBAN, c.segment,
+    c.create_date, c.create_time,
+    c.last_update_date, c.last_update_time
+FROM (
+    SELECT TOP (1) *
+    FROM dbo.customers
+    ORDER BY [number]
+) AS c
+CROSS JOIN (VALUES
+    (CAST(NULL AS varchar(55))),
+    (CAST('' AS varchar(55))),
+    (CAST('   ' AS varchar(55))),
+    (CAST('Cliente teste' AS varchar(55)))
+) AS t([name]);</property>
                     <property
                       dataType="System.String"
                       description="The variable that contains the SQL command to be executed."
@@ -9521,6 +9990,97 @@ where [refTable].[code] = ?</property>
                   </outputs>
                 </component>
                 <component
+                  refId="Package\SA Preparation\Prepare clients\Valid customer name"
+                  componentClassID="Microsoft.ConditionalSplit"
+                  contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+                  name="Valid customer name"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SA Preparation\Prepare clients\Valid customer name.Inputs[Conditional Split Input]"
+                      description="Input to the Conditional Split Transformation"
+                      name="Conditional Split Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SA Preparation\Prepare clients\Valid customer name.Inputs[Conditional Split Input].Columns[name]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="55"
+                          cachedName="name"
+                          lineageId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[name]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SA Preparation\Prepare clients\Valid customer name.Outputs[Valid]"
+                      description="Output 1 of the Conditional Split Transformation"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      exclusionGroup="1"
+                      name="Valid"
+                      synchronousInputId="Package\SA Preparation\Prepare clients\Valid customer name.Inputs[Conditional Split Input]"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                          name="Expression">[ISNULL](#{Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[name]}) ?  FALSE  : [LEN]([TRIM](#{Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output].Columns[name]})) &gt; 0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Specifies the friendly version of the expression. This expression version uses column names."
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(name) ?  FALSE  : LEN(TRIM(name)) &gt; 0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                          name="EvaluationOrder">0</property>
+                      </properties>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SA Preparation\Prepare clients\Valid customer name.Outputs[Invalid]"
+                      description="Default Output of the Conditional Split Transformation"
+                      exclusionGroup="1"
+                      name="Invalid"
+                      synchronousInputId="Package\SA Preparation\Prepare clients\Valid customer name.Inputs[Conditional Split Input]">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          name="IsDefaultOut">true</property>
+                      </properties>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SA Preparation\Prepare clients\Valid customer name.Outputs[Conditional Split Error Output]"
+                      description="Error Output of the Conditional Split Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Conditional Split Error Output"
+                      synchronousInputId="Package\SA Preparation\Prepare clients\Valid customer name.Inputs[Conditional Split Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SA Preparation\Prepare clients\Valid customer name.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SA Preparation\Prepare clients\Valid customer name.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SA Preparation\Prepare clients\Valid customer name.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SA Preparation\Prepare clients\Valid customer name.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
                   refId="Package\SA Preparation\Prepare clients\Zone no Match"
                   componentClassID="Microsoft.DerivedColumn"
                   contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
@@ -9623,6 +10183,16 @@ where [refTable].[code] = ?</property>
                   name="Derived Column Output"
                   startId="Package\SA Preparation\Prepare clients\Split Postal.Outputs[Derived Column Output]" />
                 <path
+                  refId="Package\SA Preparation\Prepare clients.Paths[Derived Column Output5]"
+                  endId="Package\SA Preparation\Prepare clients\Customers DPQ.Inputs[OLE DB Destination Input]"
+                  name="Derived Column Output"
+                  startId="Package\SA Preparation\Prepare clients\Add missing name DQP.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\SA Preparation\Prepare clients.Paths[Invalid]"
+                  endId="Package\SA Preparation\Prepare clients\Add missing name DQP.Inputs[Derived Column Input]"
+                  name="Invalid"
+                  startId="Package\SA Preparation\Prepare clients\Valid customer name.Outputs[Invalid]" />
+                <path
                   refId="Package\SA Preparation\Prepare clients.Paths[Lookup Match Output]"
                   endId="Package\SA Preparation\Prepare clients\Union zones.Inputs[Union All Input 2]"
                   name="Lookup Match Output"
@@ -9644,7 +10214,7 @@ where [refTable].[code] = ?</property>
                   startId="Package\SA Preparation\Prepare clients\Lookup seller.Outputs[Lookup No Match Output]" />
                 <path
                   refId="Package\SA Preparation\Prepare clients.Paths[OLE DB Source Output]"
-                  endId="Package\SA Preparation\Prepare clients\Normalize text.Inputs[Derived Column Input]"
+                  endId="Package\SA Preparation\Prepare clients\Valid customer name.Inputs[Conditional Split Input]"
                   name="OLE DB Source Output"
                   startId="Package\SA Preparation\Prepare clients\Customers SA.Outputs[OLE DB Source Output]" />
                 <path
@@ -9657,6 +10227,11 @@ where [refTable].[code] = ?</property>
                   endId="Package\SA Preparation\Prepare clients\Postal text.Inputs[Derived Column Input]"
                   name="Union All Output 1"
                   startId="Package\SA Preparation\Prepare clients\Union sellers.Outputs[Union All Output 1]" />
+                <path
+                  refId="Package\SA Preparation\Prepare clients.Paths[Valid]"
+                  endId="Package\SA Preparation\Prepare clients\Normalize text.Inputs[Derived Column Input]"
+                  name="Valid"
+                  startId="Package\SA Preparation\Prepare clients\Valid customer name.Outputs[Valid]" />
               </paths>
             </pipeline>
           </DTS:ObjectData>
@@ -10323,7 +10898,7 @@ where [refTable].[code] = ?</property>
     design-time-name="Package\SA Extraction\Carregar categories">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\SA Extraction\Carregar categories\OLE DB Source"
@@ -10363,7 +10938,9 @@ where [refTable].[code] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -10467,7 +11044,7 @@ where [refTable].[code] = ?</property>
     design-time-name="Package\SA Extraction\Carregar employees">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\SA Extraction\Carregar employees\OLE DB Source"
@@ -10507,7 +11084,9 @@ where [refTable].[code] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -10980,7 +11559,7 @@ where [refTable].[code] = ?</property>
         <NodeLayout
           Size="144,41.6"
           Id="Package\SA Preparation\Prepare clients\Customers SA"
-          TopLeft="170.000000361885,42.0588234925456" />
+          TopLeft="220.89285761308,9.5588235210331" />
         <NodeLayout
           Size="173.6,41.6"
           Id="Package\SA Preparation\Prepare clients\Customers Prepared"
@@ -10988,71 +11567,37 @@ where [refTable].[code] = ?</property>
         <NodeLayout
           Size="146.4,41.6"
           Id="Package\SA Preparation\Prepare clients\Normalize text"
-          TopLeft="159.285714624792,113.941176370714" />
-        <EdgeLayout
-          Id="Package\SA Preparation\Prepare clients.Paths[OLE DB Source Output]"
-          TopLeft="242.000000361885,83.6588234925456">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-9.51428573709359,30.2823528781688"
-              Start="0,0"
-              End="-9.51428573709359,22.7823528781688">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,11.1411764390844" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,11.1411764390844"
-                    Point2="0,15.1411764390844"
-                    Point3="-4,15.1411764390844" />
-                  <mssgle:LineSegment
-                    End="-5.51428573709359,15.1411764390844" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-5.51428573709359,15.1411764390844"
-                    Point2="-9.51428573709359,15.1411764390844"
-                    Point3="-9.51428573709359,19.1411764390844" />
-                  <mssgle:LineSegment
-                    End="-9.51428573709359,22.7823528781688" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          TopLeft="470.892858145264,105.338235201785" />
         <NodeLayout
           Size="137.6,41.6"
           Id="Package\SA Preparation\Prepare clients\Lookup zone"
-          TopLeft="147.857143171892,194.235293947392" />
+          TopLeft="148.75000031665,219.088235102078" />
         <EdgeLayout
           Id="Package\SA Preparation\Prepare clients.Paths[Derived Column Output]"
-          TopLeft="232.485714624792,155.541176370714">
+          TopLeft="544.092858145264,146.938235201785">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-15.8285714528999,38.6941175766779"
+              EndConnector="-326.542857828615,72.1499999002937"
               Start="0,0"
-              End="-15.8285714528999,31.1941175766779">
+              End="-326.542857828615,64.6499999002937">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,15.3470587883389" />
+                    End="0,32.0749999501469" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,15.3470587883389"
-                    Point2="0,19.3470587883389"
-                    Point3="-4,19.3470587883389" />
+                    Point1="0,32.0749999501469"
+                    Point2="0,36.0749999501469"
+                    Point3="-4,36.0749999501469" />
                   <mssgle:LineSegment
-                    End="-11.8285714528999,19.3470587883389" />
+                    End="-322.542857828615,36.0749999501469" />
                   <mssgle:CubicBezierSegment
-                    Point1="-11.8285714528999,19.3470587883389"
-                    Point2="-15.8285714528999,19.3470587883389"
-                    Point3="-15.8285714528999,23.3470587883389" />
+                    Point1="-322.542857828615,36.0749999501469"
+                    Point2="-326.542857828615,36.0749999501469"
+                    Point3="-326.542857828615,40.0749999501469" />
                   <mssgle:LineSegment
-                    End="-15.8285714528999,31.1941175766779" />
+                    End="-326.542857828615,64.6499999002937" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -11071,25 +11616,37 @@ where [refTable].[code] = ?</property>
           TopLeft="435.714286641807,192.705882184027" />
         <EdgeLayout
           Id="Package\SA Preparation\Prepare clients.Paths[Lookup No Match Output]"
-          TopLeft="285.457143171892,214.27058806571">
+          TopLeft="286.35000031665,239.888235102078">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="150.257143469915,0"
+              EndConnector="149.364286325157,-26.3823529180514"
               Start="0,0"
-              End="142.757143469915,0">
+              End="141.864286325157,-26.3823529180514">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="142.757143469915,0" />
+                    End="70.6821431625786,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="70.6821431625786,0"
+                    Point2="74.6821431625786,0"
+                    Point3="74.6821431625786,-4" />
+                  <mssgle:LineSegment
+                    End="74.6821431625786,-22.3823529180514" />
+                  <mssgle:CubicBezierSegment
+                    Point1="74.6821431625786,-22.3823529180514"
+                    Point2="74.6821431625786,-26.3823529180514"
+                    Point3="78.6821431625786,-26.3823529180514" />
+                  <mssgle:LineSegment
+                    End="141.864286325157,-26.3823529180514" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="15.5721850162075,5,111.6127734375,11.609375"
+              BoundingBox="18.8757564438286,1,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -11167,37 +11724,37 @@ where [refTable].[code] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\SA Preparation\Prepare clients.Paths[Lookup Match Output]"
-          TopLeft="216.657143171892,235.835293947392">
+          TopLeft="217.55000031665,260.688235102078">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="125.009524122752,66.9882351989358"
+              EndConnector="124.116666977995,42.1352940442498"
               Start="0,0"
-              End="125.009524122752,59.4882351989358">
+              End="124.116666977995,34.6352940442498">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,35.7255813389038" />
+                    End="0,20.9872092587993" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,35.7255813389038"
-                    Point2="0,39.7255813389038"
-                    Point3="4,39.7255813389038" />
+                    Point1="0,20.9872092587993"
+                    Point2="0,24.9872092587993"
+                    Point3="4,24.9872092587993" />
                   <mssgle:LineSegment
-                    End="121.009524122752,39.7255813389038" />
+                    End="120.116666977995,24.9872092587993" />
                   <mssgle:CubicBezierSegment
-                    Point1="121.009524122752,39.7255813389038"
-                    Point2="125.009524122752,39.7255813389038"
-                    Point3="125.009524122752,43.7255813389038" />
+                    Point1="120.116666977995,24.9872092587993"
+                    Point2="124.116666977995,24.9872092587993"
+                    Point3="124.116666977995,28.9872092587993" />
                   <mssgle:LineSegment
-                    End="125.009524122752,59.4882351989358" />
+                    End="124.116666977995,34.6352940442498" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="14.3133753426262,44.7255813389038,96.3827734375,11.609375"
+              BoundingBox="13.8669467702473,29.9872092587993,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -11389,6 +11946,134 @@ where [refTable].[code] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\SA Preparation\Prepare clients\Valid customer name"
+          TopLeft="452.678572392205,11.4705882252397" />
+        <EdgeLayout
+          Id="Package\SA Preparation\Prepare clients.Paths[OLE DB Source Output]"
+          TopLeft="364.89285761308,31.3147058731364">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87.7857147791253,0"
+              Start="0,0"
+              End="80.2857147791253,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="80.2857147791253,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SA Preparation\Prepare clients.Paths[Valid]"
+          TopLeft="542.785715268735,53.0705882252397">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52.2676469765449"
+              Start="0,0"
+              End="0,44.7676469765449">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.7676469765449" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-11.351171875,17.5093117695224,22.70234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="188.8,41.6"
+          Id="Package\SA Preparation\Prepare clients\Add missing name DQP"
+          TopLeft="22.5000000266092,76.4705881682647" />
+        <EdgeLayout
+          Id="Package\SA Preparation\Prepare clients.Paths[Invalid]"
+          TopLeft="513.211905725539,53.0705882252397">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-396.31190569893,23.399999943025"
+              Start="0,0"
+              End="-396.31190569893,15.899999943025">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,5.48535711976191" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,5.48535711976191"
+                    Point2="0,9.48535711976191"
+                    Point3="-4,9.48535711976191" />
+                  <mssgle:LineSegment
+                    End="-392.31190569893,9.48535711976191" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-392.31190569893,9.48535711976191"
+                    Point2="-396.31190569893,9.48535711976191"
+                    Point3="-396.31190569893,13.4853571197619" />
+                  <mssgle:LineSegment
+                    End="-396.31190569893,15.899999943025" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-213.420542693215,14.4853571197619,30.5291796875,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\SA Preparation\Prepare clients\Customers DPQ"
+          TopLeft="12.7857142895156,149.117646928116" />
+        <EdgeLayout
+          Id="Package\SA Preparation\Prepare clients.Paths[Derived Column Output5]"
+          TopLeft="116.900000026609,118.070588168265">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-28.1142857370936,31.0470587598514"
+              Start="0,0"
+              End="-28.1142857370936,23.5470587598514">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.5235293799257" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.5235293799257"
+                    Point2="0,15.5235293799257"
+                    Point3="-4,15.5235293799257" />
+                  <mssgle:LineSegment
+                    End="-24.1142857370936,15.5235293799257" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-24.1142857370936,15.5235293799257"
+                    Point2="-28.1142857370936,15.5235293799257"
+                    Point3="-28.1142857370936,19.5235293799257" />
+                  <mssgle:LineSegment
+                    End="-28.1142857370936,23.5470587598514" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
@@ -11461,6 +12146,19 @@ where [refTable].[code] = ?</property>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\SA Preparation\Prepare clients\Customers DPQ">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
