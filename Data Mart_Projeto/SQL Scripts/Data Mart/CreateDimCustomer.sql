@@ -12,7 +12,7 @@ BEGIN
 		[Address] [varchar](55) NOT NULL,
 		[City] [varchar](43) NOT NULL,
 		[ZipCode] [varchar](45) NOT NULL,
-		[ZipCodeCity] [varchar](43) NOT NULL,
+		[ZipCodeCity] [varchar](50) NOT NULL,
 		[Zone] [varchar](50) NOT NULL,
 		[TypeOfCustomer] [varchar](20) NOT NULL,
 		[BBAN] [varchar](28) NOT NULL,
