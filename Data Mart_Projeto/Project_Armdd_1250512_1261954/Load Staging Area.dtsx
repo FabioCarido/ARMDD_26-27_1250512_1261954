@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Load Staging Area"
   DTS:PackageType="5"
-  DTS:VersionBuild="77"
-  DTS:VersionGUID="{28306B92-C8E8-47DB-9012-EDE850995EB1}">
+  DTS:VersionBuild="79"
+  DTS:VersionGUID="{9166737B-DE1C-4536-A586-68C397E0C2B4}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -5944,20 +5944,20 @@ FROM dbo.zones;</property>
           </DTS:ObjectData>
         </DTS:Executable>
         <DTS:Executable
-          DTS:refId="Package\SA Preparation\Clean prepared customers"
+          DTS:refId="Package\SA Preparation\Clean customer DQP"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
           DTS:DTSID="{63FE715F-A973-4A71-9FBB-0E64D640132A}"
           DTS:ExecutableType="Microsoft.ExecuteSQLTask"
           DTS:LocaleID="-1"
-          DTS:ObjectName="Clean prepared customers"
+          DTS:ObjectName="Clean customer DQP"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
           DTS:ThreadHint="0">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
               SQLTask:Connection="{D6C48AB8-055B-4E6E-9CB4-CC5B557AD2EE}"
-              SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.customers_prepared;&#xA;&#xA;TRUNCATE TABLE dbo.customers_dqp;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.customers_dqp;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
           </DTS:ObjectData>
         </DTS:Executable>
         <DTS:Executable
@@ -9720,6 +9720,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
           DTS:refId="Package\SA Preparation\Prepare clients"
           DTS:CreationName="Microsoft.Pipeline"
           DTS:Description="Data Flow Task"
+          DTS:Disabled="True"
           DTS:DTSID="{73E7250A-0007-4B1C-AD8E-85199B30527B}"
           DTS:ExecutableType="Microsoft.Pipeline"
           DTS:LocaleID="-1"
@@ -14014,18 +14015,10 @@ where [refTable].[code] = ?</property>
         <DTS:PrecedenceConstraint
           DTS:refId="Package\SA Preparation.PrecedenceConstraints[Constraint]"
           DTS:CreationName=""
-          DTS:DTSID="{0EF68B68-7B71-4163-9192-844EA088E3E4}"
-          DTS:From="Package\SA Preparation\Clean prepared customers"
+          DTS:DTSID="{F73CA2D2-1B97-489C-BF86-12FEB88EEF97}"
+          DTS:From="Package\SA Preparation\Clean customer DQP"
           DTS:LogicalAnd="True"
           DTS:ObjectName="Constraint"
-          DTS:To="Package\SA Preparation\Prepare clients" />
-        <DTS:PrecedenceConstraint
-          DTS:refId="Package\SA Preparation.PrecedenceConstraints[Constraint 1]"
-          DTS:CreationName=""
-          DTS:DTSID="{07BE495A-F645-4375-B568-2D1676A9274D}"
-          DTS:From="Package\SA Preparation\Prepare clients"
-          DTS:LogicalAnd="True"
-          DTS:ObjectName="Constraint 1"
           DTS:To="Package\SA Preparation\Clean customer dedup" />
         <DTS:PrecedenceConstraint
           DTS:refId="Package\SA Preparation.PrecedenceConstraints[Constraint 2]"
@@ -14634,101 +14627,67 @@ where [refTable].[code] = ?</property>
         <NodeLayout
           Size="184,41.6"
           Id="Package\SA Preparation\Clean customer dedup"
-          TopLeft="283.014286349106,95.3264703209553" />
+          TopLeft="59.4428573017524,100.679411492734" />
         <NodeLayout
-          Size="201.6,41.6"
-          Id="Package\SA Preparation\Clean prepared customers"
+          Size="175.2,41.6"
+          Id="Package\SA Preparation\Clean customer DQP"
           TopLeft="62.4785715939287,6.42941157534767" />
         <NodeLayout
           Size="206.4,41.6"
           Id="Package\SA Preparation\Detect customer duplicates"
-          TopLeft="239.264286255973,195.694117291803" />
+          TopLeft="67.1214287466688,191.87058788339" />
         <NodeLayout
           Size="148,41.6"
           Id="Package\SA Preparation\Prepare clients"
-          TopLeft="71.4071430415068,90.5470585604388" />
-        <EdgeLayout
-          Id="Package\SA Preparation.PrecedenceConstraints[Constraint]"
-          TopLeft="163.278571593929,48.0294115753477">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-17.8714285524219,42.5176469850911"
-              Start="0,0"
-              End="-17.8714285524219,35.0176469850911">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,17.2588234925455" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,17.2588234925455"
-                    Point2="0,21.2588234925455"
-                    Point3="-4,21.2588234925455" />
-                  <mssgle:LineSegment
-                    End="-13.8714285524219,21.2588234925455" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-13.8714285524219,21.2588234925455"
-                    Point2="-17.8714285524219,21.2588234925455"
-                    Point3="-17.8714285524219,25.2588234925455" />
-                  <mssgle:LineSegment
-                    End="-17.8714285524219,35.0176469850911" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\SA Preparation.PrecedenceConstraints[Constraint 1]"
-          TopLeft="219.407143041507,113.736764440697">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="63.6071433075989,0"
-              Start="0,0"
-              End="56.1071433075989,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="56.1071433075989,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          TopLeft="279.978572056929,14.8411762738567" />
         <EdgeLayout
           Id="Package\SA Preparation.PrecedenceConstraints[Constraint 2]"
-          TopLeft="375.014286349106,136.926470320955">
+          TopLeft="151.442857301752,142.279411492734">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-32.5500000931323,58.7676469708474"
+              EndConnector="18.8785714449164,49.5911763906559"
               Start="0,0"
-              End="-32.5500000931323,51.2676469708474">
+              End="18.8785714449164,42.0911763906559">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.3838234854237" />
+                    End="0,20.7955881953279" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,25.3838234854237"
-                    Point2="0,29.3838234854237"
-                    Point3="-4,29.3838234854237" />
+                    Point1="0,20.7955881953279"
+                    Point2="0,24.7955881953279"
+                    Point3="4,24.7955881953279" />
                   <mssgle:LineSegment
-                    End="-28.5500000931323,29.3838234854237" />
+                    End="14.8785714449164,24.7955881953279" />
                   <mssgle:CubicBezierSegment
-                    Point1="-28.5500000931323,29.3838234854237"
-                    Point2="-32.5500000931323,29.3838234854237"
-                    Point3="-32.5500000931323,33.3838234854237" />
+                    Point1="14.8785714449164,24.7955881953279"
+                    Point2="18.8785714449164,24.7955881953279"
+                    Point3="18.8785714449164,28.7955881953279" />
                   <mssgle:LineSegment
-                    End="-32.5500000931323,51.2676469708474" />
+                    End="18.8785714449164,42.0911763906559" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SA Preparation.PrecedenceConstraints[Constraint]"
+          TopLeft="150.760714447841,48.0294115753477">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52.6499999173862"
+              Start="0,0"
+              End="0,45.1499999173862">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.1499999173862" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -14750,26 +14709,26 @@ where [refTable].[code] = ?</property>
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="126.657142788719,58.3411763137393"
+              EndConnector="126.657142788719,58.3411763137396"
               Start="0,0"
-              End="126.657142788719,50.8411763137393">
+              End="126.657142788719,50.8411763137396">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.1705881568696" />
+                    End="0,25.1705881568698" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,25.1705881568696"
-                    Point2="0,29.1705881568696"
-                    Point3="4,29.1705881568696" />
+                    Point1="0,25.1705881568698"
+                    Point2="0,29.1705881568698"
+                    Point3="4,29.1705881568698" />
                   <mssgle:LineSegment
-                    End="122.657142788719,29.1705881568696" />
+                    End="122.657142788719,29.1705881568698" />
                   <mssgle:CubicBezierSegment
-                    Point1="122.657142788719,29.1705881568696"
-                    Point2="126.657142788719,29.1705881568696"
-                    Point3="126.657142788719,33.1705881568696" />
+                    Point1="122.657142788719,29.1705881568698"
+                    Point2="126.657142788719,29.1705881568698"
+                    Point3="126.657142788719,33.1705881568698" />
                   <mssgle:LineSegment
-                    End="126.657142788719,50.8411763137393" />
+                    End="126.657142788719,50.8411763137396" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -15779,6 +15738,19 @@ where [refTable].[code] = ?</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\SA Preparation\Detect customer duplicates\Customer dedup map">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\SA Preparation\Prepare clients">
     <LayoutInfo>
@@ -16387,19 +16359,6 @@ where [refTable].[code] = ?</property>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\SA Preparation\Detect customer duplicates\Customer dedup map">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

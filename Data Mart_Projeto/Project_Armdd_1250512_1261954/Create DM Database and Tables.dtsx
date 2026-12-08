@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Create DM Database and Tables"
   DTS:PackageType="5"
-  DTS:VersionBuild="14"
-  DTS:VersionGUID="{52BE1A97-91CF-420E-B936-19EFCA999092}">
+  DTS:VersionBuild="15"
+  DTS:VersionGUID="{FCE5D8F0-FE1A-4B3B-8181-6BEB881CA8C9}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -68,6 +68,7 @@
     <DTS:Executable
       DTS:refId="Package\Foreach DM Create Table Script"
       DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:DelayValidation="True"
       DTS:Description="Foreach Loop Container"
       DTS:DTSID="{4B527294-DD23-440D-B693-ED1635031FE8}"
       DTS:ExecutableType="STOCK:FOREACHLOOP"
@@ -77,10 +78,12 @@
         DTS:CreationName="Microsoft.ForEachFileEnumerator"
         DTS:DTSID="{7E3FA7A2-0731-4D56-B602-75E8383A4639}"
         DTS:ObjectName="{7E3FA7A2-0731-4D56-B602-75E8383A4639}">
+        <DTS:PropertyExpression
+          DTS:Name="Directory">@[$Project::PackagePath] + "\\SQL Scripts\\Data Mart"</DTS:PropertyExpression>
         <DTS:ObjectData>
           <ForEachFileEnumeratorProperties>
             <FEFEProperty
-              Folder="C:\Users\fabio\Documents\isep\Engenharia de Dados\ARMDD\ARMDD_26-27_1250512_1261954\Data Mart_Projeto\SQL Scripts\Data Mart" />
+              Folder="D:\semestre1isep\Armazém de Dados\projeto\BD\ARMDD_26-27_1250512_1261954\Data Mart_Projeto\SQL Scripts\Data Mart" />
             <FEFEProperty
               FileSpec="*.sql" />
             <FEFEProperty
@@ -95,6 +98,7 @@
         <DTS:Executable
           DTS:refId="Package\Foreach DM Create Table Script\Execute DM Script"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DelayValidation="True"
           DTS:Description="Execute SQL Task"
           DTS:DTSID="{0EE70EA0-1AF0-4A2A-BFB4-83D1D5700F63}"
           DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -114,8 +118,8 @@
       <DTS:ForEachVariableMappings>
         <DTS:ForEachVariableMapping
           DTS:CreationName=""
-          DTS:DTSID="{F43E444B-6653-4F1B-93BD-EFB205E2DA08}"
-          DTS:ObjectName="{F43E444B-6653-4F1B-93BD-EFB205E2DA08}"
+          DTS:DTSID="{10518245-99B4-47E5-9D3C-7240060D910F}"
+          DTS:ObjectName="{10518245-99B4-47E5-9D3C-7240060D910F}"
           DTS:ValueIndex="0"
           DTS:VariableName="User::DMScriptFilename" />
       </DTS:ForEachVariableMappings>
@@ -164,14 +168,14 @@
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,58.5764705004267"
+              EndConnector="0,58.576470500427"
               Start="0,0"
-              End="0,51.0764705004267">
+              End="0,51.076470500427">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,51.0764705004267" />
+                    End="0,51.076470500427" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
