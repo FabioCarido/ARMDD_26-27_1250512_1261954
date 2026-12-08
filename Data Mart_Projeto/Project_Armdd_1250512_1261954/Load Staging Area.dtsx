@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Load Staging Area"
   DTS:PackageType="5"
-  DTS:VersionBuild="109"
-  DTS:VersionGUID="{FBB6583C-2096-4452-BF84-BF90F7B9F998}">
+  DTS:VersionBuild="111"
+  DTS:VersionGUID="{28CB5857-5C15-4F86-9F19-A60B40058F72}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -11435,6 +11435,22 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
             </pipeline>
           </DTS:ObjectData>
         </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SA Preparation\Quarantine conflicting customer NIFs"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Quarentena de todos os membros de grupos fuzzy com NIF divergentes."
+          DTS:DTSID="{C49C0DA8-2BF5-4CBC-A2C5-71E1EBD65ED2}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Quarantine conflicting customer NIFs"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{D6C48AB8-055B-4E6E-9CB4-CC5B557AD2EE}"
+              SQLTask:SqlStatementSource="SET XACT_ABORT ON;&#xA;&#xA;-- Todos os membros de um grupo com NIF divergentes ficam em quarentena.&#xA;;WITH FuzzyMembers AS (&#xA;    SELECT _key_out, CustomerNumber,&#xA;           NULLIF(LTRIM(RTRIM(TaxpayerNumber)), '') AS TaxpayerNumber&#xA;    FROM dbo.customer_fuzzy_representatives&#xA;    UNION ALL&#xA;    SELECT _key_out, CustomerNumber,&#xA;           NULLIF(LTRIM(RTRIM(TaxpayerNumber)), '')&#xA;    FROM dbo.customer_fuzzy_candidates&#xA;), ConflictingGroups AS (&#xA;    SELECT _key_out&#xA;    FROM FuzzyMembers&#xA;    WHERE TaxpayerNumber IS NOT NULL&#xA;    GROUP BY _key_out&#xA;    HAVING COUNT(DISTINCT TaxpayerNumber) &gt; 1&#xA;), RejectedCustomers AS (&#xA;    SELECT DISTINCT m.CustomerNumber&#xA;    FROM FuzzyMembers AS m&#xA;    INNER JOIN ConflictingGroups AS g ON g._key_out = m._key_out&#xA;)&#xA;INSERT INTO dbo.customers_dqp (&#xA;    [number], [name], [taxpayer_number], [phone], [mobile],&#xA;    [contact], [email], [address], [clity], [zip_code], [zone],&#xA;    [type], [seller], [days_pay_invoices], [BBAN], [segment],&#xA;    [create_date], [create_time], [last_update_date], [last_update_time], [DQP]&#xA;)&#xA;SELECT&#xA;    c.[number], c.[name], c.[taxpayer_number], c.[phone], c.[mobile],&#xA;    c.[contact], c.[email], c.[address], c.[clity], c.[zip_code], c.[zone],&#xA;    c.[type], c.[seller], c.[days_pay_invoices], c.[BBAN], c.[segment],&#xA;    c.[create_date], c.[create_time], c.[last_update_date], c.[last_update_time],&#xA;    'CUST_NIF_CONFLICT: Divergent NIFs in fuzzy group'&#xA;FROM dbo.customers AS c&#xA;INNER JOIN RejectedCustomers AS q ON q.CustomerNumber = c.[number]&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1 FROM dbo.customers_dqp AS existing&#xA;    WHERE existing.[number] = c.[number]&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
       </DTS:Executables>
       <DTS:PrecedenceConstraints>
         <DTS:PrecedenceConstraint
@@ -11469,6 +11485,14 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
           DTS:LogicalAnd="True"
           DTS:ObjectName="Constraint 3"
           DTS:To="Package\SA Preparation\Detect approximate customer duplicates" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SA Preparation.PrecedenceConstraints[Quarantine NIF conflicts]"
+          DTS:CreationName=""
+          DTS:DTSID="{6E71EA52-B009-4187-9EDC-440DB603EE04}"
+          DTS:From="Package\SA Preparation\Detect approximate customer duplicates"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Quarantine NIF conflicts"
+          DTS:To="Package\SA Preparation\Quarantine conflicting customer NIFs" />
       </DTS:PrecedenceConstraints>
     </DTS:Executable>
   </DTS:Executables>
@@ -12064,7 +12088,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
           PanelSize="276.8,1433.6"
           Size="164.8,43.2"
           Id="Package\SA Extraction"
-          TopLeft="217.128571442256,5.49999999999991" />
+          TopLeft="210.7,5.49999999999991" />
         <NodeLayout
           Size="247.2,41.6"
           Id="Package\SA Preparation\Clean approximate customer results"
@@ -12085,6 +12109,10 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
           Size="206.4,41.6"
           Id="Package\SA Preparation\Detect customer duplicates"
           TopLeft="67.1214287466688,191.87058788339" />
+        <NodeLayout
+          Size="300,41.6"
+          Id="Package\SA Preparation\Quarantine conflicting customer NIFs"
+          TopLeft="51.8357144624756,498.091175929158" />
         <EdgeLayout
           Id="Package\SA Preparation.PrecedenceConstraints[Constraint]"
           TopLeft="150.760714447841,48.0294115753477">
@@ -12181,27 +12209,47 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <ContainerLayout
-          HeaderHeight="43"
-          IsExpanded="True"
-          PanelSize="575.2,504.8"
-          Size="575.2,548"
-          Id="Package\SA Preparation"
-          TopLeft="11.9285714422563,120.935294106922" />
         <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="299.528571442256,48.6999999999999">
+          Id="Package\SA Preparation.PrecedenceConstraints[Quarantine NIF conflicts]"
+          TopLeft="201.835714462476,449.691175929158">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,72.2352941069222"
+              EndConnector="0,48.4"
               Start="0,0"
-              End="0,64.7352941069222">
+              End="0,40.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="1">
+                  <mssgle:LineSegment End="0,40.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="575.2,604.8"
+          Size="575.2,648"
+          Id="Package\SA Preparation"
+          TopLeft="5.50000000000011,108.7" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="293.1,48.6999999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,64.7352941069222" />
+                    End="0,52.4999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
