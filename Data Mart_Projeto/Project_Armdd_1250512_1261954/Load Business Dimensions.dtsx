@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Load Business Dimensions"
   DTS:PackageType="5"
-  DTS:VersionBuild="59"
-  DTS:VersionGUID="{317EBC1F-83EB-432B-B515-112294EC0866}">
+  DTS:VersionBuild="60"
+  DTS:VersionGUID="{0ED40406-C024-4E46-BE60-C5DADA209A6B}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -857,7 +857,17 @@ LEFT JOIN dbo.employees AS e
 LEFT JOIN dbo.zones AS z
     ON z.code = c.zone
 CROSS APPLY (VALUES (NULLIF(LTRIM(RTRIM(c.zip_code)), ''))) AS p(FullZipCode)
-CROSS APPLY (VALUES (CHARINDEX(' ', p.FullZipCode))) AS s(SpacePosition);</property>
+CROSS APPLY (VALUES (CHARINDEX(' ', p.FullZipCode))) AS s(SpacePosition)
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dbo.customers_dqp AS q
+    WHERE q.number = c.number
+)
+AND NOT EXISTS (
+    SELECT 1
+    FROM dbo.customer_fuzzy_candidates AS q
+    WHERE q.CustomerNumber = c.number
+);</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."

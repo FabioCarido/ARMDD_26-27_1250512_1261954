@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Load Staging Area"
   DTS:PackageType="5"
-  DTS:VersionBuild="103"
-  DTS:VersionGUID="{7F84C1FB-1CA8-4906-83A4-7F603EBE236A}">
+  DTS:VersionBuild="109"
+  DTS:VersionGUID="{FBB6583C-2096-4452-BF84-BF90F7B9F998}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -5927,23 +5927,6 @@ FROM dbo.zones;</property>
       <DTS:Variables />
       <DTS:Executables>
         <DTS:Executable
-          DTS:refId="Package\SA Preparation\Apply confirmed customer duplicates"
-          DTS:CreationName="Microsoft.ExecuteSQLTask"
-          DTS:Description="Execute SQL Task"
-          DTS:DTSID="{B9D420A8-ABEA-4B1E-BE67-8E7329C8668E}"
-          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
-          DTS:LocaleID="-1"
-          DTS:ObjectName="Apply confirmed customer duplicates"
-          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="0">
-          <DTS:Variables />
-          <DTS:ObjectData>
-            <SQLTask:SqlTaskData
-              SQLTask:Connection="{D6C48AB8-055B-4E6E-9CB4-CC5B557AD2EE}"
-              SQLTask:SqlStatementSource="SET XACT_ABORT ON;&#xA;&#xA;-- Pares confirmados pelo utilizador: 22 → 8 e 26 → 5.&#xA;IF (&#xA;    SELECT COUNT(DISTINCT number)&#xA;    FROM dbo.customers&#xA;    WHERE number IN (5, 8, 22, 26)&#xA;      AND NULLIF(LTRIM(RTRIM(name)), '') IS NOT NULL&#xA;) &lt;&gt; 4&#xA;    THROW 50001, N'Faltam clientes válidos para aplicar as remissões.', 1;&#xA;&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.stg_customer_dedup&#xA;    WHERE (duplicate_number = 22 AND master_number &lt;&gt; 8)&#xA;       OR (duplicate_number = 26 AND master_number &lt;&gt; 5)&#xA;       OR duplicate_number IN (5, 8)&#xA;)&#xA;    THROW 50002, N'Existe um conflito na escolha dos mestres.', 1;&#xA;&#xA;BEGIN TRANSACTION;&#xA;&#xA;INSERT INTO dbo.stg_customer_dedup (&#xA;    duplicate_number, master_number&#xA;)&#xA;SELECT v.duplicate_number, v.master_number&#xA;FROM (VALUES (22, 8), (26, 5))&#xA;    AS v(duplicate_number, master_number)&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.stg_customer_dedup AS d&#xA;    WHERE d.duplicate_number = v.duplicate_number&#xA;);&#xA;&#xA;IF (&#xA;    SELECT COUNT(*)&#xA;    FROM dbo.stg_customer_dedup&#xA;    WHERE (duplicate_number = 22 AND master_number = 8)&#xA;       OR (duplicate_number = 26 AND master_number = 5)&#xA;) &lt;&gt; 2&#xA;BEGIN&#xA;    ROLLBACK TRANSACTION;&#xA;    THROW 50003, N'As duas remissões não ficaram corretas.', 1;&#xA;END;&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
-          </DTS:ObjectData>
-        </DTS:Executable>
-        <DTS:Executable
           DTS:refId="Package\SA Preparation\Clean approximate customer results"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
@@ -6311,7 +6294,7 @@ WHERE NULLIF(LTRIM(RTRIM(c.name)), '') IS NOT NULL
                     <property
                       dataType="System.Single"
                       description="Specifies the minimum similarity threshold, expressed as a value between 0 and 1."
-                      name="MinSimilarity">0.8</property>
+                      name="MinSimilarity">0.7</property>
                     <property
                       dataType="System.String"
                       description="Specifies the white-space and punctuation characters used to separate strings into multiple words."
@@ -6396,7 +6379,7 @@ WHERE NULLIF(LTRIM(RTRIM(c.name)), '') IS NOT NULL
                             <property
                               dataType="System.Single"
                               description="Specifies the minimum similarity threshold, expressed as a value between 0 and 1."
-                              name="MinSimilarity">0.8</property>
+                              name="MinSimilarity">0.65</property>
                             <property
                               dataType="System.Int32"
                               description="Specifies how string data in a column is compared."
@@ -11469,7 +11452,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
           DTS:From="Package\SA Preparation\Detect customer duplicates"
           DTS:LogicalAnd="True"
           DTS:ObjectName="Constraint 1"
-          DTS:To="Package\SA Preparation\Apply confirmed customer duplicates" />
+          DTS:To="Package\SA Preparation\Clean approximate customer results" />
         <DTS:PrecedenceConstraint
           DTS:refId="Package\SA Preparation.PrecedenceConstraints[Constraint 2]"
           DTS:CreationName=""
@@ -11486,14 +11469,6 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
           DTS:LogicalAnd="True"
           DTS:ObjectName="Constraint 3"
           DTS:To="Package\SA Preparation\Detect approximate customer duplicates" />
-        <DTS:PrecedenceConstraint
-          DTS:refId="Package\SA Preparation.PrecedenceConstraints[Constraint 4]"
-          DTS:CreationName=""
-          DTS:DTSID="{E7B4EA5A-0AB6-47B9-B332-16860AB1DA9E}"
-          DTS:From="Package\SA Preparation\Apply confirmed customer duplicates"
-          DTS:LogicalAnd="True"
-          DTS:ObjectName="Constraint 4"
-          DTS:To="Package\SA Preparation\Clean approximate customer results" />
       </DTS:PrecedenceConstraints>
     </DTS:Executable>
   </DTS:Executables>
@@ -12089,7 +12064,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
           PanelSize="276.8,1433.6"
           Size="164.8,43.2"
           Id="Package\SA Extraction"
-          TopLeft="47.3214286721635,64.7823529522364" />
+          TopLeft="217.128571442256,5.49999999999991" />
         <NodeLayout
           Size="247.2,41.6"
           Id="Package\SA Preparation\Clean approximate customer results"
@@ -12125,6 +12100,24 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
                   <mssgle:LineSegment
                     End="0,45.1499999173862" />
                 </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SA Preparation.PrecedenceConstraints[Constraint 1]"
+          TopLeft="NaN,NaN">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="{assembly:Null}"
+              Start="0,0"
+              End="0,0">
+              <mssgle:Curve.Segments>
+                <assembly:Null />
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
@@ -12188,111 +12181,27 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="262.4,41.6"
-          Id="Package\SA Preparation\Apply confirmed customer duplicates"
-          TopLeft="82.657143065455,260.694117234828" />
-        <EdgeLayout
-          Id="Package\SA Preparation.PrecedenceConstraints[Constraint 1]"
-          TopLeft="170.321428746669,233.47058788339">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="43.5357143187862,27.2235293514378"
-              Start="0,0"
-              End="43.5357143187862,19.7235293514378">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,9.6117646757189" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,9.6117646757189"
-                    Point2="0,13.6117646757189"
-                    Point3="4,13.6117646757189" />
-                  <mssgle:LineSegment
-                    End="39.5357143187862,13.6117646757189" />
-                  <mssgle:CubicBezierSegment
-                    Point1="39.5357143187862,13.6117646757189"
-                    Point2="43.5357143187862,13.6117646757189"
-                    Point3="43.5357143187862,17.6117646757189" />
-                  <mssgle:LineSegment
-                    End="43.5357143187862,19.7235293514378" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\SA Preparation.PrecedenceConstraints[Constraint 4]"
-          TopLeft="213.857143065455,302.294117234828">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-17.6000000212872,30.2352940841325"
-              Start="0,0"
-              End="-17.6000000212872,22.7352940841325">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,11.1176470420663" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,11.1176470420663"
-                    Point2="0,15.1176470420663"
-                    Point3="-4,15.1176470420663" />
-                  <mssgle:LineSegment
-                    End="-13.6000000212872,15.1176470420663" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-13.6000000212872,15.1176470420663"
-                    Point2="-17.6000000212872,15.1176470420663"
-                    Point3="-17.6000000212872,19.1176470420663" />
-                  <mssgle:LineSegment
-                    End="-17.6000000212872,22.7352940841325" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
           PanelSize="575.2,504.8"
           Size="575.2,548"
           Id="Package\SA Preparation"
-          TopLeft="15.1785714608826,166.323529265976" />
+          TopLeft="11.9285714422563,120.935294106922" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="129.721428672164,107.982352952236">
+          TopLeft="299.528571442256,48.6999999999999">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="173.057142788719,58.3411763137396"
+              EndConnector="0,72.2352941069222"
               Start="0,0"
-              End="173.057142788719,50.8411763137396">
+              End="0,64.7352941069222">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.1705881568698" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,25.1705881568698"
-                    Point2="0,29.1705881568698"
-                    Point3="4,29.1705881568698" />
-                  <mssgle:LineSegment
-                    End="169.057142788719,29.1705881568698" />
-                  <mssgle:CubicBezierSegment
-                    Point1="169.057142788719,29.1705881568698"
-                    Point2="173.057142788719,29.1705881568698"
-                    Point3="173.057142788719,33.1705881568698" />
-                  <mssgle:LineSegment
-                    End="173.057142788719,50.8411763137396" />
+                    End="0,64.7352941069222" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12992,9 +12901,9 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="94.3142859499674,77.6941175424929"
+              EndConnector="94.314285949967,77.694117542493"
               Start="0,0"
-              End="94.3142859499674,70.1941175424929">
+              End="94.314285949967,70.194117542493">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
@@ -13005,13 +12914,13 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
                     Point2="0,38.8470587712465"
                     Point3="4,38.8470587712465" />
                   <mssgle:LineSegment
-                    End="90.3142859499674,38.8470587712465" />
+                    End="90.314285949967,38.8470587712465" />
                   <mssgle:CubicBezierSegment
-                    Point1="90.3142859499674,38.8470587712465"
-                    Point2="94.3142859499674,38.8470587712465"
-                    Point3="94.3142859499674,42.8470587712465" />
+                    Point1="90.314285949967,38.8470587712465"
+                    Point2="94.314285949967,38.8470587712465"
+                    Point3="94.314285949967,42.8470587712465" />
                   <mssgle:LineSegment
-                    End="94.3142859499674,70.1941175424929" />
+                    End="94.314285949967,70.194117542493" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -13050,26 +12959,26 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="79.0285715806242,89.1647057677326"
+              EndConnector="79.028571580624,89.164705767732"
               Start="0,0"
-              End="79.0285715806242,81.6647057677326">
+              End="79.028571580624,81.664705767732">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,40.5823528838663" />
+                    End="0,40.582352883866" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,40.5823528838663"
-                    Point2="0,44.5823528838663"
-                    Point3="4,44.5823528838663" />
+                    Point1="0,40.582352883866"
+                    Point2="0,44.582352883866"
+                    Point3="4,44.582352883866" />
                   <mssgle:LineSegment
-                    End="75.0285715806242,44.5823528838663" />
+                    End="75.028571580624,44.582352883866" />
                   <mssgle:CubicBezierSegment
-                    Point1="75.0285715806242,44.5823528838663"
-                    Point2="79.0285715806242,44.5823528838663"
-                    Point3="79.0285715806242,48.5823528838663" />
+                    Point1="75.028571580624,44.582352883866"
+                    Point2="79.028571580624,44.582352883866"
+                    Point3="79.028571580624,48.582352883866" />
                   <mssgle:LineSegment
-                    End="79.0285715806242,81.6647057677326" />
+                    End="79.028571580624,81.664705767732" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -13211,9 +13120,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -13247,9 +13154,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -13283,9 +13188,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -13319,9 +13222,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -13343,9 +13244,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -13415,9 +13314,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -13451,9 +13348,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -13487,9 +13382,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
