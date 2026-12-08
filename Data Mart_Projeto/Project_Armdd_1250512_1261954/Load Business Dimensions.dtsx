@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Load Business Dimensions"
   DTS:PackageType="5"
-  DTS:VersionBuild="55"
-  DTS:VersionGUID="{B21FD6D4-1922-46E6-B945-C24DA862AC5F}">
+  DTS:VersionBuild="59"
+  DTS:VersionGUID="{317EBC1F-83EB-432B-B515-112294EC0866}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -2597,6 +2597,79 @@ WHERE [CustomerNumber] = ?
               </outputs>
             </component>
             <component
+              refId="Package\Load DimCustomer\Set Initial Customer Date"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Initial Customer Date"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimCustomer\Set Initial Customer Date.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimCustomer\Set Initial Customer Date.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimCustomer\Set Initial Customer Date.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomer\Set Initial Customer Date.Outputs[Derived Column Output].Columns[InitialEffectiveDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimCustomer\Set Initial Customer Date.Outputs[Derived Column Output].Columns[InitialEffectiveDate]"
+                      name="InitialEffectiveDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBDATE)"2025-01-01"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBDATE)"2025-01-01"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimCustomer\Set Initial Customer Date.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimCustomer\Set Initial Customer Date.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomer\Set Initial Customer Date.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomer\Set Initial Customer Date.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimCustomer\Set Initial Customer Date.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomer\Set Initial Customer Date.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\Load DimCustomer\Set New Record Effective Date"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
@@ -2608,6 +2681,13 @@ WHERE [CustomerNumber] = ?
                   refId="Package\Load DimCustomer\Set New Record Effective Date.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Set New Record Effective Date.Inputs[Derived Column Input].Columns[InitialEffectiveDate]"
+                      cachedDataType="dbDate"
+                      cachedName="InitialEffectiveDate"
+                      lineageId="Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[InitialEffectiveDate]" />
+                  </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
@@ -2632,13 +2712,13 @@ WHERE [CustomerNumber] = ?
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">(DT_DBDATE)(@[System::ContainerStartTime])</property>
+                          name="Expression">[ISNULL](#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[InitialEffectiveDate]}) ? (DT_DBDATE)(@[System::ContainerStartTime]) : #{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[InitialEffectiveDate]}</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">(DT_DBDATE)(@[System::ContainerStartTime])</property>
+                          name="FriendlyExpression">ISNULL(InitialEffectiveDate) ? (DT_DBDATE)(@[System::ContainerStartTime]) : InitialEffectiveDate</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
@@ -3269,279 +3349,6 @@ WHERE [CustomerNumber] = ?
               version="1">
               <inputs>
                 <input
-                  refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1]"
-                  name="Union All Input 1">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[CustomerNumber]"
-                      cachedDataType="numeric"
-                      cachedName="CustomerNumber"
-                      cachedPrecision="10"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[CustomerNumber]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[CustomerNumber]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[Name]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="55"
-                      cachedName="Name"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Name]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Name]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[TaxpayerNumber]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="20"
-                      cachedName="TaxpayerNumber"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[TaxpayerNumber]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[TaxpayerNumber]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[Phone]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="60"
-                      cachedName="Phone"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Phone]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Phone]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[Mobile]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="45"
-                      cachedName="Mobile"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Mobile]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Mobile]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[Contact]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="30"
-                      cachedName="Contact"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Contact]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Contact]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[Email]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="45"
-                      cachedName="Email"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Email]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Email]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[Address]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="55"
-                      cachedName="Address"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Address]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Address]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[City]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="43"
-                      cachedName="City"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[City]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[City]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[ZipCode]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="45"
-                      cachedName="ZipCode"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[ZipCode]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[ZipCode]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[ZipCodeCity]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="45"
-                      cachedName="ZipCodeCity"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[ZipCodeCity]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[ZipCodeCity]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[Zone]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="50"
-                      cachedName="Zone"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Zone]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Zone]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[TypeOfCustomer]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="20"
-                      cachedName="TypeOfCustomer"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[TypeOfCustomer]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[TypeOfCustomer]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[BBAN]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="28"
-                      cachedName="BBAN"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[BBAN]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[BBAN]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[Segment]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="25"
-                      cachedName="Segment"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Segment]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Segment]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[PaymentDays]"
-                      cachedDataType="i2"
-                      cachedName="PaymentDays"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[PaymentDays]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[PaymentDays]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[SellerNumber]"
-                      cachedDataType="numeric"
-                      cachedName="SellerNumber"
-                      cachedPrecision="4"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[SellerNumber]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[SellerNumber]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1].Columns[SellerName]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="30"
-                      cachedName="SellerName"
-                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[SellerName]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[SellerName]}</property>
-                      </properties>
-                    </inputColumn>
-                  </inputColumns>
-                  <externalMetadataColumns />
-                </input>
-                <input
                   refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 2]"
                   hasSideEffects="true"
                   name="Union All Input 2">
@@ -3817,9 +3624,296 @@ WHERE [CustomerNumber] = ?
                 </input>
                 <input
                   refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3]"
-                  dangling="true"
                   hasSideEffects="true"
                   name="Union All Input 3">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[CustomerNumber]"
+                      cachedDataType="numeric"
+                      cachedName="CustomerNumber"
+                      cachedPrecision="10"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[CustomerNumber]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[CustomerNumber]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[Name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="Name"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Name]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Name]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[TaxpayerNumber]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="TaxpayerNumber"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[TaxpayerNumber]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[TaxpayerNumber]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[Phone]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Phone"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Phone]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Phone]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[Mobile]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="Mobile"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Mobile]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Mobile]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[Contact]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="Contact"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Contact]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Contact]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[Email]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="Email"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Email]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Email]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[Address]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="Address"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Address]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Address]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[City]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="43"
+                      cachedName="City"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[City]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[City]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[ZipCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="ZipCode"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[ZipCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[ZipCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[ZipCodeCity]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="ZipCodeCity"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[ZipCodeCity]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[ZipCodeCity]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[Zone]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Zone"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Zone]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Zone]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[TypeOfCustomer]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="TypeOfCustomer"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[TypeOfCustomer]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[TypeOfCustomer]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[BBAN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="28"
+                      cachedName="BBAN"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[BBAN]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[BBAN]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[Segment]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Segment"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[Segment]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[Segment]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[PaymentDays]"
+                      cachedDataType="i2"
+                      cachedName="PaymentDays"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[PaymentDays]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[PaymentDays]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[SellerNumber]"
+                      cachedDataType="numeric"
+                      cachedName="SellerNumber"
+                      cachedPrecision="4"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[SellerNumber]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[SellerNumber]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[SellerName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="SellerName"
+                      lineageId="Package\Load DimCustomer\Customer.Outputs[OLE DB Source Output].Columns[SellerName]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[SellerName]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3].Columns[InitialEffectiveDate]"
+                      cachedDataType="dbDate"
+                      cachedName="InitialEffectiveDate"
+                      lineageId="Package\Load DimCustomer\Set Initial Customer Date.Outputs[Derived Column Output].Columns[InitialEffectiveDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[InitialEffectiveDate]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 1">
                   <externalMetadataColumns />
                 </input>
               </inputs>
@@ -3950,6 +4044,11 @@ WHERE [CustomerNumber] = ?
                       length="30"
                       lineageId="Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[SellerName]"
                       name="SellerName" />
+                    <outputColumn
+                      refId="Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[InitialEffectiveDate]"
+                      dataType="dbDate"
+                      lineageId="Package\Load DimCustomer\Union All.Outputs[Union All Output 1].Columns[InitialEffectiveDate]"
+                      name="InitialEffectiveDate" />
                   </outputColumns>
                   <externalMetadataColumns />
                 </output>
@@ -5427,30 +5526,35 @@ WHERE [CustomerNumber] = ?
               name="Changing Attribute Updates Output"
               startId="Package\Load DimCustomer\Slowly Changing Dimension.Outputs[Changing Attribute Updates Output]" />
             <path
-              refId="Package\Load DimCustomer.Paths[Derived Column Output]"
-              endId="Package\Load DimCustomer\Expire Old Record.Inputs[OLE DB Command Input]"
+              refId="Package\Load DimCustomer.Paths[Derived Column Output4]"
+              endId="Package\Load DimCustomer\Union customer DQP.Inputs[Union All Input 2]"
               name="Derived Column Output"
-              startId="Package\Load DimCustomer\Set Old Record Expired Date.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load DimCustomer.Paths[Derived Column Output1]"
-              endId="Package\Load DimCustomer\Insert into DimCustomer.Inputs[OLE DB Destination Input]"
-              name="Derived Column Output"
-              startId="Package\Load DimCustomer\Set New Record Effective Date.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load DimCustomer.Paths[Derived Column Output2]"
-              endId="Package\Load DimCustomer\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
-              name="Derived Column Output"
-              startId="Package\Load DimCustomer\Fill missing postal data.Outputs[Derived Column Output]" />
+              startId="Package\Load DimCustomer\Add missing name DQP.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load DimCustomer.Paths[Derived Column Output3]"
               endId="Package\Load DimCustomer\Union customer DQP.Inputs[Union All Input 1]"
               name="Derived Column Output"
               startId="Package\Load DimCustomer\Add duplicate customer DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load DimCustomer.Paths[Derived Column Output4]"
-              endId="Package\Load DimCustomer\Union customer DQP.Inputs[Union All Input 2]"
+              refId="Package\Load DimCustomer.Paths[Derived Column Output5]"
+              endId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3]"
               name="Derived Column Output"
-              startId="Package\Load DimCustomer\Add missing name DQP.Outputs[Derived Column Output]" />
+              startId="Package\Load DimCustomer\Set Initial Customer Date.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load DimCustomer.Paths[Derived Column Output1]"
+              endId="Package\Load DimCustomer\Insert into DimCustomer.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load DimCustomer\Set New Record Effective Date.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load DimCustomer.Paths[Derived Column Output]"
+              endId="Package\Load DimCustomer\Expire Old Record.Inputs[OLE DB Command Input]"
+              name="Derived Column Output"
+              startId="Package\Load DimCustomer\Set Old Record Expired Date.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load DimCustomer.Paths[Derived Column Output2]"
+              endId="Package\Load DimCustomer\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
+              name="Derived Column Output"
+              startId="Package\Load DimCustomer\Fill missing postal data.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load DimCustomer.Paths[Historical Attribute Inserts Output]"
               endId="Package\Load DimCustomer\Set Old Record Expired Date.Inputs[Derived Column Input]"
@@ -5473,7 +5577,7 @@ WHERE [CustomerNumber] = ?
               startId="Package\Load DimCustomer\Customer is duplicate?.Outputs[Lookup No Match Output]" />
             <path
               refId="Package\Load DimCustomer.Paths[New Output]"
-              endId="Package\Load DimCustomer\Union All.Inputs[Union All Input 1]"
+              endId="Package\Load DimCustomer\Set Initial Customer Date.Inputs[Derived Column Input]"
               name="New Output"
               startId="Package\Load DimCustomer\Slowly Changing Dimension.Outputs[New Output]" />
             <path
@@ -9226,7 +9330,7 @@ LEFT JOIN dbo.zones AS z
     design-time-name="Package\Load DimCustomer">
     <LayoutInfo>
       <GraphLayout
-        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="184.8,41.6"
           Id="Package\Load DimCustomer\Customer is duplicate?"
@@ -9234,7 +9338,7 @@ LEFT JOIN dbo.zones AS z
         <NodeLayout
           Size="194.4,41.6"
           Id="Package\Load DimCustomer\Insert into DimCustomer"
-          TopLeft="162.699999806285,691.299998971819" />
+          TopLeft="215.699999016523,740.299998241662" />
         <NodeLayout
           Size="177.6,41.6"
           Id="Package\Load DimCustomer\Valid customer name"
@@ -9270,7 +9374,7 @@ LEFT JOIN dbo.zones AS z
         <NodeLayout
           Size="222.4,41.6"
           Id="Package\Load DimCustomer\Set New Record Effective Date"
-          TopLeft="162.699999806285,589.69999897182" />
+          TopLeft="193.699999344349,675.69999769032" />
         <NodeLayout
           Size="162.4,41.6"
           Id="Package\Load DimCustomer\Expire Old Record"
@@ -9282,7 +9386,7 @@ LEFT JOIN dbo.zones AS z
         <NodeLayout
           Size="120,41.6"
           Id="Package\Load DimCustomer\Union All"
-          TopLeft="223.899999210238,517.099998539686" />
+          TopLeft="246.899998867511,611.099997138977" />
         <NodeLayout
           Size="212.8,41.6"
           Id="Package\Load DimCustomer\Add duplicate customer DQP"
@@ -9359,30 +9463,18 @@ LEFT JOIN dbo.zones AS z
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimCustomer.Paths[Union All Output 1]"
-          TopLeft="283.899999210238,558.699998539686">
+          TopLeft="305.89999910593,652.699997138977">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-9.99999940395355,31.0000004321336"
+              EndConnector="0,23.0000005513433"
               Start="0,0"
-              End="-9.99999940395355,23.5000004321336">
+              End="0,15.5000005513433">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,11.5000002160668" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,11.5000002160668"
-                    Point2="0,15.5000002160668"
-                    Point3="-4,15.5000002160668" />
-                  <mssgle:LineSegment
-                    End="-5.99999940395355,15.5000002160668" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-5.99999940395355,15.5000002160668"
-                    Point2="-9.99999940395355,15.5000002160668"
-                    Point3="-9.99999940395355,19.5000002160668" />
-                  <mssgle:LineSegment
-                    End="-9.99999940395355,23.5000004321336" />
+                    End="0,15.5000005513433" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -9427,72 +9519,36 @@ LEFT JOIN dbo.zones AS z
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimCustomer.Paths[OLE DB Command Output]"
-          TopLeft="186.899999716878,496.299997645617">
+          TopLeft="105.699999716878,517.099997645617">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="36.9999994933605,41.6000008940697"
+              EndConnector="201.199999150633,93.9999994933598"
               Start="0,0"
-              End="29.4999994933605,41.6000008940697">
+              End="201.199999150633,86.4999994933598">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="14.4999997466803,0" />
+                    End="0,42.9999997466799" />
                   <mssgle:CubicBezierSegment
-                    Point1="14.4999997466803,0"
-                    Point2="18.4999997466803,0"
-                    Point3="18.4999997466803,4" />
+                    Point1="0,42.9999997466799"
+                    Point2="0,46.9999997466799"
+                    Point3="4,46.9999997466799" />
                   <mssgle:LineSegment
-                    End="18.4999997466803,37.6000008940697" />
+                    End="197.199999150633,46.9999997466799" />
                   <mssgle:CubicBezierSegment
-                    Point1="18.4999997466803,37.6000008940697"
-                    Point2="18.4999997466803,41.6000008940697"
-                    Point3="22.4999997466803,41.6000008940697" />
+                    Point1="197.199999150633,46.9999997466799"
+                    Point2="201.199999150633,46.9999997466799"
+                    Point3="201.199999150633,50.9999997466799" />
                   <mssgle:LineSegment
-                    End="29.4999994933605,41.6000008940697" />
+                    End="201.199999150633,86.4999994933598" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[New Output]"
-          TopLeft="251.899999687076,308.899997720122">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="31.9999995231628,208.200000819564"
-              Start="0,0"
-              End="31.9999995231628,200.700000819564">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,100.100000409782" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,100.100000409782"
-                    Point2="0,104.100000409782"
-                    Point3="4,104.100000409782" />
-                  <mssgle:LineSegment
-                    End="27.9999995231628,104.100000409782" />
-                  <mssgle:CubicBezierSegment
-                    Point1="27.9999995231628,104.100000409782"
-                    Point2="31.9999995231628,104.100000409782"
-                    Point3="31.9999995231628,108.100000409782" />
-                  <mssgle:LineSegment
-                    End="31.9999995231628,200.700000819564" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-11.0913869571686,109.100000409782,54.1827734375,11.43359375"
-              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -9527,7 +9583,7 @@ LEFT JOIN dbo.zones AS z
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-192.306384684742,36.699999217689,111.6127734375,11.609375"
+              BoundingBox="-192.306384684741,36.699999217689,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -9563,7 +9619,7 @@ LEFT JOIN dbo.zones AS z
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="12.0752789346377,27.0401710942477,96.3827734375,11.609375"
+              BoundingBox="12.0752789346375,27.0401710942477,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -9743,30 +9799,18 @@ LEFT JOIN dbo.zones AS z
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimCustomer.Paths[Derived Column Output1]"
-          TopLeft="273.899999806285,631.29999897182">
+          TopLeft="308.899999180436,717.29999769032">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-13.9999999999999,59.9999999999999"
+              EndConnector="0,23.0000005513419"
               Start="0,0"
-              End="-13.9999999999999,52.4999999999999">
+              End="0,15.5000005513419">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.9999999999999" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,25.9999999999999"
-                    Point2="0,29.9999999999999"
-                    Point3="-4,29.9999999999999" />
-                  <mssgle:LineSegment
-                    End="-9.99999999999994,29.9999999999999" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-9.99999999999994,29.9999999999999"
-                    Point2="-13.9999999999999,29.9999999999999"
-                    Point3="-13.9999999999999,33.9999999999999" />
-                  <mssgle:LineSegment
-                    End="-13.9999999999999,52.4999999999999" />
+                    End="0,15.5000005513419" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -9831,6 +9875,80 @@ LEFT JOIN dbo.zones AS z
             <mssgm:EdgeLabel
               BoundingBox="-23.3339063245059,26.5316455543418,157.0678125,11.6630859375"
               RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="196.8,41.6"
+          Id="Package\Load DimCustomer\Set Initial Customer Date"
+          TopLeft="213.999996811152,512.999993667006" />
+        <EdgeLayout
+          Id="Package\Load DimCustomer.Paths[New Output]"
+          TopLeft="251.899999687076,308.899997720122">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="60.4999971240757,204.099995946884"
+              Start="0,0"
+              End="60.4999971240757,196.599995946884">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,98.0499979734422" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,98.0499979734422"
+                    Point2="0,102.049997973442"
+                    Point3="4,102.049997973442" />
+                  <mssgle:LineSegment
+                    End="56.4999971240757,102.049997973442" />
+                  <mssgle:CubicBezierSegment
+                    Point1="56.4999971240757,102.049997973442"
+                    Point2="60.4999971240757,102.049997973442"
+                    Point3="60.4999971240757,106.049997973442" />
+                  <mssgle:LineSegment
+                    End="60.4999971240757,196.599995946884" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="3.15861184328786,107.049997973442,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimCustomer.Paths[Derived Column Output5]"
+          TopLeft="312.399996811152,554.599993667007">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.1666687230263,56.5000034719703"
+              Start="0,0"
+              End="13.1666687230263,49.0000034719703">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.453949424193" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.453949424193"
+                    Point2="0,33.453949424193"
+                    Point3="4,33.453949424193" />
+                  <mssgle:LineSegment
+                    End="9.16666872302631,33.453949424193" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.16666872302631,33.453949424193"
+                    Point2="13.1666687230263,33.453949424193"
+                    Point3="13.1666687230263,37.453949424193" />
+                  <mssgle:LineSegment
+                    End="13.1666687230263,49.0000034719703" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
