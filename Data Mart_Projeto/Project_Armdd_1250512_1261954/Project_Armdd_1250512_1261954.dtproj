@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-BNFIONE</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAALUWgoOLG70uSedwXJ0dXXQAAAAACAAAAAAAQZgAAAAEAACAAAAAZf4pI6aj7q2iuFek/mCCzVHq0g1nLHahH1RzcW1TAlAAAAAAOgAAAAAIAACAAAAACUfisVUq4i6mxz7e4e1/4KDznSiynhypbMsuC3RFzhZAAAACM9JpQopTIXRkqyCJ3jVF3EtDjvrz16mFHGTa6ZcQndBT3WxchT5h7O41+761lOcobzIoAGV2IT5Z98mBTSPb67Eaj4bGCFys0EbZLPmTM5VQRzfqLdYXi2VjzHimSp5SpJwhGRDAfRQtvsHkGCAOae2e3B8QO4oaBK+uiFdz3CGtDnjiCuuH6wYr6rgKNEzNAAAAAR3nfdJ2td/G9fjKH9SLS0URP0/5W/O/2npF2kHglLYR8hMjQQWAL5ImTpaI0XopLAid0lgcyjUjmUJgA4BlLuQ==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAALUWgoOLG70uSedwXJ0dXXQAAAAACAAAAAAAQZgAAAAEAACAAAABh1ORpgfE19+OvAZAHSc57pbEIG0C+EL0mYHiRdIxJ/wAAAAAOgAAAAAIAACAAAAC3Fn7fMhH61NE7MUyE1+0PlA7ZaO9ipi5cDRm67gDjJ5AAAAClJ+ET78Wg8EGX/+PYB8YDuGx2oHlXikSlGOziw11hcplEshHr/hIzUKKkhlwCjjxm1z7NmXw93j54mIeo0/GtrGYy2fRUqgTw9UDcKpye6doJ9U5EOnO6O62v1dndLhJk/kzZi6EYhQBBjA9VZAHt0BYhaiN9YDxkPW6LWY4Bdbpi5E80GPnrOLa6g6QHidBAAAAAwbhTrdGf8gEiwWNsRiH+UdomyQ1I0hvrhDIMgcdqfG8b6TSKCveZJsVjjbwYh2JLsNlKqtNKefeY4MT7U5Hg6w==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -37,6 +37,7 @@
           <SSIS:Package SSIS:Name="Load Business Dimensions.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Load Staging Area.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Load Fact Currency.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="Load Fact Sales.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="master.conmgr" />
@@ -1525,6 +1526,23 @@
                   </SSIS:Properties>
                 </SSIS:Parameter>
               </SSIS:Parameters>
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="Load Fact Sales.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{0D026CDC-1F15-42F6-95C8-C5B755CA8FB1}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">2</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{8A0AD263-D438-4D5C-9420-F877AEE288B9}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
             </SSIS:PackageMetaData>
           </SSIS:PackageInfo>
         </SSIS:DeploymentInfo>
