@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Load Business Dimensions"
   DTS:PackageType="5"
-  DTS:VersionBuild="77"
-  DTS:VersionGUID="{1F937455-D7A2-4A4A-9E80-CD370A6D37D5}">
+  DTS:VersionBuild="82"
+  DTS:VersionGUID="{86C9FC42-FC49-447B-9F25-96ADC05AF34B}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -7284,25 +7284,24 @@ LEFT JOIN dbo.employees AS m
                   <outputColumns>
                     <outputColumn
                       refId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Output].Columns[ExpiredDate]"
-                      dataType="dbTimeStamp2"
+                      dataType="dbDate"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       lineageId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Output].Columns[ExpiredDate]"
                       name="ExpiredDate"
-                      scale="7"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">(DT_DBTIMESTAMP2,7)@[System::StartTime]</property>
+                          name="Expression">(DT_DBDATE)@[System::ContainerStartTime]</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">(DT_DBTIMESTAMP2,7)@[System::StartTime]</property>
+                          name="FriendlyExpression">(DT_DBDATE)@[System::ContainerStartTime]</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -7387,9 +7386,8 @@ WHERE ProductReference = ?
                       lineageId="Package\Load DimProduct\Product.Outputs[OLE DB Source Output].Columns[ProductReference]" />
                     <inputColumn
                       refId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input].Columns[ExpiredDate]"
-                      cachedDataType="dbTimeStamp2"
+                      cachedDataType="dbDate"
                       cachedName="ExpiredDate"
-                      cachedScale="7"
                       externalMetadataColumnId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
                       lineageId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Output].Columns[ExpiredDate]" />
                   </inputColumns>
@@ -7397,9 +7395,8 @@ WHERE ProductReference = ?
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
-                      dataType="dbTimeStamp2"
-                      name="Param_0"
-                      scale="7">
+                      dataType="dbDate"
+                      name="Param_0">
                       <properties>
                         <property
                           dataType="System.Int32"
@@ -7480,25 +7477,24 @@ WHERE ProductReference = ?
                   <outputColumns>
                     <outputColumn
                       refId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Output].Columns[EffectiveDate]"
-                      dataType="dbTimeStamp2"
+                      dataType="dbDate"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       lineageId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Output].Columns[EffectiveDate]"
                       name="EffectiveDate"
-                      scale="7"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">(DT_DBTIMESTAMP2,7)@[System::StartTime]</property>
+                          name="Expression">(DT_DBDATE)@[System::ContainerStartTime]</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">(DT_DBTIMESTAMP2,7)@[System::StartTime]</property>
+                          name="FriendlyExpression">(DT_DBDATE)@[System::ContainerStartTime]</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
@@ -7703,9 +7699,8 @@ WHERE ProductReference = ?
                       lineageId="Package\Load DimProduct\Union All.Outputs[Union All Output 1].Columns[VatRate]" />
                     <inputColumn
                       refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[EffectiveDate]"
-                      cachedDataType="dbTimeStamp2"
+                      cachedDataType="dbDate"
                       cachedName="EffectiveDate"
-                      cachedScale="7"
                       externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveDate]"
                       lineageId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Output].Columns[EffectiveDate]" />
                     <inputColumn
@@ -7781,14 +7776,12 @@ WHERE ProductReference = ?
                       precision="2" />
                     <externalMetadataColumn
                       refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveDate]"
-                      dataType="dbTimeStamp2"
-                      name="EffectiveDate"
-                      scale="7" />
+                      dataType="dbDate"
+                      name="EffectiveDate" />
                     <externalMetadataColumn
                       refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ExpiredDate]"
-                      dataType="dbTimeStamp2"
-                      name="ExpiredDate"
-                      scale="7" />
+                      dataType="dbDate"
+                      name="ExpiredDate" />
                     <externalMetadataColumn
                       refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
                       dataType="bool"
@@ -8442,14 +8435,12 @@ WHERE NOT EXISTS
                       precision="2" />
                     <externalMetadataColumn
                       refId="Package\Load DimProduct\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[EffectiveDate]"
-                      dataType="dbTimeStamp2"
-                      name="EffectiveDate"
-                      scale="7" />
+                      dataType="dbDate"
+                      name="EffectiveDate" />
                     <externalMetadataColumn
                       refId="Package\Load DimProduct\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[ExpiredDate]"
-                      dataType="dbTimeStamp2"
-                      name="ExpiredDate"
-                      scale="7" />
+                      dataType="dbDate"
+                      name="ExpiredDate" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
