@@ -12,8 +12,8 @@ BEGIN
 		[SupplierName] [varchar](55) NOT NULL,
 		[SupplierNationality] [varchar](20) NOT NULL,
 		[VatRate] [numeric](2,0) NULL,
-		[EffectiveDate] [date] NOT NULL,
-		[ExpiredDate] [date] NULL,
+		[EffectiveDate] [datetime2](7) NOT NULL,	
+        [ExpiredDate] [datetime2](7) NULL,
 		[IsCurrent] [bit] NOT NULL,
 	 CONSTRAINT [PK_DimProduct] PRIMARY KEY CLUSTERED
 	(
