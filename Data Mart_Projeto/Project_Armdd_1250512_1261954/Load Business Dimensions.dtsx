@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Load Business Dimensions"
   DTS:PackageType="5"
-  DTS:VersionBuild="60"
-  DTS:VersionGUID="{0ED40406-C024-4E46-BE60-C5DADA209A6B}">
+  DTS:VersionBuild="82"
+  DTS:VersionGUID="{86C9FC42-FC49-447B-9F25-96ADC05AF34B}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -5536,32 +5536,32 @@ WHERE [CustomerNumber] = ?
               name="Changing Attribute Updates Output"
               startId="Package\Load DimCustomer\Slowly Changing Dimension.Outputs[Changing Attribute Updates Output]" />
             <path
-              refId="Package\Load DimCustomer.Paths[Derived Column Output4]"
+              refId="Package\Load DimCustomer.Paths[Derived Column Output]"
               endId="Package\Load DimCustomer\Union customer DQP.Inputs[Union All Input 2]"
               name="Derived Column Output"
               startId="Package\Load DimCustomer\Add missing name DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load DimCustomer.Paths[Derived Column Output3]"
+              refId="Package\Load DimCustomer.Paths[Derived Column Output1]"
               endId="Package\Load DimCustomer\Union customer DQP.Inputs[Union All Input 1]"
               name="Derived Column Output"
               startId="Package\Load DimCustomer\Add duplicate customer DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load DimCustomer.Paths[Derived Column Output5]"
+              refId="Package\Load DimCustomer.Paths[Derived Column Output2]"
               endId="Package\Load DimCustomer\Union All.Inputs[Union All Input 3]"
               name="Derived Column Output"
               startId="Package\Load DimCustomer\Set Initial Customer Date.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load DimCustomer.Paths[Derived Column Output1]"
+              refId="Package\Load DimCustomer.Paths[Derived Column Output3]"
               endId="Package\Load DimCustomer\Insert into DimCustomer.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
               startId="Package\Load DimCustomer\Set New Record Effective Date.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load DimCustomer.Paths[Derived Column Output]"
+              refId="Package\Load DimCustomer.Paths[Derived Column Output4]"
               endId="Package\Load DimCustomer\Expire Old Record.Inputs[OLE DB Command Input]"
               name="Derived Column Output"
               startId="Package\Load DimCustomer\Set Old Record Expired Date.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load DimCustomer.Paths[Derived Column Output2]"
+              refId="Package\Load DimCustomer.Paths[Derived Column Output5]"
               endId="Package\Load DimCustomer\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
               name="Derived Column Output"
               startId="Package\Load DimCustomer\Fill missing postal data.Outputs[Derived Column Output]" />
@@ -7260,11 +7260,84 @@ LEFT JOIN dbo.employees AS m
           version="1">
           <components>
             <component
-              refId="Package\Load DimProduct\Expire Old Record"
+              refId="Package\Load DimProduct\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimProduct\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimProduct\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Output].Columns[ExpiredDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Output].Columns[ExpiredDate]"
+                      name="ExpiredDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBDATE)@[System::ContainerStartTime]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBDATE)@[System::ContainerStartTime]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimProduct\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimProduct\Expire Previous Product Version"
               componentClassID="Microsoft.OLEDBCommand"
               contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
               description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
-              name="Expire Old Record"
+              name="Expire Previous Product Version"
               usesDispositions="true"
               version="2">
               <properties>
@@ -7277,7 +7350,11 @@ LEFT JOIN dbo.employees AS m
                   description="The SQL command to be executed."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimProduct] SET [ExpiredDate] = ?, IsCurrent = 'No' WHERE [ProductReference] = ? AND [ExpiredDate] IS NULL</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE dbo.DimProduct
+SET ExpiredDate = ?,
+    IsCurrent = 0
+WHERE ProductReference = ?
+  AND ExpiredDate IS NULL;</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -7285,7 +7362,7 @@ LEFT JOIN dbo.employees AS m
               </properties>
               <connections>
                 <connection
-                  refId="Package\Load DimProduct\Expire Old Record.Connections[OleDbConnection]"
+                  refId="Package\Load DimProduct\Expire Previous Product Version.Connections[OleDbConnection]"
                   connectionManagerID="{58FC85FD-C554-4D82-8075-A416C6767C41}:external"
                   connectionManagerRefId="Project.ConnectionManagers[(local).Data Mart]"
                   description="The OLE DB runtime connection used to access the database."
@@ -7293,31 +7370,31 @@ LEFT JOIN dbo.employees AS m
               </connections>
               <inputs>
                 <input
-                  refId="Package\Load DimProduct\Expire Old Record.Inputs[OLE DB Command Input]"
+                  refId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input]"
                   errorOrTruncationOperation="Command Execution"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Command Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load DimProduct\Expire Old Record.Inputs[OLE DB Command Input].Columns[ProductReference]"
+                      refId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input].Columns[ProductReference]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="18"
                       cachedName="ProductReference"
-                      externalMetadataColumnId="Package\Load DimProduct\Expire Old Record.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      externalMetadataColumnId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
                       lineageId="Package\Load DimProduct\Product.Outputs[OLE DB Source Output].Columns[ProductReference]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Expire Old Record.Inputs[OLE DB Command Input].Columns[ExpiredDate]"
+                      refId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input].Columns[ExpiredDate]"
                       cachedDataType="dbDate"
                       cachedName="ExpiredDate"
-                      externalMetadataColumnId="Package\Load DimProduct\Expire Old Record.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
-                      lineageId="Package\Load DimProduct\Set Old Record Expired Date.Outputs[Derived Column Output].Columns[ExpiredDate]" />
+                      externalMetadataColumnId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Output].Columns[ExpiredDate]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Expire Old Record.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      refId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
                       dataType="dbDate"
                       name="Param_0">
                       <properties>
@@ -7328,7 +7405,7 @@ LEFT JOIN dbo.employees AS m
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Expire Old Record.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      refId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
                       codePage="1252"
                       dataType="str"
                       length="18"
@@ -7345,29 +7422,29 @@ LEFT JOIN dbo.employees AS m
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load DimProduct\Expire Old Record.Outputs[OLE DB Command Output]"
+                  refId="Package\Load DimProduct\Expire Previous Product Version.Outputs[OLE DB Command Output]"
                   exclusionGroup="1"
                   name="OLE DB Command Output"
-                  synchronousInputId="Package\Load DimProduct\Expire Old Record.Inputs[OLE DB Command Input]">
+                  synchronousInputId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load DimProduct\Expire Old Record.Outputs[OLE DB Command Error Output]"
+                  refId="Package\Load DimProduct\Expire Previous Product Version.Outputs[OLE DB Command Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Command Error Output"
-                  synchronousInputId="Package\Load DimProduct\Expire Old Record.Inputs[OLE DB Command Input]">
+                  synchronousInputId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load DimProduct\Expire Old Record.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      refId="Package\Load DimProduct\Expire Previous Product Version.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load DimProduct\Expire Old Record.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load DimProduct\Expire Previous Product Version.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load DimProduct\Expire Old Record.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load DimProduct\Expire Previous Product Version.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load DimProduct\Expire Old Record.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load DimProduct\Expire Previous Product Version.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -7376,11 +7453,106 @@ LEFT JOIN dbo.employees AS m
               </outputs>
             </component>
             <component
-              refId="Package\Load DimProduct\Insert into DimProduct"
+              refId="Package\Load DimProduct\Initialize new product version"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Initialize new product version"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimProduct\Initialize new product version.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimProduct\Initialize new product version.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Output].Columns[EffectiveDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Output].Columns[EffectiveDate]"
+                      name="EffectiveDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBDATE)@[System::ContainerStartTime]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBDATE)@[System::ContainerStartTime]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Output].Columns[IsCurrent]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Output].Columns[IsCurrent]"
+                      name="IsCurrent"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_BOOL) TRUE </property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_BOOL) TRUE </property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimProduct\Initialize new product version.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimProduct\Insert Destination"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="Insert into DimProduct"
+              name="Insert Destination"
               usesDispositions="true"
               version="4">
               <properties>
@@ -7433,7 +7605,7 @@ LEFT JOIN dbo.employees AS m
               </properties>
               <connections>
                 <connection
-                  refId="Package\Load DimProduct\Insert into DimProduct.Connections[OleDbConnection]"
+                  refId="Package\Load DimProduct\Insert Destination.Connections[OleDbConnection]"
                   connectionManagerID="{58FC85FD-C554-4D82-8075-A416C6767C41}:external"
                   connectionManagerRefId="Project.ConnectionManagers[(local).Data Mart]"
                   description="The OLE DB runtime connection used to access the database."
@@ -7441,178 +7613,177 @@ LEFT JOIN dbo.employees AS m
               </connections>
               <inputs>
                 <input
-                  refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input]"
+                  refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[ProductReference]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[ProductReference]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="18"
                       cachedName="ProductReference"
-                      externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[ProductReference]"
+                      externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductReference]"
                       lineageId="Package\Load DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductReference]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[Description]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[Description]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="60"
                       cachedName="Description"
-                      externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[Description]"
+                      externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Description]"
                       lineageId="Package\Load DimProduct\Union All.Outputs[Union All Output 1].Columns[Description]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[Family]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[Family]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="60"
                       cachedName="Family"
-                      externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[Family]"
+                      externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Family]"
                       lineageId="Package\Load DimProduct\Union All.Outputs[Union All Output 1].Columns[Family]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[Classification]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[Classification]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="20"
                       cachedName="Classification"
-                      externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[Classification]"
+                      externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Classification]"
                       lineageId="Package\Load DimProduct\Union All.Outputs[Union All Output 1].Columns[Classification]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[Category]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[Category]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="35"
                       cachedName="Category"
-                      externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
+                      externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
                       lineageId="Package\Load DimProduct\Union All.Outputs[Union All Output 1].Columns[Category]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[SupplierNumber]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[SupplierNumber]"
                       cachedDataType="numeric"
                       cachedName="SupplierNumber"
                       cachedPrecision="10"
-                      externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[SupplierNumber]"
+                      externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[SupplierNumber]"
                       lineageId="Package\Load DimProduct\Union All.Outputs[Union All Output 1].Columns[SupplierNumber]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[SupplierZone]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[SupplierZone]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="SupplierZone"
-                      externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[SupplierZone]"
+                      externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[SupplierZone]"
                       lineageId="Package\Load DimProduct\Union All.Outputs[Union All Output 1].Columns[SupplierZone]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[SupplierName]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[SupplierName]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="55"
                       cachedName="SupplierName"
-                      externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[SupplierName]"
+                      externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[SupplierName]"
                       lineageId="Package\Load DimProduct\Union All.Outputs[Union All Output 1].Columns[SupplierName]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[SupplierNationality]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[SupplierNationality]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="20"
                       cachedName="SupplierNationality"
-                      externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[SupplierNationality]"
+                      externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[SupplierNationality]"
                       lineageId="Package\Load DimProduct\Union All.Outputs[Union All Output 1].Columns[SupplierNationality]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[VatRate]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[VatRate]"
                       cachedDataType="numeric"
                       cachedName="VatRate"
                       cachedPrecision="2"
-                      externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[VatRate]"
+                      externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[VatRate]"
                       lineageId="Package\Load DimProduct\Union All.Outputs[Union All Output 1].Columns[VatRate]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[EffectiveDate]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[EffectiveDate]"
                       cachedDataType="dbDate"
                       cachedName="EffectiveDate"
-                      externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveDate]"
-                      lineageId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Output].Columns[EffectiveDate]" />
+                      externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveDate]"
+                      lineageId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Output].Columns[EffectiveDate]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[IsCurrent]"
-                      cachedDataType="wstr"
-                      cachedLength="3"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[IsCurrent]"
+                      cachedDataType="bool"
                       cachedName="IsCurrent"
-                      externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
-                      lineageId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Output].Columns[IsCurrent]" />
+                      externalMetadataColumnId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
+                      lineageId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Output].Columns[IsCurrent]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]"
                       dataType="i4"
                       name="ProductKey" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[ProductReference]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductReference]"
                       codePage="1252"
                       dataType="str"
                       length="18"
                       name="ProductReference" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[Description]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Description]"
                       codePage="1252"
                       dataType="str"
                       length="60"
                       name="Description" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[Family]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Family]"
                       codePage="1252"
                       dataType="str"
                       length="60"
                       name="Family" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[Classification]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Classification]"
                       codePage="1252"
                       dataType="str"
                       length="20"
                       name="Classification" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
                       codePage="1252"
                       dataType="str"
                       length="35"
                       name="Category" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[SupplierNumber]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[SupplierNumber]"
                       dataType="numeric"
                       name="SupplierNumber"
                       precision="10" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[SupplierZone]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[SupplierZone]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="SupplierZone" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[SupplierName]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[SupplierName]"
                       codePage="1252"
                       dataType="str"
                       length="55"
                       name="SupplierName" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[SupplierNationality]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[SupplierNationality]"
                       codePage="1252"
                       dataType="str"
                       length="20"
                       name="SupplierNationality" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[VatRate]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[VatRate]"
                       dataType="numeric"
                       name="VatRate"
                       precision="2" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveDate]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveDate]"
                       dataType="dbDate"
                       name="EffectiveDate" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[ExpiredDate]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ExpiredDate]"
                       dataType="dbDate"
                       name="ExpiredDate" />
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
+                      refId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
                       dataType="bool"
                       name="IsCurrent" />
                   </externalMetadataColumns>
@@ -7620,22 +7791,22 @@ LEFT JOIN dbo.employees AS m
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load DimProduct\Insert into DimProduct.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\Load DimProduct\Insert Destination.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\Load DimProduct\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load DimProduct\Insert into DimProduct.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load DimProduct\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load DimProduct\Insert into DimProduct.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load DimProduct\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load DimProduct\Insert into DimProduct.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load DimProduct\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -7690,7 +7861,13 @@ LEFT JOIN dbo.categories AS cat
 LEFT JOIN dbo.suplliers AS sup
     ON sup.number = p.supplyer
 LEFT JOIN dbo.zones AS z
-    ON z.code = sup.zone;</property>
+    ON z.code = sup.zone
+WHERE NOT EXISTS
+(
+    SELECT 1
+    FROM dbo.products_dqp AS q
+    WHERE q.reference = p.reference
+);</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -7980,176 +8157,6 @@ LEFT JOIN dbo.zones AS z
                       refId="Package\Load DimProduct\Product.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
                       lineageId="Package\Load DimProduct\Product.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\Load DimProduct\Set New Record Effective Date"
-              componentClassID="Microsoft.DerivedColumn"
-              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="Set New Record Effective Date"
-              usesDispositions="true">
-              <inputs>
-                <input
-                  refId="Package\Load DimProduct\Set New Record Effective Date.Inputs[Derived Column Input]"
-                  description="Input to the Derived Column Transformation"
-                  name="Derived Column Input">
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Output]"
-                  description="Default Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  name="Derived Column Output"
-                  synchronousInputId="Package\Load DimProduct\Set New Record Effective Date.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Output].Columns[EffectiveDate]"
-                      dataType="dbDate"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      lineageId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Output].Columns[EffectiveDate]"
-                      name="EffectiveDate"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">(DT_DBDATE)(@[System::ContainerStartTime])</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">(DT_DBDATE)(@[System::ContainerStartTime])</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Output].Columns[IsCurrent]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      length="3"
-                      lineageId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Output].Columns[IsCurrent]"
-                      name="IsCurrent"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">"Yes"</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">"Yes"</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Error Output]"
-                  description="Error Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Derived Column Error Output"
-                  synchronousInputId="Package\Load DimProduct\Set New Record Effective Date.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\Load DimProduct\Set Old Record Expired Date"
-              componentClassID="Microsoft.DerivedColumn"
-              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="Set Old Record Expired Date"
-              usesDispositions="true">
-              <inputs>
-                <input
-                  refId="Package\Load DimProduct\Set Old Record Expired Date.Inputs[Derived Column Input]"
-                  description="Input to the Derived Column Transformation"
-                  name="Derived Column Input">
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\Load DimProduct\Set Old Record Expired Date.Outputs[Derived Column Output]"
-                  description="Default Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  name="Derived Column Output"
-                  synchronousInputId="Package\Load DimProduct\Set Old Record Expired Date.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\Load DimProduct\Set Old Record Expired Date.Outputs[Derived Column Output].Columns[ExpiredDate]"
-                      dataType="dbDate"
-                      description="ExpiredDate"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      lineageId="Package\Load DimProduct\Set Old Record Expired Date.Outputs[Derived Column Output].Columns[ExpiredDate]"
-                      name="ExpiredDate"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">(DT_DBDATE)(@[System::ContainerStartTime])</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">(DT_DBDATE)(@[System::ContainerStartTime])</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\Load DimProduct\Set Old Record Expired Date.Outputs[Derived Column Error Output]"
-                  description="Error Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Derived Column Error Output"
-                  synchronousInputId="Package\Load DimProduct\Set Old Record Expired Date.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\Load DimProduct\Set Old Record Expired Date.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\Load DimProduct\Set Old Record Expired Date.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\Load DimProduct\Set Old Record Expired Date.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\Load DimProduct\Set Old Record Expired Date.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -8894,11 +8901,11 @@ LEFT JOIN dbo.zones AS z
               </outputs>
             </component>
             <component
-              refId="Package\Load DimProduct\Update DimProduct"
+              refId="Package\Load DimProduct\Update Product Type 1"
               componentClassID="Microsoft.OLEDBCommand"
               contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
               description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
-              name="Update DimProduct"
+              name="Update Product Type 1"
               usesDispositions="true"
               version="2">
               <properties>
@@ -8919,7 +8926,7 @@ LEFT JOIN dbo.zones AS z
               </properties>
               <connections>
                 <connection
-                  refId="Package\Load DimProduct\Update DimProduct.Connections[OleDbConnection]"
+                  refId="Package\Load DimProduct\Update Product Type 1.Connections[OleDbConnection]"
                   connectionManagerID="{58FC85FD-C554-4D82-8075-A416C6767C41}:external"
                   connectionManagerRefId="Project.ConnectionManagers[(local).Data Mart]"
                   description="The OLE DB runtime connection used to access the database."
@@ -8927,71 +8934,71 @@ LEFT JOIN dbo.zones AS z
               </connections>
               <inputs>
                 <input
-                  refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input]"
+                  refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input]"
                   errorOrTruncationOperation="Command Execution"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Command Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].Columns[Description]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].Columns[Description]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="60"
                       cachedName="Description"
-                      externalMetadataColumnId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      externalMetadataColumnId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
                       lineageId="Package\Load DimProduct\Product.Outputs[OLE DB Source Output].Columns[Description]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].Columns[ProductReference]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].Columns[ProductReference]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="18"
                       cachedName="ProductReference"
-                      externalMetadataColumnId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      externalMetadataColumnId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
                       lineageId="Package\Load DimProduct\Product.Outputs[OLE DB Source Output].Columns[ProductReference]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].Columns[SupplierName]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].Columns[SupplierName]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="55"
                       cachedName="SupplierName"
-                      externalMetadataColumnId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      externalMetadataColumnId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
                       lineageId="Package\Load DimProduct\Product.Outputs[OLE DB Source Output].Columns[SupplierName]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].Columns[SupplierNationality]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].Columns[SupplierNationality]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="20"
                       cachedName="SupplierNationality"
-                      externalMetadataColumnId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      externalMetadataColumnId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
                       lineageId="Package\Load DimProduct\Product.Outputs[OLE DB Source Output].Columns[SupplierNationality]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].Columns[SupplierNumber]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].Columns[SupplierNumber]"
                       cachedDataType="numeric"
                       cachedName="SupplierNumber"
                       cachedPrecision="10"
-                      externalMetadataColumnId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      externalMetadataColumnId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
                       lineageId="Package\Load DimProduct\Product.Outputs[OLE DB Source Output].Columns[SupplierNumber]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].Columns[SupplierZone]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].Columns[SupplierZone]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="SupplierZone"
-                      externalMetadataColumnId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      externalMetadataColumnId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
                       lineageId="Package\Load DimProduct\Product.Outputs[OLE DB Source Output].Columns[SupplierZone]" />
                     <inputColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].Columns[VatRate]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].Columns[VatRate]"
                       cachedDataType="numeric"
                       cachedName="VatRate"
                       cachedPrecision="2"
-                      externalMetadataColumnId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      externalMetadataColumnId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
                       lineageId="Package\Load DimProduct\Product.Outputs[OLE DB Source Output].Columns[VatRate]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
                       codePage="1252"
                       dataType="str"
                       length="60"
@@ -9004,7 +9011,7 @@ LEFT JOIN dbo.zones AS z
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
                       codePage="1252"
                       dataType="str"
                       length="55"
@@ -9017,7 +9024,7 @@ LEFT JOIN dbo.zones AS z
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
                       codePage="1252"
                       dataType="str"
                       length="20"
@@ -9030,7 +9037,7 @@ LEFT JOIN dbo.zones AS z
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
                       dataType="numeric"
                       name="Param_3"
                       precision="10">
@@ -9042,7 +9049,7 @@ LEFT JOIN dbo.zones AS z
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
                       codePage="1252"
                       dataType="str"
                       length="50"
@@ -9055,7 +9062,7 @@ LEFT JOIN dbo.zones AS z
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
                       dataType="numeric"
                       name="Param_5"
                       precision="2">
@@ -9067,7 +9074,7 @@ LEFT JOIN dbo.zones AS z
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
                       codePage="1252"
                       dataType="str"
                       length="18"
@@ -9084,29 +9091,29 @@ LEFT JOIN dbo.zones AS z
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load DimProduct\Update DimProduct.Outputs[OLE DB Command Output]"
+                  refId="Package\Load DimProduct\Update Product Type 1.Outputs[OLE DB Command Output]"
                   exclusionGroup="1"
                   name="OLE DB Command Output"
-                  synchronousInputId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input]">
+                  synchronousInputId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load DimProduct\Update DimProduct.Outputs[OLE DB Command Error Output]"
+                  refId="Package\Load DimProduct\Update Product Type 1.Outputs[OLE DB Command Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Command Error Output"
-                  synchronousInputId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input]">
+                  synchronousInputId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load DimProduct\Update DimProduct.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load DimProduct\Update Product Type 1.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load DimProduct\Update DimProduct.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load DimProduct\Update Product Type 1.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load DimProduct\Update DimProduct.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load DimProduct\Update Product Type 1.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -9118,22 +9125,22 @@ LEFT JOIN dbo.zones AS z
           <paths>
             <path
               refId="Package\Load DimProduct.Paths[Changing Attribute Updates Output]"
-              endId="Package\Load DimProduct\Update DimProduct.Inputs[OLE DB Command Input]"
+              endId="Package\Load DimProduct\Update Product Type 1.Inputs[OLE DB Command Input]"
               name="Changing Attribute Updates Output"
               startId="Package\Load DimProduct\Slowly Changing Dimension.Outputs[Changing Attribute Updates Output]" />
             <path
               refId="Package\Load DimProduct.Paths[Derived Column Output]"
-              endId="Package\Load DimProduct\Expire Old Record.Inputs[OLE DB Command Input]"
+              endId="Package\Load DimProduct\Expire Previous Product Version.Inputs[OLE DB Command Input]"
               name="Derived Column Output"
-              startId="Package\Load DimProduct\Set Old Record Expired Date.Outputs[Derived Column Output]" />
+              startId="Package\Load DimProduct\Derived Column.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load DimProduct.Paths[Derived Column Output1]"
-              endId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input]"
+              endId="Package\Load DimProduct\Insert Destination.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
-              startId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Output]" />
+              startId="Package\Load DimProduct\Initialize new product version.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load DimProduct.Paths[Historical Attribute Inserts Output]"
-              endId="Package\Load DimProduct\Set Old Record Expired Date.Inputs[Derived Column Input]"
+              endId="Package\Load DimProduct\Derived Column.Inputs[Derived Column Input]"
               name="Historical Attribute Inserts Output"
               startId="Package\Load DimProduct\Slowly Changing Dimension.Outputs[Historical Attribute Inserts Output]" />
             <path
@@ -9145,7 +9152,7 @@ LEFT JOIN dbo.zones AS z
               refId="Package\Load DimProduct.Paths[OLE DB Command Output]"
               endId="Package\Load DimProduct\Union All.Inputs[Union All Input 2]"
               name="OLE DB Command Output"
-              startId="Package\Load DimProduct\Expire Old Record.Outputs[OLE DB Command Output]" />
+              startId="Package\Load DimProduct\Expire Previous Product Version.Outputs[OLE DB Command Output]" />
             <path
               refId="Package\Load DimProduct.Paths[OLE DB Source Output]"
               endId="Package\Load DimProduct\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
@@ -9153,7 +9160,7 @@ LEFT JOIN dbo.zones AS z
               startId="Package\Load DimProduct\Product.Outputs[OLE DB Source Output]" />
             <path
               refId="Package\Load DimProduct.Paths[Union All Output 1]"
-              endId="Package\Load DimProduct\Set New Record Effective Date.Inputs[Derived Column Input]"
+              endId="Package\Load DimProduct\Initialize new product version.Inputs[Derived Column Input]"
               name="Union All Output 1"
               startId="Package\Load DimProduct\Union All.Outputs[Union All Output 1]" />
           </paths>
@@ -9188,26 +9195,26 @@ LEFT JOIN dbo.zones AS z
         <NodeLayout
           Size="188.8,41.6"
           Id="Package\Is DimCurrency Empty?"
-          TopLeft="110.714285949967,8.41176469850911" />
+          TopLeft="110.714285949967,13.7647058702876" />
         <NodeLayout
           Size="164.8,41.6"
           Id="Package\Load DimCurrency"
-          TopLeft="115.714285960611,89.4705881568697" />
+          TopLeft="115.714285960611,94.8235293286482" />
         <NodeLayout
           Size="168,41.6"
           Id="Package\Load DimCustomer"
-          TopLeft="697.857144342698,85.6470587484564" />
+          TopLeft="697.857144342698,90.9999999202349" />
         <NodeLayout
           Size="168.8,41.6"
           Id="Package\Load DimEmployee"
-          TopLeft="310.000000659909,87.9411763935044" />
+          TopLeft="310.000000659909,93.2941175652829" />
         <NodeLayout
           Size="159.2,41.6"
           Id="Package\Load DimProduct"
-          TopLeft="512.857143948881,86.4117646301391" />
+          TopLeft="503.5714296434,101.705882263792" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="201.614285955289,50.0117646985091">
+          TopLeft="201.614285955289,55.3647058702876">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -9236,7 +9243,7 @@ LEFT JOIN dbo.zones AS z
     design-time-name="Package\Is DimCurrency Empty?">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="139.2,41.6"
           Id="Package\Is DimCurrency Empty?\DimCurrency"
@@ -9264,7 +9271,9 @@ LEFT JOIN dbo.zones AS z
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -9350,21 +9359,17 @@ LEFT JOIN dbo.zones AS z
           Id="Package\Load DimCustomer\Insert into DimCustomer"
           TopLeft="215.699999016523,740.299998241662" />
         <NodeLayout
-          Size="177.6,41.6"
-          Id="Package\Load DimCustomer\Valid customer name"
-          TopLeft="373.999994426966,18.4000002384185" />
+          Size="222.4,41.6"
+          Id="Package\Load DimCustomer\Set New Record Effective Date"
+          TopLeft="193.699999344349,675.69999769032" />
         <NodeLayout
-          Size="212,41.6"
-          Id="Package\Load DimCustomer\Set Old Record Expired Date"
-          TopLeft="2.50000022351743,386.899997451901" />
+          Size="120,41.6"
+          Id="Package\Load DimCustomer\Union All"
+          TopLeft="246.899998867511,611.099997138977" />
         <NodeLayout
-          Size="208,41.6"
-          Id="Package\Load DimCustomer\Slowly Changing Dimension"
-          TopLeft="147.899999687076,267.299997720122" />
-        <NodeLayout
-          Size="176,41.6"
-          Id="Package\Load DimCustomer\Union customer DQP"
-          TopLeft="645.99999037385,256.999996230006" />
+          Size="179.2,41.6"
+          Id="Package\Load DimCustomer\Update DimCustomer"
+          TopLeft="322.699999538064,371.899997675419" />
         <NodeLayout
           Size="184.8,41.6"
           Id="Package\Load DimCustomer\Fill missing postal data"
@@ -9378,13 +9383,17 @@ LEFT JOIN dbo.zones AS z
           Id="Package\Load DimCustomer\Customer"
           TopLeft="184.299999776483,9.09999997019762" />
         <NodeLayout
-          Size="179.2,41.6"
-          Id="Package\Load DimCustomer\Update DimCustomer"
-          TopLeft="322.699999538064,371.899997675419" />
+          Size="208,41.6"
+          Id="Package\Load DimCustomer\Slowly Changing Dimension"
+          TopLeft="147.899999687076,267.299997720122" />
         <NodeLayout
-          Size="222.4,41.6"
-          Id="Package\Load DimCustomer\Set New Record Effective Date"
-          TopLeft="193.699999344349,675.69999769032" />
+          Size="196.8,41.6"
+          Id="Package\Load DimCustomer\Set Initial Customer Date"
+          TopLeft="213.999996811152,512.999993667006" />
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\Load DimCustomer\Valid customer name"
+          TopLeft="373.999994426966,18.4000002384185" />
         <NodeLayout
           Size="162.4,41.6"
           Id="Package\Load DimCustomer\Expire Old Record"
@@ -9394,49 +9403,17 @@ LEFT JOIN dbo.zones AS z
           Id="Package\Load DimCustomer\Add missing name DQP"
           TopLeft="640.999990448356,79.9999988079071" />
         <NodeLayout
-          Size="120,41.6"
-          Id="Package\Load DimCustomer\Union All"
-          TopLeft="246.899998867511,611.099997138977" />
+          Size="212,41.6"
+          Id="Package\Load DimCustomer\Set Old Record Expired Date"
+          TopLeft="2.50000022351743,386.899997451901" />
         <NodeLayout
           Size="212.8,41.6"
           Id="Package\Load DimCustomer\Add duplicate customer DQP"
           TopLeft="409.999993890524,189.999997228384" />
-        <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[Valid]"
-          TopLeft="434.533327760299,60.0000002384185">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-68.133331843217,33.999998420477"
-              Start="0,0"
-              End="-68.133331843217,26.499998420477">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,9.78214221687193" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,9.78214221687193"
-                    Point2="0,13.7821422168719"
-                    Point3="-4,13.7821422168719" />
-                  <mssgle:LineSegment
-                    End="-64.133331843217,13.7821422168719" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-64.133331843217,13.7821422168719"
-                    Point2="-68.133331843217,13.7821422168719"
-                    Point3="-68.133331843217,17.7821422168719" />
-                  <mssgle:LineSegment
-                    End="-68.133331843217,26.499998420477" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-45.4178377966085,18.7821422168719,22.70234375,9.7490234375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+        <NodeLayout
+          Size="176,41.6"
+          Id="Package\Load DimCustomer\Union customer DQP"
+          TopLeft="645.99999037385,256.999996230006" />
         <EdgeLayout
           Id="Package\Load DimCustomer.Paths[Union All Output 11]"
           TopLeft="733.99999037385,298.599996230006">
@@ -9468,7 +9445,9 @@ LEFT JOIN dbo.zones AS z
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -9490,7 +9469,9 @@ LEFT JOIN dbo.zones AS z
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -9524,7 +9505,9 @@ LEFT JOIN dbo.zones AS z
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -9558,7 +9541,45 @@ LEFT JOIN dbo.zones AS z
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimCustomer.Paths[New Output]"
+          TopLeft="251.899999687076,308.899997720122">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="60.4999971240757,204.099995946884"
+              Start="0,0"
+              End="60.4999971240757,196.599995946884">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,98.0499979734422" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,98.0499979734422"
+                    Point2="0,102.049997973442"
+                    Point3="4,102.049997973442" />
+                  <mssgle:LineSegment
+                    End="56.4999971240757,102.049997973442" />
+                  <mssgle:CubicBezierSegment
+                    Point1="56.4999971240757,102.049997973442"
+                    Point2="60.4999971240757,102.049997973442"
+                    Point3="60.4999971240757,106.049997973442" />
+                  <mssgle:LineSegment
+                    End="60.4999971240757,196.599995946884" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="3.15861184328786,107.049997973442,54.1827734375,11.43359375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -9706,75 +9727,7 @@ LEFT JOIN dbo.zones AS z
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[Derived Column Output4]"
-          TopLeft="735.399990448356,121.599998807907">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="26.599999925494,135.399997422099"
-              Start="0,0"
-              End="26.599999925494,127.899997422099">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,76.5081065753022" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,76.5081065753022"
-                    Point2="0,80.5081065753022"
-                    Point3="4,80.5081065753022" />
-                  <mssgle:LineSegment
-                    End="22.599999925494,80.5081065753022" />
-                  <mssgle:CubicBezierSegment
-                    Point1="22.599999925494,80.5081065753022"
-                    Point2="26.599999925494,80.5081065753022"
-                    Point3="26.599999925494,84.5081065753022" />
-                  <mssgle:LineSegment
-                    End="26.599999925494,127.899997422099" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[Derived Column Output3]"
-          TopLeft="516.399993890524,231.599997228384">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="217.599996483326,25.3999990016222"
-              Start="0,0"
-              End="217.599996483326,17.8999990016222">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,8.69999950081112" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,8.69999950081112"
-                    Point2="0,12.6999995008111"
-                    Point3="4,12.6999995008111" />
-                  <mssgle:LineSegment
-                    End="213.599996483326,12.6999995008111" />
-                  <mssgle:CubicBezierSegment
-                    Point1="213.599996483326,12.6999995008111"
-                    Point2="217.599996483326,12.6999995008111"
-                    Point3="217.599996483326,16.6999995008111" />
-                  <mssgle:LineSegment
-                    End="217.599996483326,17.8999990016222" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[Derived Column Output2]"
+          Id="Package\Load DimCustomer.Paths[Derived Column Output5]"
           TopLeft="93.3999999850989,240.599997094274">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9804,33 +9757,13 @@ LEFT JOIN dbo.zones AS z
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[Derived Column Output1]"
-          TopLeft="308.899999180436,717.29999769032">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,23.0000005513419"
-              Start="0,0"
-              End="0,15.5000005513419">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,15.5000005513419" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[Derived Column Output]"
+          Id="Package\Load DimCustomer.Paths[Derived Column Output4]"
           TopLeft="107.099999970198,428.499997451901">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9848,7 +9781,141 @@ LEFT JOIN dbo.zones AS z
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimCustomer.Paths[Derived Column Output3]"
+          TopLeft="308.899999180436,717.29999769032">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,23.0000005513419"
+              Start="0,0"
+              End="0,15.5000005513419">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.5000005513419" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimCustomer.Paths[Derived Column Output2]"
+          TopLeft="312.399996811152,554.599993667007">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.1666687230263,56.5000034719703"
+              Start="0,0"
+              End="13.1666687230263,49.0000034719703">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.453949424193" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.453949424193"
+                    Point2="0,33.453949424193"
+                    Point3="4,33.453949424193" />
+                  <mssgle:LineSegment
+                    End="9.16666872302631,33.453949424193" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.16666872302631,33.453949424193"
+                    Point2="13.1666687230263,33.453949424193"
+                    Point3="13.1666687230263,37.453949424193" />
+                  <mssgle:LineSegment
+                    End="13.1666687230263,49.0000034719703" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimCustomer.Paths[Derived Column Output1]"
+          TopLeft="516.399993890524,231.599997228384">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="217.599996483326,25.3999990016222"
+              Start="0,0"
+              End="217.599996483326,17.8999990016222">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.69999950081112" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.69999950081112"
+                    Point2="0,12.6999995008111"
+                    Point3="4,12.6999995008111" />
+                  <mssgle:LineSegment
+                    End="213.599996483326,12.6999995008111" />
+                  <mssgle:CubicBezierSegment
+                    Point1="213.599996483326,12.6999995008111"
+                    Point2="217.599996483326,12.6999995008111"
+                    Point3="217.599996483326,16.6999995008111" />
+                  <mssgle:LineSegment
+                    End="217.599996483326,17.8999990016222" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimCustomer.Paths[Derived Column Output]"
+          TopLeft="735.399990448356,121.599998807907">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="26.599999925494,135.399997422099"
+              Start="0,0"
+              End="26.599999925494,127.899997422099">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,76.5081065753022" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,76.5081065753022"
+                    Point2="0,80.5081065753022"
+                    Point3="4,80.5081065753022" />
+                  <mssgle:LineSegment
+                    End="22.599999925494,80.5081065753022" />
+                  <mssgle:CubicBezierSegment
+                    Point1="22.599999925494,80.5081065753022"
+                    Point2="26.599999925494,80.5081065753022"
+                    Point3="26.599999925494,84.5081065753022" />
+                  <mssgle:LineSegment
+                    End="26.599999925494,127.899997422099" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -9887,78 +9954,40 @@ LEFT JOIN dbo.zones AS z
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="196.8,41.6"
-          Id="Package\Load DimCustomer\Set Initial Customer Date"
-          TopLeft="213.999996811152,512.999993667006" />
         <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[New Output]"
-          TopLeft="251.899999687076,308.899997720122">
+          Id="Package\Load DimCustomer.Paths[Valid]"
+          TopLeft="434.533327760299,60.0000002384185">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="60.4999971240757,204.099995946884"
+              EndConnector="-68.133331843217,33.999998420477"
               Start="0,0"
-              End="60.4999971240757,196.599995946884">
+              End="-68.133331843217,26.499998420477">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,98.0499979734422" />
+                    End="0,9.78214221687193" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,98.0499979734422"
-                    Point2="0,102.049997973442"
-                    Point3="4,102.049997973442" />
+                    Point1="0,9.78214221687193"
+                    Point2="0,13.7821422168719"
+                    Point3="-4,13.7821422168719" />
                   <mssgle:LineSegment
-                    End="56.4999971240757,102.049997973442" />
+                    End="-64.133331843217,13.7821422168719" />
                   <mssgle:CubicBezierSegment
-                    Point1="56.4999971240757,102.049997973442"
-                    Point2="60.4999971240757,102.049997973442"
-                    Point3="60.4999971240757,106.049997973442" />
+                    Point1="-64.133331843217,13.7821422168719"
+                    Point2="-68.133331843217,13.7821422168719"
+                    Point3="-68.133331843217,17.7821422168719" />
                   <mssgle:LineSegment
-                    End="60.4999971240757,196.599995946884" />
+                    End="-68.133331843217,26.499998420477" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="3.15861184328786,107.049997973442,54.1827734375,11.43359375"
+              BoundingBox="-45.4178377966085,18.7821422168719,22.70234375,9.7490234375"
               RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[Derived Column Output5]"
-          TopLeft="312.399996811152,554.599993667007">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="13.1666687230263,56.5000034719703"
-              Start="0,0"
-              End="13.1666687230263,49.0000034719703">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,29.453949424193" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,29.453949424193"
-                    Point2="0,33.453949424193"
-                    Point3="4,33.453949424193" />
-                  <mssgle:LineSegment
-                    End="9.16666872302631,33.453949424193" />
-                  <mssgle:CubicBezierSegment
-                    Point1="9.16666872302631,33.453949424193"
-                    Point2="13.1666687230263,33.453949424193"
-                    Point3="13.1666687230263,37.453949424193" />
-                  <mssgle:LineSegment
-                    End="13.1666687230263,49.0000034719703" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -9997,6 +10026,27 @@ LEFT JOIN dbo.zones AS z
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimCustomer\Customers DQP">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimCustomer\Customer">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -10140,27 +10190,6 @@ LEFT JOIN dbo.zones AS z
   &lt;DateVariable&gt;System::ContainerStartTime&lt;/DateVariable&gt;
   &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
 &lt;/SCDWizardMetadata&gt;</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load DimCustomer\Customers DQP">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load DimCustomer\Customer">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -10595,46 +10624,46 @@ LEFT JOIN dbo.zones AS z
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="212,41.6"
-          Id="Package\Load DimProduct\Set Old Record Expired Date"
-          TopLeft="17.5,208.7" />
-        <NodeLayout
-          Size="169.6,41.6"
-          Id="Package\Load DimProduct\Update DimProduct"
-          TopLeft="291.7,208.7" />
-        <NodeLayout
           Size="114.4,41.6"
           Id="Package\Load DimProduct\Product"
-          TopLeft="173.7,5.49999999999995" />
+          TopLeft="508.3,5.49999999999995" />
+        <NodeLayout
+          Size="228,41.6"
+          Id="Package\Load DimProduct\Expire Previous Product Version"
+          TopLeft="340.1,310.3" />
+        <NodeLayout
+          Size="216.8,41.6"
+          Id="Package\Load DimProduct\Initialize new product version"
+          TopLeft="484.3,513.5" />
         <NodeLayout
           Size="208,41.6"
           Id="Package\Load DimProduct\Slowly Changing Dimension"
-          TopLeft="126.9,107.1" />
+          TopLeft="461.5,107.1" />
         <NodeLayout
           Size="120,41.6"
           Id="Package\Load DimProduct\Union All"
-          TopLeft="170.9,411.9" />
-        <NodeLayout
-          Size="222.4,41.6"
-          Id="Package\Load DimProduct\Set New Record Effective Date"
-          TopLeft="149.7,513.5" />
+          TopLeft="505.5,411.9" />
         <NodeLayout
           Size="162.4,41.6"
-          Id="Package\Load DimProduct\Expire Old Record"
-          TopLeft="5.50000000000003,310.3" />
+          Id="Package\Load DimProduct\Insert Destination"
+          TopLeft="484.3,615.1" />
         <NodeLayout
-          Size="184.8,41.6"
-          Id="Package\Load DimProduct\Insert into DimProduct"
-          TopLeft="149.7,615.099999999999" />
+          Size="186.4,41.6"
+          Id="Package\Load DimProduct\Update Product Type 1"
+          TopLeft="626.3,208.7" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Load DimProduct\Derived Column"
+          TopLeft="352.1,208.7" />
         <EdgeLayout
           Id="Package\Load DimProduct.Paths[Union All Output 1]"
-          TopLeft="230.9,453.5">
+          TopLeft="565.5,453.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="30,59.9999999999999"
+              EndConnector="27.2,60.0000000000001"
               Start="0,0"
-              End="30,52.4999999999999">
+              End="27.2,52.5000000000001">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
@@ -10645,26 +10674,24 @@ LEFT JOIN dbo.zones AS z
                     Point2="0,30"
                     Point3="4,30" />
                   <mssgle:LineSegment
-                    End="26,30" />
+                    End="23.2,30" />
                   <mssgle:CubicBezierSegment
-                    Point1="26,30"
-                    Point2="30,30"
-                    Point3="30,34" />
+                    Point1="23.2,30"
+                    Point2="27.2,30"
+                    Point3="27.2,34" />
                   <mssgle:LineSegment
-                    End="30,52.4999999999999" />
+                    End="27.2,52.5000000000001" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimProduct.Paths[OLE DB Source Output]"
-          TopLeft="230.9,47.1">
+          TopLeft="565.5,47.1">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -10681,20 +10708,18 @@ LEFT JOIN dbo.zones AS z
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimProduct.Paths[OLE DB Command Output]"
-          TopLeft="86.7,351.9">
+          TopLeft="454.1,351.9">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="125.533333333333,59.9999999999999"
+              EndConnector="92.7333333333333,59.9999999999999"
               Start="0,0"
-              End="125.533333333333,52.4999999999999">
+              End="92.7333333333333,52.4999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
@@ -10705,32 +10730,30 @@ LEFT JOIN dbo.zones AS z
                     Point2="0,35.5263157894736"
                     Point3="4,35.5263157894736" />
                   <mssgle:LineSegment
-                    End="121.533333333333,35.5263157894736" />
+                    End="88.7333333333333,35.5263157894736" />
                   <mssgle:CubicBezierSegment
-                    Point1="121.533333333333,35.5263157894736"
-                    Point2="125.533333333333,35.5263157894736"
-                    Point3="125.533333333333,39.5263157894736" />
+                    Point1="88.7333333333333,35.5263157894736"
+                    Point2="92.7333333333333,35.5263157894736"
+                    Point3="92.7333333333333,39.5263157894736" />
                   <mssgle:LineSegment
-                    End="125.533333333333,52.4999999999999" />
+                    End="92.7333333333333,52.4999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimProduct.Paths[New Output]"
-          TopLeft="230.9,148.7">
+          TopLeft="565.5,148.7">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="18.6666666666667,263.2"
+              EndConnector="18.6666666666666,263.2"
               Start="0,0"
-              End="18.6666666666667,255.7">
+              End="18.6666666666666,255.7">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
@@ -10741,13 +10764,13 @@ LEFT JOIN dbo.zones AS z
                     Point2="0,155.842105263158"
                     Point3="4,155.842105263158" />
                   <mssgle:LineSegment
-                    End="14.6666666666667,155.842105263158" />
+                    End="14.6666666666666,155.842105263158" />
                   <mssgle:CubicBezierSegment
-                    Point1="14.6666666666667,155.842105263158"
-                    Point2="18.6666666666667,155.842105263158"
-                    Point3="18.6666666666667,159.842105263158" />
+                    Point1="14.6666666666666,155.842105263158"
+                    Point2="18.6666666666666,155.842105263158"
+                    Point3="18.6666666666666,159.842105263158" />
                   <mssgle:LineSegment
-                    End="18.6666666666667,255.7" />
+                    End="18.6666666666666,255.7" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -10760,13 +10783,13 @@ LEFT JOIN dbo.zones AS z
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimProduct.Paths[Historical Attribute Inserts Output]"
-          TopLeft="180.9,148.7">
+          TopLeft="515.5,148.7">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-57.4,59.9999999999999"
+              EndConnector="-87,59.9999999999999"
               Start="0,0"
-              End="-57.4,52.4999999999999">
+              End="-87,52.4999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
@@ -10777,68 +10800,32 @@ LEFT JOIN dbo.zones AS z
                     Point2="0,20.506329113924"
                     Point3="-4,20.506329113924" />
                   <mssgle:LineSegment
-                    End="-53.4,20.506329113924" />
+                    End="-83,20.506329113924" />
                   <mssgle:CubicBezierSegment
-                    Point1="-53.4,20.506329113924"
-                    Point2="-57.4,20.506329113924"
-                    Point3="-57.4,24.506329113924" />
+                    Point1="-83,20.506329113924"
+                    Point2="-87,20.506329113924"
+                    Point3="-87,24.506329113924" />
                   <mssgle:LineSegment
-                    End="-57.4,52.4999999999999" />
+                    End="-87,52.4999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-103.75638671875,25.506329113924,150.1127734375,11.609375"
+              BoundingBox="-118.55638671875,25.506329113924,150.1127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimProduct.Paths[Derived Column Output1]"
-          TopLeft="260.9,555.1">
+          TopLeft="592.7,555.1">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-18.7999999999999,59.9999999999999"
+              EndConnector="-27.2,60"
               Start="0,0"
-              End="-18.7999999999999,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,25.9999999999999" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,25.9999999999999"
-                    Point2="0,29.9999999999999"
-                    Point3="-4,29.9999999999999" />
-                  <mssgle:LineSegment
-                    End="-14.7999999999999,29.9999999999999" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-14.7999999999999,29.9999999999999"
-                    Point2="-18.7999999999999,29.9999999999999"
-                    Point3="-18.7999999999999,33.9999999999999" />
-                  <mssgle:LineSegment
-                    End="-18.7999999999999,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load DimProduct.Paths[Derived Column Output]"
-          TopLeft="123.5,250.3">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-36.8,59.9999999999999"
-              Start="0,0"
-              End="-36.8,52.4999999999999">
+              End="-27.2,52.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
@@ -10849,32 +10836,64 @@ LEFT JOIN dbo.zones AS z
                     Point2="0,30"
                     Point3="-4,30" />
                   <mssgle:LineSegment
-                    End="-32.8,30" />
+                    End="-23.2,30" />
                   <mssgle:CubicBezierSegment
-                    Point1="-32.8,30"
-                    Point2="-36.8,30"
-                    Point3="-36.8,34" />
+                    Point1="-23.2,30"
+                    Point2="-27.2,30"
+                    Point3="-27.2,34" />
                   <mssgle:LineSegment
-                    End="-36.8,52.4999999999999" />
+                    End="-27.2,52.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimProduct.Paths[Derived Column Output]"
+          TopLeft="428.5,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="25.6,59.9999999999999"
+              Start="0,0"
+              End="25.6,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="4,30" />
+                  <mssgle:LineSegment
+                    End="21.6,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="21.6,30"
+                    Point2="25.6,30"
+                    Point3="25.6,34" />
+                  <mssgle:LineSegment
+                    End="25.6,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimProduct.Paths[Changing Attribute Updates Output]"
-          TopLeft="280.9,148.7">
+          TopLeft="615.5,148.7">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="95.6,59.9999999999999"
+              EndConnector="104,60"
               Start="0,0"
-              End="95.6,52.4999999999999">
+              End="104,52.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
@@ -10885,20 +10904,20 @@ LEFT JOIN dbo.zones AS z
                     Point2="0,20.506329113924"
                     Point3="4,20.506329113924" />
                   <mssgle:LineSegment
-                    End="91.6,20.506329113924" />
+                    End="100,20.506329113924" />
                   <mssgle:CubicBezierSegment
-                    Point1="91.6,20.506329113924"
-                    Point2="95.6,20.506329113924"
-                    Point3="95.6,24.506329113924" />
+                    Point1="100,20.506329113924"
+                    Point2="104,20.506329113924"
+                    Point3="104,24.506329113924" />
                   <mssgle:LineSegment
-                    End="95.6,52.4999999999999" />
+                    End="104,52.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-30.73390625,25.506329113924,157.0678125,11.6630859375"
+              BoundingBox="-26.53390625,25.506329113924,157.0678125,11.6630859375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -11002,14 +11021,14 @@ LEFT JOIN dbo.zones AS z
   &lt;ValueExpired /&gt;
   &lt;StartDateColumn&gt;EffectiveDate&lt;/StartDateColumn&gt;
   &lt;EndDateColumn&gt;ExpiredDate&lt;/EndDateColumn&gt;
-  &lt;DateVariable&gt;System::ContainerStartTime&lt;/DateVariable&gt;
+  &lt;DateVariable&gt;System::CreationDate&lt;/DateVariable&gt;
   &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
 &lt;/SCDWizardMetadata&gt;</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load DimProduct\Insert into DimProduct">
+    design-time-name="Package\Load DimProduct\Insert Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
