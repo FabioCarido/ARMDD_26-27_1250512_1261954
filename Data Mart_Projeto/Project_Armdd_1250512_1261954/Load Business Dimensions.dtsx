@@ -12,8 +12,8 @@
   DTS:ObjectName="Load Business Dimensions"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="39"
-  DTS:VersionGUID="{97004CDB-74B4-42B5-98B4-1F4886A51A29}">
+  DTS:VersionBuild="43"
+  DTS:VersionGUID="{DBA4E85C-CCAD-4E97-A1CC-DAB8D1E14D66}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -661,21 +661,33 @@
     c.address AS Address,
     c.clity AS City,
 
-    CASE
-        WHEN p.FullZipCode IS NULL THEN NULL
-        WHEN s.SpacePosition &gt; 0
-            THEN LEFT(p.FullZipCode, s.SpacePosition - 1)
-        ELSE p.FullZipCode
-    END AS ZipCode,
+    COALESCE(
+        NULLIF(
+            CASE
+                WHEN p.FullZipCode IS NULL THEN NULL
+                WHEN s.SpacePosition &gt; 0
+                    THEN LEFT(p.FullZipCode, s.SpacePosition - 1)
+                ELSE p.FullZipCode
+            END,
+            ''
+        ),
+        'Unknown'
+    ) AS ZipCode,
 
-    CASE
-        WHEN p.FullZipCode IS NULL OR s.SpacePosition = 0 THEN NULL
-        ELSE LTRIM(SUBSTRING(
-            p.FullZipCode,
-            s.SpacePosition + 1,
-            LEN(p.FullZipCode)
-        ))
-    END AS ZipCodeCity,
+    COALESCE(
+        NULLIF(
+            CASE
+                WHEN p.FullZipCode IS NULL OR s.SpacePosition = 0 THEN NULL
+                ELSE LTRIM(SUBSTRING(
+                    p.FullZipCode,
+                    s.SpacePosition + 1,
+                    LEN(p.FullZipCode)
+                ))
+            END,
+            ''
+        ),
+        'Unknown'
+    ) AS ZipCodeCity,
 
     ISNULL(z.zone, 'No zone') AS Zone,
     c.[type] AS TypeOfCustomer,
@@ -1192,7 +1204,7 @@ CROSS APPLY (VALUES (CHARINDEX(' ', p.FullZipCode))) AS s(SpacePosition);</prope
                   description="The SQL command to be executed."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimCustomer] SET [ExpiredDate] = ?, IsCurrent = 'No' WHERE [CustomerNumber] = ? AND [ExpiredDate] IS NULL</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimCustomer] SET [ExpiredDate] = ?, IsCurrent = 0 WHERE [CustomerNumber] = ? AND [ExpiredDate] IS NULL</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1508,8 +1520,7 @@ CROSS APPLY (VALUES (CHARINDEX(' ', p.FullZipCode))) AS s(SpacePosition);</prope
                       lineageId="Package\Load DimCustomer\Set New Record Effective Date.Outputs[Derived Column Output].Columns[EffectiveDate]" />
                     <inputColumn
                       refId="Package\Load DimCustomer\Insert into DimCustomer.Inputs[OLE DB Destination Input].Columns[IsCurrent]"
-                      cachedDataType="wstr"
-                      cachedLength="3"
+                      cachedDataType="i4"
                       cachedName="IsCurrent"
                       externalMetadataColumnId="Package\Load DimCustomer\Insert into DimCustomer.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
                       lineageId="Package\Load DimCustomer\Set New Record Effective Date.Outputs[Derived Column Output].Columns[IsCurrent]" />
@@ -1711,10 +1722,9 @@ CROSS APPLY (VALUES (CHARINDEX(' ', p.FullZipCode))) AS s(SpacePosition);</prope
                     </outputColumn>
                     <outputColumn
                       refId="Package\Load DimCustomer\Set New Record Effective Date.Outputs[Derived Column Output].Columns[IsCurrent]"
-                      dataType="wstr"
+                      dataType="i4"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      length="3"
                       lineageId="Package\Load DimCustomer\Set New Record Effective Date.Outputs[Derived Column Output].Columns[IsCurrent]"
                       name="IsCurrent"
                       truncationRowDisposition="FailComponent">
@@ -1723,13 +1733,13 @@ CROSS APPLY (VALUES (CHARINDEX(' ', p.FullZipCode))) AS s(SpacePosition);</prope
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">"Yes"</property>
+                          name="Expression">1</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">"Yes"</property>
+                          name="FriendlyExpression">1</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -3361,7 +3371,7 @@ CROSS APPLY (VALUES (CHARINDEX(' ', p.FullZipCode))) AS s(SpacePosition);</prope
                       refId="Package\Load DimCustomer\Update DimCustomer.Inputs[OLE DB Command Input].ExternalColumns[Param_13]"
                       codePage="1252"
                       dataType="str"
-                      length="43"
+                      length="50"
                       name="Param_13">
                       <properties>
                         <property
@@ -3798,7 +3808,7 @@ LEFT JOIN dbo.employees AS m
                   description="The SQL command to be executed."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimEmployee] SET [ExpiredDate] = ?, IsCurrent = 'No'  WHERE [EmployeeNumber] = ? AND [ExpiredDate] IS NULL</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimEmployee] SET [ExpiredDate] = ?, IsCurrent = 0 WHERE [EmployeeNumber] = ? AND [ExpiredDate] IS NULL</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -4035,8 +4045,7 @@ LEFT JOIN dbo.employees AS m
                       lineageId="Package\Load DimEmployee\Set New Record Effective Date.Outputs[Derived Column Output].Columns[EffectiveDate]" />
                     <inputColumn
                       refId="Package\Load DimEmployee\Insert into DimEmployee.Inputs[OLE DB Destination Input].Columns[IsCurrent]"
-                      cachedDataType="wstr"
-                      cachedLength="3"
+                      cachedDataType="i4"
                       cachedName="IsCurrent"
                       externalMetadataColumnId="Package\Load DimEmployee\Insert into DimEmployee.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
                       lineageId="Package\Load DimEmployee\Set New Record Effective Date.Outputs[Derived Column Output].Columns[IsCurrent]" />
@@ -4179,10 +4188,9 @@ LEFT JOIN dbo.employees AS m
                     </outputColumn>
                     <outputColumn
                       refId="Package\Load DimEmployee\Set New Record Effective Date.Outputs[Derived Column Output].Columns[IsCurrent]"
-                      dataType="wstr"
+                      dataType="i4"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      length="3"
                       lineageId="Package\Load DimEmployee\Set New Record Effective Date.Outputs[Derived Column Output].Columns[IsCurrent]"
                       name="IsCurrent"
                       truncationRowDisposition="FailComponent">
@@ -4191,13 +4199,13 @@ LEFT JOIN dbo.employees AS m
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">"Yes"</property>
+                          name="Expression">1</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">"Yes"</property>
+                          name="FriendlyExpression">1</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -5134,7 +5142,7 @@ LEFT JOIN dbo.employees AS m
                   description="The SQL command to be executed."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimProduct] SET [ExpiredDate] = ?, IsCurrent = 'No' WHERE [ProductReference] = ? AND [ExpiredDate] IS NULL</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimProduct] SET [ExpiredDate] = ?, IsCurrent = 0 WHERE [ProductReference] = ? AND [ExpiredDate] IS NULL</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -5390,8 +5398,7 @@ LEFT JOIN dbo.employees AS m
                       lineageId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Output].Columns[EffectiveDate]" />
                     <inputColumn
                       refId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].Columns[IsCurrent]"
-                      cachedDataType="wstr"
-                      cachedLength="3"
+                      cachedDataType="i4"
                       cachedName="IsCurrent"
                       externalMetadataColumnId="Package\Load DimProduct\Insert into DimProduct.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
                       lineageId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Output].Columns[IsCurrent]" />
@@ -5891,10 +5898,9 @@ LEFT JOIN dbo.zones AS z
                     </outputColumn>
                     <outputColumn
                       refId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Output].Columns[IsCurrent]"
-                      dataType="wstr"
+                      dataType="i4"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      length="3"
                       lineageId="Package\Load DimProduct\Set New Record Effective Date.Outputs[Derived Column Output].Columns[IsCurrent]"
                       name="IsCurrent"
                       truncationRowDisposition="FailComponent">
@@ -5903,13 +5909,13 @@ LEFT JOIN dbo.zones AS z
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">"Yes"</property>
+                          name="Expression">1</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">"Yes"</property>
+                          name="FriendlyExpression">1</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -7093,7 +7099,7 @@ LEFT JOIN dbo.zones AS z
     design-time-name="Package\Is DimCurrency Empty?">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="139.2,41.6"
           Id="Package\Is DimCurrency Empty?\DimCurrency"
@@ -7121,7 +7127,9 @@ LEFT JOIN dbo.zones AS z
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -7197,13 +7205,71 @@ LEFT JOIN dbo.zones AS z
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="123.2,41.6"
-          Id="Package\Load DimCustomer\Customer"
-          TopLeft="169.3,5.49999999999995" />
-        <NodeLayout
           Size="208,41.6"
           Id="Package\Load DimCustomer\Slowly Changing Dimension"
           TopLeft="126.9,107.1" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Load DimCustomer\Update DimCustomer"
+          TopLeft="291.7,208.7" />
+        <NodeLayout
+          Size="222.4,41.6"
+          Id="Package\Load DimCustomer\Set New Record Effective Date"
+          TopLeft="149.7,513.5" />
+        <NodeLayout
+          Size="120,41.6"
+          Id="Package\Load DimCustomer\Union All"
+          TopLeft="170.9,411.9" />
+        <NodeLayout
+          Size="194.4,41.6"
+          Id="Package\Load DimCustomer\Insert into DimCustomer"
+          TopLeft="149.7,615.099999999999" />
+        <NodeLayout
+          Size="212,41.6"
+          Id="Package\Load DimCustomer\Set Old Record Expired Date"
+          TopLeft="17.5,208.7" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Load DimCustomer\Expire Old Record"
+          TopLeft="5.50000000000003,310.3" />
+        <NodeLayout
+          Size="123.2,41.6"
+          Id="Package\Load DimCustomer\Customer"
+          TopLeft="169.3,5.49999999999995" />
+        <EdgeLayout
+          Id="Package\Load DimCustomer.Paths[Union All Output 1]"
+          TopLeft="230.9,453.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="30,59.9999999999999"
+              Start="0,0"
+              End="30,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="4,30" />
+                  <mssgle:LineSegment
+                    End="26,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="26,30"
+                    Point2="30,30"
+                    Point3="30,34" />
+                  <mssgle:LineSegment
+                    End="30,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimCustomer.Paths[OLE DB Source Output]"
           TopLeft="230.9,47.1">
@@ -7226,76 +7292,32 @@ LEFT JOIN dbo.zones AS z
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="212,41.6"
-          Id="Package\Load DimCustomer\Set Old Record Expired Date"
-          TopLeft="17.5,208.7" />
         <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[Historical Attribute Inserts Output]"
-          TopLeft="180.9,148.7">
+          Id="Package\Load DimCustomer.Paths[OLE DB Command Output]"
+          TopLeft="86.7,351.9">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-57.4,59.9999999999999"
+              EndConnector="125.533333333333,59.9999999999999"
               Start="0,0"
-              End="-57.4,52.4999999999999">
+              End="125.533333333333,52.4999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,16.506329113924" />
+                    End="0,31.5263157894736" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,16.506329113924"
-                    Point2="0,20.506329113924"
-                    Point3="-4,20.506329113924" />
+                    Point1="0,31.5263157894736"
+                    Point2="0,35.5263157894736"
+                    Point3="4,35.5263157894736" />
                   <mssgle:LineSegment
-                    End="-53.4,20.506329113924" />
+                    End="121.533333333333,35.5263157894736" />
                   <mssgle:CubicBezierSegment
-                    Point1="-53.4,20.506329113924"
-                    Point2="-57.4,20.506329113924"
-                    Point3="-57.4,24.506329113924" />
+                    Point1="121.533333333333,35.5263157894736"
+                    Point2="125.533333333333,35.5263157894736"
+                    Point3="125.533333333333,39.5263157894736" />
                   <mssgle:LineSegment
-                    End="-57.4,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-103.75638671875,25.506329113924,150.1127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="162.4,41.6"
-          Id="Package\Load DimCustomer\Expire Old Record"
-          TopLeft="5.50000000000003,310.3" />
-        <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[Derived Column Output]"
-          TopLeft="123.5,250.3">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-36.8,59.9999999999999"
-              Start="0,0"
-              End="-36.8,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,26" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,26"
-                    Point2="0,30"
-                    Point3="-4,30" />
-                  <mssgle:LineSegment
-                    End="-32.8,30" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-32.8,30"
-                    Point2="-36.8,30"
-                    Point3="-36.8,34" />
-                  <mssgle:LineSegment
-                    End="-36.8,52.4999999999999" />
+                    End="125.533333333333,52.4999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -7304,10 +7326,6 @@ LEFT JOIN dbo.zones AS z
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="120,41.6"
-          Id="Package\Load DimCustomer\Union All"
-          TopLeft="170.9,411.9" />
         <EdgeLayout
           Id="Package\Load DimCustomer.Paths[New Output]"
           TopLeft="230.9,148.7">
@@ -7345,81 +7363,41 @@ LEFT JOIN dbo.zones AS z
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[OLE DB Command Output]"
-          TopLeft="86.7,351.9">
+          Id="Package\Load DimCustomer.Paths[Historical Attribute Inserts Output]"
+          TopLeft="180.9,148.7">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="125.533333333333,59.9999999999999"
+              EndConnector="-57.4,59.9999999999999"
               Start="0,0"
-              End="125.533333333333,52.4999999999999">
+              End="-57.4,52.4999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,31.5263157894736" />
+                    End="0,16.506329113924" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,31.5263157894736"
-                    Point2="0,35.5263157894736"
-                    Point3="4,35.5263157894736" />
+                    Point1="0,16.506329113924"
+                    Point2="0,20.506329113924"
+                    Point3="-4,20.506329113924" />
                   <mssgle:LineSegment
-                    End="121.533333333333,35.5263157894736" />
+                    End="-53.4,20.506329113924" />
                   <mssgle:CubicBezierSegment
-                    Point1="121.533333333333,35.5263157894736"
-                    Point2="125.533333333333,35.5263157894736"
-                    Point3="125.533333333333,39.5263157894736" />
+                    Point1="-53.4,20.506329113924"
+                    Point2="-57.4,20.506329113924"
+                    Point3="-57.4,24.506329113924" />
                   <mssgle:LineSegment
-                    End="125.533333333333,52.4999999999999" />
+                    End="-57.4,52.4999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="-103.75638671875,25.506329113924,150.1127734375,11.609375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="222.4,41.6"
-          Id="Package\Load DimCustomer\Set New Record Effective Date"
-          TopLeft="149.7,513.5" />
-        <EdgeLayout
-          Id="Package\Load DimCustomer.Paths[Union All Output 1]"
-          TopLeft="230.9,453.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="30,59.9999999999999"
-              Start="0,0"
-              End="30,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,26" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,26"
-                    Point2="0,30"
-                    Point3="4,30" />
-                  <mssgle:LineSegment
-                    End="26,30" />
-                  <mssgle:CubicBezierSegment
-                    Point1="26,30"
-                    Point2="30,30"
-                    Point3="30,34" />
-                  <mssgle:LineSegment
-                    End="30,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="194.4,41.6"
-          Id="Package\Load DimCustomer\Insert into DimCustomer"
-          TopLeft="149.7,615.099999999999" />
         <EdgeLayout
           Id="Package\Load DimCustomer.Paths[Derived Column Output1]"
           TopLeft="260.9,555.1">
@@ -7454,10 +7432,40 @@ LEFT JOIN dbo.zones AS z
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="179.2,41.6"
-          Id="Package\Load DimCustomer\Update DimCustomer"
-          TopLeft="291.7,208.7" />
+        <EdgeLayout
+          Id="Package\Load DimCustomer.Paths[Derived Column Output]"
+          TopLeft="123.5,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-36.8,59.9999999999999"
+              Start="0,0"
+              End="-36.8,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-32.8,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-32.8,30"
+                    Point2="-36.8,30"
+                    Point3="-36.8,34" />
+                  <mssgle:LineSegment
+                    End="-36.8,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimCustomer.Paths[Changing Attribute Updates Output]"
           TopLeft="280.9,148.7">
@@ -7667,21 +7675,25 @@ LEFT JOIN dbo.zones AS z
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="179.2,41.6"
-          Id="Package\Load DimEmployee\Update DimEmployee"
-          TopLeft="291.7,208.7" />
+          Size="212,41.6"
+          Id="Package\Load DimEmployee\Set Old Record Expired Date"
+          TopLeft="17.5,208.7" />
         <NodeLayout
-          Size="124,41.6"
-          Id="Package\Load DimEmployee\Employee"
-          TopLeft="168.9,5.49999999999995" />
-        <NodeLayout
-          Size="208,41.6"
-          Id="Package\Load DimEmployee\Slowly Changing Dimension"
-          TopLeft="126.9,107.1" />
+          Size="120,41.6"
+          Id="Package\Load DimEmployee\Union All"
+          TopLeft="170.9,411.9" />
         <NodeLayout
           Size="222.4,41.6"
           Id="Package\Load DimEmployee\Set New Record Effective Date"
           TopLeft="149.7,513.5" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Load DimEmployee\Update DimEmployee"
+          TopLeft="291.7,208.7" />
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\Load DimEmployee\Slowly Changing Dimension"
+          TopLeft="126.9,107.1" />
         <NodeLayout
           Size="162.4,41.6"
           Id="Package\Load DimEmployee\Expire Old Record"
@@ -7691,13 +7703,9 @@ LEFT JOIN dbo.zones AS z
           Id="Package\Load DimEmployee\Insert into DimEmployee"
           TopLeft="149.7,615.099999999999" />
         <NodeLayout
-          Size="120,41.6"
-          Id="Package\Load DimEmployee\Union All"
-          TopLeft="170.9,411.9" />
-        <NodeLayout
-          Size="212,41.6"
-          Id="Package\Load DimEmployee\Set Old Record Expired Date"
-          TopLeft="17.5,208.7" />
+          Size="124,41.6"
+          Id="Package\Load DimEmployee\Employee"
+          TopLeft="168.9,5.49999999999995" />
         <EdgeLayout
           Id="Package\Load DimEmployee.Paths[Union All Output 1]"
           TopLeft="230.9,453.5">
@@ -8082,6 +8090,14 @@ LEFT JOIN dbo.zones AS z
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
+          Size="212,41.6"
+          Id="Package\Load DimProduct\Set Old Record Expired Date"
+          TopLeft="17.5,208.7" />
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\Load DimProduct\Update DimProduct"
+          TopLeft="291.7,208.7" />
+        <NodeLayout
           Size="114.4,41.6"
           Id="Package\Load DimProduct\Product"
           TopLeft="173.7,5.49999999999995" />
@@ -8089,6 +8105,56 @@ LEFT JOIN dbo.zones AS z
           Size="208,41.6"
           Id="Package\Load DimProduct\Slowly Changing Dimension"
           TopLeft="126.9,107.1" />
+        <NodeLayout
+          Size="120,41.6"
+          Id="Package\Load DimProduct\Union All"
+          TopLeft="170.9,411.9" />
+        <NodeLayout
+          Size="222.4,41.6"
+          Id="Package\Load DimProduct\Set New Record Effective Date"
+          TopLeft="149.7,513.5" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Load DimProduct\Expire Old Record"
+          TopLeft="5.50000000000003,310.3" />
+        <NodeLayout
+          Size="184.8,41.6"
+          Id="Package\Load DimProduct\Insert into DimProduct"
+          TopLeft="149.7,615.099999999999" />
+        <EdgeLayout
+          Id="Package\Load DimProduct.Paths[Union All Output 1]"
+          TopLeft="230.9,453.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="30,59.9999999999999"
+              Start="0,0"
+              End="30,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="4,30" />
+                  <mssgle:LineSegment
+                    End="26,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="26,30"
+                    Point2="30,30"
+                    Point3="30,34" />
+                  <mssgle:LineSegment
+                    End="30,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimProduct.Paths[OLE DB Source Output]"
           TopLeft="230.9,47.1">
@@ -8111,76 +8177,32 @@ LEFT JOIN dbo.zones AS z
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="212,41.6"
-          Id="Package\Load DimProduct\Set Old Record Expired Date"
-          TopLeft="17.5,208.7" />
         <EdgeLayout
-          Id="Package\Load DimProduct.Paths[Historical Attribute Inserts Output]"
-          TopLeft="180.9,148.7">
+          Id="Package\Load DimProduct.Paths[OLE DB Command Output]"
+          TopLeft="86.7,351.9">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-57.4,59.9999999999999"
+              EndConnector="125.533333333333,59.9999999999999"
               Start="0,0"
-              End="-57.4,52.4999999999999">
+              End="125.533333333333,52.4999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,16.506329113924" />
+                    End="0,31.5263157894736" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,16.506329113924"
-                    Point2="0,20.506329113924"
-                    Point3="-4,20.506329113924" />
+                    Point1="0,31.5263157894736"
+                    Point2="0,35.5263157894736"
+                    Point3="4,35.5263157894736" />
                   <mssgle:LineSegment
-                    End="-53.4,20.506329113924" />
+                    End="121.533333333333,35.5263157894736" />
                   <mssgle:CubicBezierSegment
-                    Point1="-53.4,20.506329113924"
-                    Point2="-57.4,20.506329113924"
-                    Point3="-57.4,24.506329113924" />
+                    Point1="121.533333333333,35.5263157894736"
+                    Point2="125.533333333333,35.5263157894736"
+                    Point3="125.533333333333,39.5263157894736" />
                   <mssgle:LineSegment
-                    End="-57.4,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-103.75638671875,25.506329113924,150.1127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="162.4,41.6"
-          Id="Package\Load DimProduct\Expire Old Record"
-          TopLeft="5.50000000000003,310.3" />
-        <EdgeLayout
-          Id="Package\Load DimProduct.Paths[Derived Column Output]"
-          TopLeft="123.5,250.3">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-36.8,59.9999999999999"
-              Start="0,0"
-              End="-36.8,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,26" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,26"
-                    Point2="0,30"
-                    Point3="-4,30" />
-                  <mssgle:LineSegment
-                    End="-32.8,30" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-32.8,30"
-                    Point2="-36.8,30"
-                    Point3="-36.8,34" />
-                  <mssgle:LineSegment
-                    End="-36.8,52.4999999999999" />
+                    End="125.533333333333,52.4999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -8189,10 +8211,6 @@ LEFT JOIN dbo.zones AS z
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="120,41.6"
-          Id="Package\Load DimProduct\Union All"
-          TopLeft="170.9,411.9" />
         <EdgeLayout
           Id="Package\Load DimProduct.Paths[New Output]"
           TopLeft="230.9,148.7">
@@ -8230,81 +8248,41 @@ LEFT JOIN dbo.zones AS z
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load DimProduct.Paths[OLE DB Command Output]"
-          TopLeft="86.7,351.9">
+          Id="Package\Load DimProduct.Paths[Historical Attribute Inserts Output]"
+          TopLeft="180.9,148.7">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="125.533333333333,59.9999999999999"
+              EndConnector="-57.4,59.9999999999999"
               Start="0,0"
-              End="125.533333333333,52.4999999999999">
+              End="-57.4,52.4999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,31.5263157894736" />
+                    End="0,16.506329113924" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,31.5263157894736"
-                    Point2="0,35.5263157894736"
-                    Point3="4,35.5263157894736" />
+                    Point1="0,16.506329113924"
+                    Point2="0,20.506329113924"
+                    Point3="-4,20.506329113924" />
                   <mssgle:LineSegment
-                    End="121.533333333333,35.5263157894736" />
+                    End="-53.4,20.506329113924" />
                   <mssgle:CubicBezierSegment
-                    Point1="121.533333333333,35.5263157894736"
-                    Point2="125.533333333333,35.5263157894736"
-                    Point3="125.533333333333,39.5263157894736" />
+                    Point1="-53.4,20.506329113924"
+                    Point2="-57.4,20.506329113924"
+                    Point3="-57.4,24.506329113924" />
                   <mssgle:LineSegment
-                    End="125.533333333333,52.4999999999999" />
+                    End="-57.4,52.4999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="-103.75638671875,25.506329113924,150.1127734375,11.609375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="222.4,41.6"
-          Id="Package\Load DimProduct\Set New Record Effective Date"
-          TopLeft="149.7,513.5" />
-        <EdgeLayout
-          Id="Package\Load DimProduct.Paths[Union All Output 1]"
-          TopLeft="230.9,453.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="30,59.9999999999999"
-              Start="0,0"
-              End="30,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,26" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,26"
-                    Point2="0,30"
-                    Point3="4,30" />
-                  <mssgle:LineSegment
-                    End="26,30" />
-                  <mssgle:CubicBezierSegment
-                    Point1="26,30"
-                    Point2="30,30"
-                    Point3="30,34" />
-                  <mssgle:LineSegment
-                    End="30,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="184.8,41.6"
-          Id="Package\Load DimProduct\Insert into DimProduct"
-          TopLeft="149.7,615.099999999999" />
         <EdgeLayout
           Id="Package\Load DimProduct.Paths[Derived Column Output1]"
           TopLeft="260.9,555.1">
@@ -8339,10 +8317,40 @@ LEFT JOIN dbo.zones AS z
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="169.6,41.6"
-          Id="Package\Load DimProduct\Update DimProduct"
-          TopLeft="291.7,208.7" />
+        <EdgeLayout
+          Id="Package\Load DimProduct.Paths[Derived Column Output]"
+          TopLeft="123.5,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-36.8,59.9999999999999"
+              Start="0,0"
+              End="-36.8,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-32.8,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-32.8,30"
+                    Point2="-36.8,30"
+                    Point3="-36.8,34" />
+                  <mssgle:LineSegment
+                    End="-36.8,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimProduct.Paths[Changing Attribute Updates Output]"
           TopLeft="280.9,148.7">

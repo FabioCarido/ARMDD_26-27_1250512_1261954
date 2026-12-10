@@ -12,8 +12,8 @@
   DTS:ObjectName="Load Fact Currency"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="19"
-  DTS:VersionGUID="{21C59F11-B987-4902-9ABC-27D797F7B7BC}">
+  DTS:VersionBuild="51"
+  DTS:VersionGUID="{F9FC8C76-DA7A-4091-BC60-604115CFA54F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -25,7 +25,7 @@
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
-          DTS:LocaleID="2070"
+          DTS:LocaleID="1033"
           DTS:HeaderRowDelimiter="_x000D__x000A_"
           DTS:ColumnNamesInFirstDataRow="True"
           DTS:RowDelimiter=""
@@ -40,7 +40,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="RateDate"
-              DTS:DTSID="{FAD8251E-36DA-4A0F-BCED-2FEB09CD5EFC}"
+              DTS:DTSID="{4331B279-E6DE-4558-9986-AB26FBDDC222}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -49,7 +49,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SourceCurrencyCode"
-              DTS:DTSID="{7DE6FCE1-8ED6-44C0-859C-C1B982EC2A88}"
+              DTS:DTSID="{59A4F143-095B-4A70-87CD-13EA3DEABC9F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -58,7 +58,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DestinationCurrencyCode"
-              DTS:DTSID="{11F525B8-35BE-4630-AAEE-7ACF9D70CC2B}"
+              DTS:DTSID="{75F97687-8D86-4006-AEE9-F40764730D1F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -67,7 +67,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SourceDestinationExchangeRate"
-              DTS:DTSID="{8172AECC-E2E0-4479-B6EE-459975C9FA9C}"
+              DTS:DTSID="{D5D98B70-FB29-4BBF-9AA4-82B7B17C232B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -76,7 +76,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DestinationSourceExchangeRate"
-              DTS:DTSID="{4515EAFF-2237-4A1B-B9E1-70DCD0DBC3D3}"
+              DTS:DTSID="{FF43EBAF-E807-4896-8CE0-0AA13FB96B19}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -91,7 +91,7 @@
       DTS:Description="Data Flow Task"
       DTS:DTSID="{95B99BCF-CC52-4E0A-91D2-77BD4E225B26}"
       DTS:ExecutableType="Microsoft.Pipeline"
-      DTS:LocaleID="-1"
+      DTS:LocaleID="1033"
       DTS:ObjectName="Load FactCurrency"
       DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
       <DTS:Variables />
@@ -396,15 +396,15 @@
               </outputs>
             </component>
             <component
-              refId="Package\Load FactCurrency\Add Rate Invalid DQP"
+              refId="Package\Load FactCurrency\Add Rate inValid DQP"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="Add Rate Invalid DQP"
+              name="Add Rate inValid DQP"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\Load FactCurrency\Add Rate Invalid DQP.Inputs[Derived Column Input]"
+                  refId="Package\Load FactCurrency\Add Rate inValid DQP.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <externalMetadataColumns />
@@ -412,19 +412,19 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Output]"
+                  refId="Package\Load FactCurrency\Add Rate inValid DQP.Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\Load FactCurrency\Add Rate Invalid DQP.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\Load FactCurrency\Add Rate inValid DQP.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Output].Columns[DQP]"
+                      refId="Package\Load FactCurrency\Add Rate inValid DQP.Outputs[Derived Column Output].Columns[DQP]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="37"
-                      lineageId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Output].Columns[DQP]"
+                      lineageId="Package\Load FactCurrency\Add Rate inValid DQP.Outputs[Derived Column Output].Columns[DQP]"
                       name="DQP"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -432,36 +432,36 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">"Missing or non-positive exchange rate"</property>
+                          name="Expression">"Invalid or non-positive exchange rate"</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">"Missing or non-positive exchange rate"</property>
+                          name="FriendlyExpression">"Invalid or non-positive exchange rate"</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Error Output]"
+                  refId="Package\Load FactCurrency\Add Rate inValid DQP.Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\Load FactCurrency\Add Rate Invalid DQP.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\Load FactCurrency\Add Rate inValid DQP.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\Load FactCurrency\Add Rate inValid DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load FactCurrency\Add Rate inValid DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load FactCurrency\Add Rate inValid DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load FactCurrency\Add Rate inValid DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -487,14 +487,14 @@
                       cachedDataType="numeric"
                       cachedName="Conversion_SourceDestinationExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]" />
                     <inputColumn
                       refId="Package\Load FactCurrency\Check Reciprocal Rates.Inputs[Conditional Split Input].Columns[Conversion_DestinationSourceExchangeRate]"
                       cachedDataType="numeric"
                       cachedName="Conversion_DestinationSourceExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]" />
                   </inputColumns>
                   <externalMetadataColumns />
@@ -572,7 +572,7 @@
               componentClassID="Microsoft.FlatFileSource"
               contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
               description="Flat File Source"
-              localeId="2070"
+              localeId="1033"
               name="CSV FactCurrency Rate"
               usesDispositions="true"
               version="1">
@@ -858,7 +858,7 @@
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]"
                       name="Conversion_SourceDestinationExchangeRate"
                       precision="19"
-                      scale="8"
+                      scale="12"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -880,7 +880,7 @@
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]"
                       name="Conversion_DestinationSourceExchangeRate"
                       precision="19"
-                      scale="8"
+                      scale="12"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -1269,7 +1269,7 @@ where [refTable].[SourceDestinationExchangeRate] = ? and [refTable].[Destination
                       cachedDataType="numeric"
                       cachedName="Conversion_SourceDestinationExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]">
                       <properties>
                         <property
@@ -1287,7 +1287,7 @@ where [refTable].[SourceDestinationExchangeRate] = ? and [refTable].[Destination
                       cachedDataType="numeric"
                       cachedName="Conversion_DestinationSourceExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]">
                       <properties>
                         <property
@@ -1471,13 +1471,13 @@ where [refTable].[SourceDestinationExchangeRate] = ? and [refTable].[Destination
                       dataType="numeric"
                       name="SourceDestinationExchangeRate"
                       precision="19"
-                      scale="8" />
+                      scale="12" />
                     <externalMetadataColumn
                       refId="Package\Load FactCurrency\FactCurrency.Inputs[OLE DB Destination Input].ExternalColumns[DestinationSourceExchangeRate]"
                       dataType="numeric"
                       name="DestinationSourceExchangeRate"
                       precision="19"
-                      scale="8" />
+                      scale="12" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -1511,6 +1511,7 @@ where [refTable].[SourceDestinationExchangeRate] = ? and [refTable].[Destination
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
+              localeId="2070"
               name="FactCurrencyDQP"
               usesDispositions="true"
               version="4">
@@ -1590,7 +1591,7 @@ where [refTable].[SourceDestinationExchangeRate] = ? and [refTable].[Destination
                       refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].Columns[SourceCurrencyCode]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="50"
+                      cachedLength="3"
                       cachedName="SourceCurrencyCode"
                       externalMetadataColumnId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[SourceCurrencyCode]"
                       lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceCurrencyCode]" />
@@ -1598,7 +1599,7 @@ where [refTable].[SourceDestinationExchangeRate] = ? and [refTable].[Destination
                       refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].Columns[DestinationCurrencyCode]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="50"
+                      cachedLength="3"
                       cachedName="DestinationCurrencyCode"
                       externalMetadataColumnId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[DestinationCurrencyCode]"
                       lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationCurrencyCode]" />
@@ -1621,7 +1622,7 @@ where [refTable].[SourceDestinationExchangeRate] = ? and [refTable].[Destination
                     <inputColumn
                       refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].Columns[DQP]"
                       cachedDataType="wstr"
-                      cachedLength="57"
+                      cachedLength="52"
                       cachedName="DQP"
                       externalMetadataColumnId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[DQP]"
                       lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DQP]" />
@@ -2183,14 +2184,14 @@ where [refTable].[Code] = ?</property>
                       cachedDataType="numeric"
                       cachedName="Conversion_SourceDestinationExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]" />
                     <inputColumn
                       refId="Package\Load FactCurrency\Rate valid.Inputs[Conditional Split Input].Columns[Conversion_DestinationSourceExchangeRate]"
                       cachedDataType="numeric"
                       cachedName="Conversion_DestinationSourceExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]" />
                   </inputColumns>
                   <externalMetadataColumns />
@@ -2211,13 +2212,13 @@ where [refTable].[Code] = ?</property>
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">[ISNULL](#{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]}) || #{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]} &lt;= (DT_NUMERIC,19,8)0 || [ISNULL](#{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]}) || #{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]} &lt;= (DT_NUMERIC,19,8)0</property>
+                      name="Expression">[ISNULL](#{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]}) || #{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]} &lt;= (DT_NUMERIC,19,12)0 || [ISNULL](#{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]}) || #{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]} &lt;= (DT_NUMERIC,19,12)0</property>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the friendly version of the expression. This expression version uses column names."
                       expressionType="Notify"
-                      name="FriendlyExpression">ISNULL(Conversion_SourceDestinationExchangeRate) || Conversion_SourceDestinationExchangeRate &lt;= (DT_NUMERIC,19,8)0 || ISNULL(Conversion_DestinationSourceExchangeRate) || Conversion_DestinationSourceExchangeRate &lt;= (DT_NUMERIC,19,8)0</property>
+                      name="FriendlyExpression">ISNULL(Conversion_SourceDestinationExchangeRate) || Conversion_SourceDestinationExchangeRate &lt;= (DT_NUMERIC,19,12)0 || ISNULL(Conversion_DestinationSourceExchangeRate) || Conversion_DestinationSourceExchangeRate &lt;= (DT_NUMERIC,19,12)0</property>
                     <property
                       dataType="System.Int32"
                       description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
@@ -2368,7 +2369,7 @@ where [refTable].[Code] = ?</property>
                       cachedDataType="numeric"
                       cachedName="Conversion_SourceDestinationExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]">
                       <properties>
                         <property
@@ -2383,7 +2384,7 @@ where [refTable].[Code] = ?</property>
                       cachedDataType="numeric"
                       cachedName="Conversion_DestinationSourceExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]">
                       <properties>
                         <property
@@ -2426,7 +2427,7 @@ where [refTable].[Code] = ?</property>
                       cachedDataType="wstr"
                       cachedLength="37"
                       cachedName="DQP"
-                      lineageId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Output].Columns[DQP]">
+                      lineageId="Package\Load FactCurrency\Add Rate inValid DQP.Outputs[Derived Column Output].Columns[DQP]">
                       <properties>
                         <property
                           containsID="true"
@@ -2536,7 +2537,7 @@ where [refTable].[Code] = ?</property>
                       cachedDataType="numeric"
                       cachedName="Conversion_SourceDestinationExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]">
                       <properties>
                         <property
@@ -2551,7 +2552,7 @@ where [refTable].[Code] = ?</property>
                       cachedDataType="numeric"
                       cachedName="Conversion_DestinationSourceExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]">
                       <properties>
                         <property
@@ -2704,7 +2705,7 @@ where [refTable].[Code] = ?</property>
                       cachedDataType="numeric"
                       cachedName="Conversion_SourceDestinationExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]">
                       <properties>
                         <property
@@ -2719,7 +2720,7 @@ where [refTable].[Code] = ?</property>
                       cachedDataType="numeric"
                       cachedName="Conversion_DestinationSourceExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]">
                       <properties>
                         <property
@@ -2872,7 +2873,7 @@ where [refTable].[Code] = ?</property>
                       cachedDataType="numeric"
                       cachedName="Conversion_SourceDestinationExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]">
                       <properties>
                         <property
@@ -2887,7 +2888,7 @@ where [refTable].[Code] = ?</property>
                       cachedDataType="numeric"
                       cachedName="Conversion_DestinationSourceExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]">
                       <properties>
                         <property
@@ -3040,7 +3041,7 @@ where [refTable].[Code] = ?</property>
                       cachedDataType="numeric"
                       cachedName="Conversion_SourceDestinationExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]">
                       <properties>
                         <property
@@ -3055,7 +3056,7 @@ where [refTable].[Code] = ?</property>
                       cachedDataType="numeric"
                       cachedName="Conversion_DestinationSourceExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]">
                       <properties>
                         <property
@@ -3093,20 +3094,6 @@ where [refTable].[Code] = ?</property>
                           name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationCurrencyCode]}</property>
                       </properties>
                     </inputColumn>
-                    <inputColumn
-                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5].Columns[DQP]"
-                      cachedDataType="wstr"
-                      cachedLength="57"
-                      cachedName="DQP"
-                      lineageId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Output].Columns[DQP]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DQP]}</property>
-                      </properties>
-                    </inputColumn>
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
@@ -3134,14 +3121,14 @@ where [refTable].[Code] = ?</property>
                       refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceCurrencyCode]"
                       codePage="1252"
                       dataType="str"
-                      length="50"
+                      length="3"
                       lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceCurrencyCode]"
                       name="SourceCurrencyCode" />
                     <outputColumn
                       refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationCurrencyCode]"
                       codePage="1252"
                       dataType="str"
-                      length="50"
+                      length="3"
                       lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationCurrencyCode]"
                       name="DestinationCurrencyCode" />
                     <outputColumn
@@ -3169,14 +3156,14 @@ where [refTable].[Code] = ?</property>
                       lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceDestinationExchangeRate]"
                       name="Conversion_SourceDestinationExchangeRate"
                       precision="19"
-                      scale="8" />
+                      scale="12" />
                     <outputColumn
                       refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationSourceExchangeRate]"
                       dataType="numeric"
                       lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationSourceExchangeRate]"
                       name="Conversion_DestinationSourceExchangeRate"
                       precision="19"
-                      scale="8" />
+                      scale="12" />
                     <outputColumn
                       refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceCurrencyCode]"
                       dataType="wstr"
@@ -3192,7 +3179,7 @@ where [refTable].[Code] = ?</property>
                     <outputColumn
                       refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DQP]"
                       dataType="wstr"
-                      length="57"
+                      length="52"
                       lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DQP]"
                       name="DQP" />
                   </outputColumns>
@@ -3250,7 +3237,7 @@ WHERE [DateKey] = ?
                       cachedDataType="numeric"
                       cachedName="Conversion_SourceDestinationExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       externalMetadataColumnId="Package\Load FactCurrency\Update FactCurrency.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]" />
                     <inputColumn
@@ -3258,7 +3245,7 @@ WHERE [DateKey] = ?
                       cachedDataType="numeric"
                       cachedName="Conversion_DestinationSourceExchangeRate"
                       cachedPrecision="19"
-                      cachedScale="8"
+                      cachedScale="12"
                       externalMetadataColumnId="Package\Load FactCurrency\Update FactCurrency.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
                       lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]" />
                     <inputColumn
@@ -3287,7 +3274,7 @@ WHERE [DateKey] = ?
                       dataType="numeric"
                       name="Param_0"
                       precision="19"
-                      scale="8">
+                      scale="12">
                       <properties>
                         <property
                           dataType="System.Int32"
@@ -3300,7 +3287,7 @@ WHERE [DateKey] = ?
                       dataType="numeric"
                       name="Param_1"
                       precision="19"
-                      scale="8">
+                      scale="12">
                       <properties>
                         <property
                           dataType="System.Int32"
@@ -3384,30 +3371,30 @@ WHERE [DateKey] = ?
               name="Data Conversion Output"
               startId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Derived Column Output]"
+              refId="Package\Load FactCurrency.Paths[Derived Column Output3]"
               endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4]"
               name="Derived Column Output"
               startId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Derived Column Output1]"
+              refId="Package\Load FactCurrency.Paths[Derived Column Output2]"
               endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3]"
               name="Derived Column Output"
               startId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Derived Column Output2]"
+              refId="Package\Load FactCurrency.Paths[Derived Column Output1]"
               endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2]"
               name="Derived Column Output"
               startId="Package\Load FactCurrency\Add invalid exchange rate DQP.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load FactCurrency.Paths[Derived Column Output3]"
-              endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1]"
-              name="Derived Column Output"
-              startId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Derived Column Output4]"
               endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5]"
               name="Derived Column Output"
               startId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Derived Column Output]"
+              endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1]"
+              name="Derived Column Output"
+              startId="Package\Load FactCurrency\Add Rate inValid DQP.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Flat File Source Output]"
               endId="Package\Load FactCurrency\Data Conversion.Inputs[Data Conversion Input]"
@@ -3415,7 +3402,7 @@ WHERE [DateKey] = ?
               startId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[InvalidRate]"
-              endId="Package\Load FactCurrency\Add Rate Invalid DQP.Inputs[Derived Column Input]"
+              endId="Package\Load FactCurrency\Add Rate inValid DQP.Inputs[Derived Column Input]"
               name="InvalidRate"
               startId="Package\Load FactCurrency\Rate valid.Outputs[InvalidRate]" />
             <path
@@ -3424,7 +3411,7 @@ WHERE [DateKey] = ?
               name="InvalidReciprocal"
               startId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[InvalidReciprocal]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Lookup Error Output2]"
+              refId="Package\Load FactCurrency.Paths[Lookup Error Output]"
               endId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup Error Output"
               startId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Error Output]" />
@@ -3434,30 +3421,30 @@ WHERE [DateKey] = ?
               name="Lookup Error Output"
               startId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Outputs[Lookup Error Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Lookup Error Output]"
+              refId="Package\Load FactCurrency.Paths[Lookup Error Output2]"
               endId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup Error Output"
               startId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Outputs[Lookup Error Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Lookup Match Output]"
+              refId="Package\Load FactCurrency.Paths[Lookup Match Output3]"
               endId="Package\Load FactCurrency\Fact Equal?.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactCurrency\Fact Already Exists?.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Lookup Match Output1]"
+              refId="Package\Load FactCurrency.Paths[Lookup Match Output2]"
               endId="Package\Load FactCurrency\Fact Already Exists?.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Lookup Match Output2]"
-              endId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Inputs[Lookup Input]"
-              name="Lookup Match Output"
-              startId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Outputs[Lookup Match Output]" />
-            <path
-              refId="Package\Load FactCurrency.Paths[Lookup Match Output3]"
+              refId="Package\Load FactCurrency.Paths[Lookup Match Output1]"
               endId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Lookup Match Output]"
+              endId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Outputs[Lookup Match Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Lookup No Match Output]"
               endId="Package\Load FactCurrency\FactCurrency.Inputs[OLE DB Destination Input]"
@@ -3475,14 +3462,14 @@ WHERE [DateKey] = ?
               startId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1]" />
             <path
               refId="Package\Load FactCurrency.Paths[Valid]"
-              endId="Package\Load FactCurrency\Check Reciprocal Rates.Inputs[Conditional Split Input]"
-              name="Valid"
-              startId="Package\Load FactCurrency\Rate valid.Outputs[Valid]" />
-            <path
-              refId="Package\Load FactCurrency.Paths[Valid1]"
               endId="Package\Load FactCurrency\Lookup Date Key.Inputs[Lookup Input]"
               name="Valid"
               startId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[Valid]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Valid1]"
+              endId="Package\Load FactCurrency\Check Reciprocal Rates.Inputs[Conditional Split Input]"
+              name="Valid"
+              startId="Package\Load FactCurrency\Rate valid.Outputs[Valid]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -3523,11 +3510,11 @@ WHERE [DateKey] = ?
         <NodeLayout
           Size="287.2,41.6"
           Id="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP"
-          TopLeft="492.857143906306,377.078431114486" />
+          TopLeft="486.904762941254,396.196078156552" />
         <NodeLayout
-          Size="120,41.6"
-          Id="Package\Load FactCurrency\Union All"
-          TopLeft="942.857144864238,290.921568429714" />
+          Size="176.8,41.6"
+          Id="Package\Load FactCurrency\Update FactCurrency"
+          TopLeft="432.142858062776,751.741176131419" />
         <NodeLayout
           Size="177.6,41.6"
           Id="Package\Load FactCurrency\Lookup SourceCurrencyKey"
@@ -3543,7 +3530,7 @@ WHERE [DateKey] = ?
         <NodeLayout
           Size="308,41.6"
           Id="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP"
-          TopLeft="503.5714296434,457.372548691164" />
+          TopLeft="511.904762994473,485.411764352861" />
         <NodeLayout
           Size="228,41.6"
           Id="Package\Load FactCurrency\Lookup DestinationCurrencyKey"
@@ -3551,7 +3538,7 @@ WHERE [DateKey] = ?
         <NodeLayout
           Size="155.2,41.6"
           Id="Package\Load FactCurrency\Data Conversion"
-          TopLeft="182.142857530591,67.2941175880727" />
+          TopLeft="188.095238495643,72.3921567992903" />
         <NodeLayout
           Size="124.8,41.6"
           Id="Package\Load FactCurrency\Rate valid"
@@ -3569,160 +3556,56 @@ WHERE [DateKey] = ?
           Id="Package\Load FactCurrency\Check Reciprocal Rates"
           TopLeft="178.57142895156,222.705882161237" />
         <NodeLayout
-          Size="176.8,41.6"
-          Id="Package\Load FactCurrency\Update FactCurrency"
-          TopLeft="432.142858062776,751.741176131419" />
-        <NodeLayout
           Size="172,41.6"
           Id="Package\Load FactCurrency\Fact Already Exists?"
           TopLeft="192.142857551878,556.482352707243" />
         <NodeLayout
           Size="224,41.6"
           Id="Package\Load FactCurrency\Add invalid exchange rate DQP"
-          TopLeft="453.571429536963,224.137254777956" />
+          TopLeft="457.142858115994,219.039215566738" />
         <NodeLayout
           Size="180,41.6"
-          Id="Package\Load FactCurrency\Add Rate Invalid DQP"
-          TopLeft="417.857143746651,138.745097990061" />
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Derived Column Output2]"
-          TopLeft="565.571429536963,265.737254777956">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="455.952381993942,25.1843136517577"
-              Start="0,0"
-              End="455.952381993942,17.6843136517577">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,10.911764662225" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,10.911764662225"
-                    Point2="0,14.911764662225"
-                    Point3="4,14.911764662225" />
-                  <mssgle:LineSegment
-                    End="451.952381993942,14.911764662225" />
-                  <mssgle:CubicBezierSegment
-                    Point1="451.952381993942,14.911764662225"
-                    Point2="455.952381993942,14.911764662225"
-                    Point3="455.952381993942,18.911764662225" />
-                  <mssgle:LineSegment
-                    End="455.952381993942,17.6843136517577" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Derived Column Output1]"
-          TopLeft="698.295239081046,321.407842946221">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="244.561905783192,-9.6862745165069"
-              Start="0,0"
-              End="237.061905783192,-9.6862745165069">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="118.280952891596,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="118.280952891596,0"
-                    Point2="122.280952891596,0"
-                    Point3="122.280952891596,-4" />
-                  <mssgle:LineSegment
-                    End="122.280952891596,-5.6862745165069" />
-                  <mssgle:CubicBezierSegment
-                    Point1="122.280952891596,-5.6862745165069"
-                    Point2="122.280952891596,-9.6862745165069"
-                    Point3="126.280952891596,-9.6862745165069" />
-                  <mssgle:LineSegment
-                    End="237.061905783192,-9.6862745165069" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Derived Column Output]"
-          TopLeft="636.457143906306,377.078431114486">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="366.400000957932,-44.5568626847716"
-              Start="0,0"
-              End="366.400000957932,-37.0568626847716">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,-18.2784313423858" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,-18.2784313423858"
-                    Point2="0,-22.2784313423858"
-                    Point3="4,-22.2784313423858" />
-                  <mssgle:LineSegment
-                    End="362.400000957932,-22.2784313423858" />
-                  <mssgle:CubicBezierSegment
-                    Point1="362.400000957932,-22.2784313423858"
-                    Point2="366.400000957932,-22.2784313423858"
-                    Point3="366.400000957932,-26.2784313423858" />
-                  <mssgle:LineSegment
-                    End="366.400000957932,-37.0568626847716" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Data Conversion Output]"
-          TopLeft="259.742857530591,108.894117588073">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-8.77142855774383,37.9647058133129"
-              Start="0,0"
-              End="-8.77142855774383,30.4647058133129">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,14.9823529066565" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,14.9823529066565"
-                    Point2="0,18.9823529066565"
-                    Point3="-4,18.9823529066565" />
-                  <mssgle:LineSegment
-                    End="-4.77142855774383,18.9823529066565" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-4.77142855774383,18.9823529066565"
-                    Point2="-8.77142855774383,18.9823529066565"
-                    Point3="-8.77142855774383,22.9823529066565" />
-                  <mssgle:LineSegment
-                    End="-8.77142855774383,30.4647058133129" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Id="Package\Load FactCurrency\Add Rate inValid DQP"
+          TopLeft="444.285715231482,122.352941069223" />
         <EdgeLayout
           Id="Package\Load FactCurrency.Paths[Valid1]"
-          TopLeft="271.400000393817,264.305882161237">
+          TopLeft="250.971428972848,188.458823401386">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="21.199999978712,34.247058759851"
+              Start="0,0"
+              End="21.199999978712,26.747058759851">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.1235293799255" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.1235293799255"
+                    Point2="0,17.1235293799255"
+                    Point3="4,17.1235293799255" />
+                  <mssgle:LineSegment
+                    End="17.199999978712,17.1235293799255" />
+                  <mssgle:CubicBezierSegment
+                    Point1="17.199999978712,17.1235293799255"
+                    Point2="21.199999978712,17.1235293799255"
+                    Point3="21.199999978712,21.1235293799255" />
+                  <mssgle:LineSegment
+                    End="21.199999978712,26.747058759851" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-0.75117188564402,22.1235293799255,22.70234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Valid]"
+          TopLeft="271.400000393816,264.305882161237">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -3740,78 +3623,8 @@ WHERE [DateKey] = ?
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-11.351171875,5.28137060201701,22.70234375,9.7490234375"
+              BoundingBox="-11.351171875,5.28137060201698,22.70234375,9.7490234375"
               RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Valid]"
-          TopLeft="250.971428972848,188.458823401386">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="21.1999999787127,34.2470587598514"
-              Start="0,0"
-              End="21.1999999787127,26.7470587598514">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,13.1235293799257" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,13.1235293799257"
-                    Point2="0,17.1235293799257"
-                    Point3="4,17.1235293799257" />
-                  <mssgle:LineSegment
-                    End="17.1999999787127,17.1235293799257" />
-                  <mssgle:CubicBezierSegment
-                    Point1="17.1999999787127,17.1235293799257"
-                    Point2="21.1999999787127,17.1235293799257"
-                    Point3="21.1999999787127,21.1235293799257" />
-                  <mssgle:LineSegment
-                    End="21.1999999787127,26.7470587598514" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-0.75117188564365,22.1235293799257,22.70234375,9.7490234375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Union All Output 1]"
-          TopLeft="1062.85714486424,311.721568429714">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="164.523810129486,17.6666667236418"
-              Start="0,0"
-              End="157.023810129486,17.6666667236418">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="78.261905064743,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="78.261905064743,0"
-                    Point2="82.261905064743,0"
-                    Point3="82.261905064743,4" />
-                  <mssgle:LineSegment
-                    End="82.261905064743,13.6666667236418" />
-                  <mssgle:CubicBezierSegment
-                    Point1="82.261905064743,13.6666667236418"
-                    Point2="82.261905064743,17.6666667236418"
-                    Point3="86.261905064743,17.6666667236418" />
-                  <mssgle:LineSegment
-                    End="157.023810129486,17.6666667236418" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -3834,7 +3647,7 @@ WHERE [DateKey] = ?
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,9.06295952497402,111.6127734375,11.609375"
+              BoundingBox="-55.80638671875,9.062959524974,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -3876,78 +3689,6 @@ WHERE [DateKey] = ?
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load FactCurrency.Paths[Lookup Match Output3]"
-          TopLeft="270.785714683332,333.717646802771">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,39.1176469964857"
-              Start="0,0"
-              End="0,31.6176469964857">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.6176469964857" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,10.0041359982428,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Match Output2]"
-          TopLeft="274.614286083013,414.435293799257">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,47.3058823549524"
-              Start="0,0"
-              End="0,39.8058823549524">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,39.8058823549524" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,14.0982536774762,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Match Output1]"
-          TopLeft="278.214286093657,503.341176154209">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,53.1411765530339"
-              Start="0,0"
-              End="0,45.6411765530339">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,45.6411765530339" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,17.015900776517,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Match Output]"
           TopLeft="305.476190885212,598.082352707243">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -3978,115 +3719,211 @@ WHERE [DateKey] = ?
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="60.2848040387383,35.3431824190417,96.3827734375,11.609375"
+              BoundingBox="60.2848040387385,35.3431824190417,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Error Output]"
-          TopLeft="392.285714635435,480.356862422686">
+          Id="Package\Load FactCurrency.Paths[Lookup Match Output2]"
+          TopLeft="278.214286093656,503.341176154209">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="111.285715007965,0"
+              EndConnector="0,53.141176553034"
               Start="0,0"
-              End="103.785715007965,0">
+              End="0,45.641176553034">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="103.785715007965,0" />
+                    End="0,45.641176553034" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="6.02647078523252,5,91.7327734375,11.609375"
+              BoundingBox="-48.19138671875,17.015900776517,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Error Output1]"
-          TopLeft="359.742857530591,395.756862456871">
+          Id="Package\Load FactCurrency.Paths[Lookup Match Output1]"
+          TopLeft="270.785714683332,333.717646802771">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="133.114286375715,0"
+              EndConnector="0,39.117646996486"
               Start="0,0"
-              End="125.614286375715,0">
+              End="0,31.617646996486">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="125.614286375715,0" />
+                    End="0,31.617646996486" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="16.9407564691074,5,91.7327734375,11.609375"
+              BoundingBox="-48.19138671875,10.004135998243,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Lookup Match Output]"
+          TopLeft="274.614286083013,414.435293799257">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.305882354952"
+              Start="0,0"
+              End="0,39.805882354952">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.805882354952" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,14.098253677476,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load FactCurrency.Paths[Lookup Error Output2]"
-          TopLeft="349.828571836073,312.917646802771">
+          TopLeft="392.285714635435,482.541176154209">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="113.266667244973,8.49019614344996"
+              EndConnector="119.619048359038,23.670588198652"
               Start="0,0"
-              End="105.766667244973,8.49019614344996">
+              End="112.119048359038,23.670588198652">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="52.6333336224866,0" />
+                    End="55.8095241795189,0" />
                   <mssgle:CubicBezierSegment
-                    Point1="52.6333336224866,0"
-                    Point2="56.6333336224866,0"
-                    Point3="56.6333336224866,4" />
+                    Point1="55.8095241795189,0"
+                    Point2="59.8095241795189,0"
+                    Point3="59.8095241795189,4" />
                   <mssgle:LineSegment
-                    End="56.6333336224866,4.49019614344996" />
+                    End="59.8095241795189,19.670588198652" />
                   <mssgle:CubicBezierSegment
-                    Point1="56.6333336224866,4.49019614344996"
-                    Point2="56.6333336224866,8.49019614344996"
-                    Point3="60.6333336224866,8.49019614344996" />
+                    Point1="59.8095241795189,19.670588198652"
+                    Point2="59.8095241795189,23.670588198652"
+                    Point3="63.8095241795189,23.670588198652" />
                   <mssgle:LineSegment
-                    End="105.766667244973,8.49019614344996" />
+                    End="112.119048359038,23.670588198652" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="10.7669469037366,-17.609375,91.7327734375,11.609375"
+              BoundingBox="13.9431374607689,-17.609375,91.7327734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Lookup Error Output1]"
+          TopLeft="359.742857530591,393.635293799257">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="127.161905410663,23.3607843572952"
+              Start="0,0"
+              End="119.661905410663,23.3607843572952">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="59.5809527053315,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="59.5809527053315,0"
+                    Point2="63.5809527053315,0"
+                    Point3="63.5809527053315,4" />
+                  <mssgle:LineSegment
+                    End="63.5809527053315,19.3607843572952" />
+                  <mssgle:CubicBezierSegment
+                    Point1="63.5809527053315,19.3607843572952"
+                    Point2="63.5809527053315,23.3607843572952"
+                    Point3="67.5809527053315,23.3607843572952" />
+                  <mssgle:LineSegment
+                    End="119.661905410663,23.3607843572952" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="17.7145659865815,-17.609375,91.7327734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Lookup Error Output]"
+          TopLeft="349.828571836073,312.917646802771">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="113.266667244973,8.49019614345002"
+              Start="0,0"
+              End="105.766667244973,8.49019614345002">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="52.6333336224865,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="52.6333336224865,0"
+                    Point2="56.6333336224865,0"
+                    Point3="56.6333336224865,4" />
+                  <mssgle:LineSegment
+                    End="56.6333336224865,4.49019614345002" />
+                  <mssgle:CubicBezierSegment
+                    Point1="56.6333336224865,4.49019614345002"
+                    Point2="56.6333336224865,8.49019614345002"
+                    Point3="60.6333336224865,8.49019614345002" />
+                  <mssgle:LineSegment
+                    End="105.766667244973,8.49019614345002" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="10.7669469037365,-17.609375,91.7327734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load FactCurrency.Paths[InvalidReciprocal]"
-          TopLeft="365.77142895156,244.221568469597">
+          TopLeft="365.77142895156,241.672548863988">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="87.8000005854027,0"
+              EndConnector="91.3714291644342,0"
               Start="0,0"
-              End="80.3000005854027,0">
+              End="83.8714291644342,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="80.3000005854027,0" />
+                    End="83.8714291644342,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="2.35626982395135,5,75.5874609375,11.609375"
+              BoundingBox="4.14198411346709,5,75.5874609375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -4096,50 +3933,50 @@ WHERE [DateKey] = ?
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="104.485714773804,-8.11372541132485"
+              EndConnector="130.914286258634,-24.5058823321625"
               Start="0,0"
-              End="96.9857147738036,-8.11372541132485">
+              End="123.414286258634,-24.5058823321625">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="48.2428573869018,0" />
+                    End="61.4571431293169,0" />
                   <mssgle:CubicBezierSegment
-                    Point1="48.2428573869018,0"
-                    Point2="52.2428573869018,0"
-                    Point3="52.2428573869018,-4" />
+                    Point1="61.4571431293169,0"
+                    Point2="65.4571431293169,0"
+                    Point3="65.4571431293169,-4" />
                   <mssgle:LineSegment
-                    End="52.2428573869018,-4.11372541132485" />
+                    End="65.4571431293169,-20.5058823321625" />
                   <mssgle:CubicBezierSegment
-                    Point1="52.2428573869018,-4.11372541132485"
-                    Point2="52.2428573869018,-8.11372541132485"
-                    Point3="56.2428573869018,-8.11372541132485" />
+                    Point1="65.4571431293169,-20.5058823321625"
+                    Point2="65.4571431293169,-24.5058823321625"
+                    Point3="69.4571431293169,-24.5058823321625" />
                   <mssgle:LineSegment
-                    End="96.9857147738036,-8.11372541132485" />
+                    End="123.414286258634,-24.5058823321625" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="26.7449081681518,1,50.9958984375,9.7490234375"
+              BoundingBox="39.9591939105669,1,50.9958984375,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load FactCurrency.Paths[Flat File Source Output]"
-          TopLeft="261.471428946238,42.3647058816827">
+          TopLeft="264.447619428764,42.3647058816827">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,24.92941170639"
+              EndConnector="0,30.0274509176077"
               Start="0,0"
-              End="0,17.42941170639">
+              End="0,22.5274509176077">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,17.42941170639" />
+                    End="0,22.5274509176077" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4149,31 +3986,137 @@ WHERE [DateKey] = ?
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Derived Column Output4]"
-          TopLeft="657.5714296434,457.372548691164">
+          Id="Package\Load FactCurrency.Paths[Data Conversion Output]"
+          TopLeft="265.695238495643,113.99215679929">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="363.952381887505,-124.850980261449"
+              EndConnector="-14.7238095227949,32.8666666020956"
               Start="0,0"
-              End="363.952381887505,-117.350980261449">
+              End="-14.7238095227949,25.3666666020956">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-69.9249225232266" />
+                    End="0,12.4333333010478" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,-69.9249225232266"
-                    Point2="0,-73.9249225232266"
-                    Point3="4,-73.9249225232266" />
+                    Point1="0,12.4333333010478"
+                    Point2="0,16.4333333010478"
+                    Point3="-4,16.4333333010478" />
                   <mssgle:LineSegment
-                    End="359.952381887505,-73.9249225232266" />
+                    End="-10.7238095227949,16.4333333010478" />
                   <mssgle:CubicBezierSegment
-                    Point1="359.952381887505,-73.9249225232266"
-                    Point2="363.952381887505,-73.9249225232266"
-                    Point3="363.952381887505,-77.9249225232266" />
+                    Point1="-10.7238095227949,16.4333333010478"
+                    Point2="-14.7238095227949,16.4333333010478"
+                    Point3="-14.7238095227949,20.4333333010478" />
                   <mssgle:LineSegment
-                    End="363.952381887505,-117.350980261449" />
+                    End="-14.7238095227949,25.3666666020956" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="120,41.6"
+          Id="Package\Load FactCurrency\Union All"
+          TopLeft="921.428573390051,309.705882081472" />
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output]"
+          TopLeft="534.285715231482,163.952941069223">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="447.142858158569,145.752941012249"
+              Start="0,0"
+              End="447.142858158569,138.252941012249">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,68.8764705061245" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,68.8764705061245"
+                    Point2="0,72.8764705061245"
+                    Point3="4,72.8764705061245" />
+                  <mssgle:LineSegment
+                    End="443.142858158569,72.8764705061245" />
+                  <mssgle:CubicBezierSegment
+                    Point1="443.142858158569,72.8764705061245"
+                    Point2="447.142858158569,72.8764705061245"
+                    Point3="447.142858158569,76.8764705061245" />
+                  <mssgle:LineSegment
+                    End="447.142858158569,138.252941012249" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output1]"
+          TopLeft="569.142858115994,260.639215566738">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="430.952381940724,49.0666665147339"
+              Start="0,0"
+              End="430.952381940724,41.5666665147339">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.0526314889872" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.0526314889872"
+                    Point2="0,29.0526314889872"
+                    Point3="4,29.0526314889872" />
+                  <mssgle:LineSegment
+                    End="426.952381940724,29.0526314889872" />
+                  <mssgle:CubicBezierSegment
+                    Point1="426.952381940724,29.0526314889872"
+                    Point2="430.952381940724,29.0526314889872"
+                    Point3="430.952381940724,33.0526314889872" />
+                  <mssgle:LineSegment
+                    End="430.952381940724,41.5666665147339" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output2]"
+          TopLeft="698.295239081046,321.407842946221">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="223.133334309005,9.09803913525093"
+              Start="0,0"
+              End="215.633334309005,9.09803913525093">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="107.566667154502,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="107.566667154502,0"
+                    Point2="111.566667154502,0"
+                    Point3="111.566667154502,4" />
+                  <mssgle:LineSegment
+                    End="111.566667154502,5.09803913525093" />
+                  <mssgle:CubicBezierSegment
+                    Point1="111.566667154502,5.09803913525093"
+                    Point2="111.566667154502,9.09803913525093"
+                    Point3="115.566667154502,9.09803913525093" />
+                  <mssgle:LineSegment
+                    End="215.633334309005,9.09803913525093" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4184,30 +4127,86 @@ WHERE [DateKey] = ?
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load FactCurrency.Paths[Derived Column Output3]"
-          TopLeft="507.857143746651,180.345097990061">
+          TopLeft="630.504762941254,396.196078156552">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="495.000001117587,110.576470439653"
+              EndConnector="350.923810448797,-44.89019607508"
               Start="0,0"
-              End="495.000001117587,103.076470439653">
+              End="350.923810448797,-37.39019607508">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,51.2882352198267" />
+                    End="0,-18.44509803754" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,51.2882352198267"
-                    Point2="0,55.2882352198267"
-                    Point3="4,55.2882352198267" />
+                    Point1="0,-18.44509803754"
+                    Point2="0,-22.44509803754"
+                    Point3="4,-22.44509803754" />
                   <mssgle:LineSegment
-                    End="491.000001117587,55.2882352198267" />
+                    End="346.923810448797,-22.44509803754" />
                   <mssgle:CubicBezierSegment
-                    Point1="491.000001117587,55.2882352198267"
-                    Point2="495.000001117587,55.2882352198267"
-                    Point3="495.000001117587,59.2882352198267" />
+                    Point1="346.923810448797,-22.44509803754"
+                    Point2="350.923810448797,-22.44509803754"
+                    Point3="350.923810448797,-26.44509803754" />
                   <mssgle:LineSegment
-                    End="495.000001117587,103.076470439653" />
+                    End="350.923810448797,-37.39019607508" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output4]"
+          TopLeft="665.904762994473,485.411764352861">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="334.190477062245,-134.105882271389"
+              Start="0,0"
+              End="334.190477062245,-126.605882271389">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-75.4047987133224" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-75.4047987133224"
+                    Point2="0,-79.4047987133224"
+                    Point3="4,-79.4047987133224" />
+                  <mssgle:LineSegment
+                    End="330.190477062245,-79.4047987133224" />
+                  <mssgle:CubicBezierSegment
+                    Point1="330.190477062245,-79.4047987133224"
+                    Point2="334.190477062245,-79.4047987133224"
+                    Point3="334.190477062245,-83.4047987133224" />
+                  <mssgle:LineSegment
+                    End="334.190477062245,-126.605882271389" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Union All Output 1]"
+          TopLeft="1041.42857339005,329.947058617414">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="185.952381603669,0"
+              Start="0,0"
+              End="178.452381603669,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="178.452381603669,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

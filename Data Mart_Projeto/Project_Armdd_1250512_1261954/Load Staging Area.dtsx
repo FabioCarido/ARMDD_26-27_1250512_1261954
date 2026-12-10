@@ -12,8 +12,8 @@
   DTS:ObjectName="Load Staging Area"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="187"
-  DTS:VersionGUID="{F4BB9B26-D804-4C8C-B60B-EC3A826571F3}">
+  DTS:VersionBuild="188"
+  DTS:VersionGUID="{0848C14F-E50B-4E15-982A-8721789CCE28}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -18420,9 +18420,9 @@ where [refTable].[ZoneCode] = ?</property>
                       startId="Package\SA Preparation\Prepare Products\Validate products\Validate product fields.Outputs[Invalid reference]" />
                     <path
                       refId="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup Match Output2]"
-                      endId="Package\SA Preparation\Prepare Products\Validate products\Lookup supplier zone.Inputs[Lookup Input]"
+                      endId="Package\SA Preparation\Prepare Products\Validate products\Lookup product category.Inputs[Lookup Input]"
                       name="Lookup Match Output"
-                      startId="Package\SA Preparation\Prepare Products\Validate products\Lookup product supplier.Outputs[Lookup Match Output]" />
+                      startId="Package\SA Preparation\Prepare Products\Validate products\Lookup product family.Outputs[Lookup Match Output]" />
                     <path
                       refId="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup Match Output1]"
                       endId="Package\SA Preparation\Prepare Products\Validate products\Lookup product supplier.Inputs[Lookup Input]"
@@ -18430,9 +18430,9 @@ where [refTable].[ZoneCode] = ?</property>
                       startId="Package\SA Preparation\Prepare Products\Validate products\Lookup product category.Outputs[Lookup Match Output]" />
                     <path
                       refId="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup Match Output]"
-                      endId="Package\SA Preparation\Prepare Products\Validate products\Lookup product category.Inputs[Lookup Input]"
+                      endId="Package\SA Preparation\Prepare Products\Validate products\Lookup supplier zone.Inputs[Lookup Input]"
                       name="Lookup Match Output"
-                      startId="Package\SA Preparation\Prepare Products\Validate products\Lookup product family.Outputs[Lookup Match Output]" />
+                      startId="Package\SA Preparation\Prepare Products\Validate products\Lookup product supplier.Outputs[Lookup Match Output]" />
                     <path
                       refId="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup No Match Output]"
                       endId="Package\SA Preparation\Prepare Products\Validate products\Add invalid family DQP.Inputs[Derived Column Input]"
@@ -18536,7 +18536,7 @@ where [refTable].[ZoneCode] = ?</property>
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="128" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="128" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="170.4,41.6"
           Id="Package\SA Extraction\Carregar categories"
@@ -19125,7 +19125,9 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -19159,7 +19161,9 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -19193,7 +19197,9 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -19227,7 +19233,9 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -19261,7 +19269,9 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -19295,7 +19305,9 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -19317,129 +19329,26 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="False"
           PanelSize="375.2,780"
-          Size="375.2,43.2"
+          Size="197.6,43.2"
           Id="Package\SA Preparation\Prepapre Customers"
           TopLeft="14.8081633087498,37.1092435557597" />
-        <NodeLayout
-          Size="172,41.6"
-          Id="Package\SA Preparation\Prepare Products\Clean products DQP"
-          TopLeft="44.2448988367449,14.2184872743051" />
-        <NodeLayout
-          Size="160,41.6"
-          Id="Package\SA Preparation\Prepare Products\Validate products"
-          TopLeft="60.5714294837447,120.184873736043" />
-        <EdgeLayout
-          Id="Package\SA Preparation\Prepare Products.PrecedenceConstraints[Constraint]"
-          TopLeft="130.244898836745,55.8184872743051">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="10.3265306469997,64.3663864617382"
-              Start="0,0"
-              End="10.3265306469997,56.8663864617382">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,28.1831932308691" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,28.1831932308691"
-                    Point2="0,32.1831932308691"
-                    Point3="4,32.1831932308691" />
-                  <mssgle:LineSegment
-                    End="6.32653064699974,32.1831932308691" />
-                  <mssgle:CubicBezierSegment
-                    Point1="6.32653064699974,32.1831932308691"
-                    Point2="10.3265306469997,32.1831932308691"
-                    Point3="10.3265306469997,36.1831932308691" />
-                  <mssgle:LineSegment
-                    End="10.3265306469997,56.8663864617382" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="201.6,41.6"
-          Id="Package\SA Preparation\Prepare Products\Remove rejected products"
-          TopLeft="57.1785724188147,220.238234854237" />
-        <EdgeLayout
-          Id="Package\SA Preparation\Prepare Products.PrecedenceConstraints[Constraint 1]"
-          TopLeft="140.571429483745,161.784873736043">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="17.40714293507,58.453361118194"
-              Start="0,0"
-              End="17.40714293507,50.953361118194">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,25.226680559097" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,25.226680559097"
-                    Point2="0,29.226680559097"
-                    Point3="4,29.226680559097" />
-                  <mssgle:LineSegment
-                    End="13.40714293507,29.226680559097" />
-                  <mssgle:CubicBezierSegment
-                    Point1="13.40714293507,29.226680559097"
-                    Point2="17.40714293507,29.226680559097"
-                    Point3="17.40714293507,33.226680559097" />
-                  <mssgle:LineSegment
-                    End="17.40714293507,50.953361118194" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <ContainerLayout
-          HeaderHeight="43"
-          IsExpanded="False"
-          PanelSize="282.4,563.2"
-          Size="182.4,43.2"
-          Id="Package\SA Preparation\Prepare Products"
-          TopLeft="482.767347978382,36.9747898585127" />
-        <EdgeLayout
-          Id="Package\SA Preparation.PrecedenceConstraints[Constraint]"
-          TopLeft="390.00816330875,58.6420167071362">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="92.7591846696322,0"
-              Start="0,0"
-              End="85.2591846696322,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="85.2591846696322,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <NodeLayout
           Size="181.6,41.6"
           Id="Package\SA Preparation\Prepare Employees\Clean employees DQP"
           TopLeft="52.31020570208,18.2184873068622" />
+        <NodeLayout
+          Size="211.2,41.6"
+          Id="Package\SA Preparation\Prepare Employees\Remove rejected employees"
+          TopLeft="60.8408178361966,199.84873910224" />
         <NodeLayout
           Size="169.6,41.6"
           Id="Package\SA Preparation\Prepare Employees\Validate employees"
@@ -19478,10 +19387,6 @@ where [refTable].[ZoneCode] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="211.2,41.6"
-          Id="Package\SA Preparation\Prepare Employees\Remove rejected employees"
-          TopLeft="60.8408178361966,199.84873910224" />
         <EdgeLayout
           Id="Package\SA Preparation\Prepare Employees.PrecedenceConstraints[Constraint 1]"
           TopLeft="163.530613814299,160.322688899439">
@@ -19511,6 +19416,119 @@ where [refTable].[ZoneCode] = ?</property>
           Size="276.8,340"
           Id="Package\SA Preparation\Prepare Employees"
           TopLeft="717.517348545918,20.9474789960253" />
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\SA Preparation\Prepare Products\Clean products DQP"
+          TopLeft="44.2448988367449,14.2184872743051" />
+        <NodeLayout
+          Size="201.6,41.6"
+          Id="Package\SA Preparation\Prepare Products\Remove rejected products"
+          TopLeft="57.1785724188147,220.238234854237" />
+        <NodeLayout
+          Size="160,41.6"
+          Id="Package\SA Preparation\Prepare Products\Validate products"
+          TopLeft="60.5714294837447,120.184873736043" />
+        <EdgeLayout
+          Id="Package\SA Preparation\Prepare Products.PrecedenceConstraints[Constraint]"
+          TopLeft="130.244898836745,55.8184872743051">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="10.3265306469997,64.3663864617382"
+              Start="0,0"
+              End="10.3265306469997,56.8663864617382">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.1831932308691" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.1831932308691"
+                    Point2="0,32.1831932308691"
+                    Point3="4,32.1831932308691" />
+                  <mssgle:LineSegment
+                    End="6.32653064699974,32.1831932308691" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.32653064699974,32.1831932308691"
+                    Point2="10.3265306469997,32.1831932308691"
+                    Point3="10.3265306469997,36.1831932308691" />
+                  <mssgle:LineSegment
+                    End="10.3265306469997,56.8663864617382" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SA Preparation\Prepare Products.PrecedenceConstraints[Constraint 1]"
+          TopLeft="140.571429483745,161.784873736043">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="17.40714293507,58.453361118194"
+              Start="0,0"
+              End="17.40714293507,50.953361118194">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.226680559097" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.226680559097"
+                    Point2="0,29.226680559097"
+                    Point3="4,29.226680559097" />
+                  <mssgle:LineSegment
+                    End="13.40714293507,29.226680559097" />
+                  <mssgle:CubicBezierSegment
+                    Point1="13.40714293507,29.226680559097"
+                    Point2="17.40714293507,29.226680559097"
+                    Point3="17.40714293507,33.226680559097" />
+                  <mssgle:LineSegment
+                    End="17.40714293507,50.953361118194" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="False"
+          PanelSize="282.4,563.2"
+          Size="182.4,43.2"
+          Id="Package\SA Preparation\Prepare Products"
+          TopLeft="482.767347978382,36.9747898585127" />
+        <EdgeLayout
+          Id="Package\SA Preparation.PrecedenceConstraints[Constraint]"
+          TopLeft="212.40816330875,58.6420167071362">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="270.359184669632,0"
+              Start="0,0"
+              End="262.859184669632,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="262.859184669632,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
@@ -19553,7 +19571,7 @@ where [refTable].[ZoneCode] = ?</property>
     design-time-name="Package\SA Extraction\Carregar categories">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\SA Extraction\Carregar categories\OLE DB Source"
@@ -19593,9 +19611,7 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -19626,7 +19642,7 @@ where [refTable].[ZoneCode] = ?</property>
     design-time-name="Package\SA Extraction\Carregar Customers">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\SA Extraction\Carregar Customers\OLE DB Source"
@@ -19666,9 +19682,7 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -20870,9 +20884,7 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -20906,9 +20918,7 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -21014,9 +21024,7 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -21038,9 +21046,7 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -21084,6 +21090,147 @@ where [refTable].[ZoneCode] = ?</property>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\SA Preparation\Prepapre Customers\Validate customers\Read customers">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\SA Preparation\Prepare Employees\Validate employees">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="180.8,41.6"
+          Id="Package\SA Preparation\Prepare Employees\Validate employees\Write employees DQP"
+          TopLeft="107.142857370936,289.058823276041" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\SA Preparation\Prepare Employees\Validate employees\Read employees"
+          TopLeft="262.14285770089,19.8823529237488" />
+        <NodeLayout
+          Size="192,41.6"
+          Id="Package\SA Preparation\Prepare Employees\Validate employees\Validate employee fields"
+          TopLeft="299.285714922815,107.058823435571" />
+        <NodeLayout
+          Size="235.2,41.6"
+          Id="Package\SA Preparation\Prepare Employees\Validate employees\Add missing employee fields DQP"
+          TopLeft="79.2857144544927,200.352941000853" />
+        <EdgeLayout
+          Id="Package\SA Preparation\Prepare Employees\Validate employees.Paths[Missing required fields]"
+          TopLeft="364.619048256148,148.658823435571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-167.733333801656,51.6941175652829"
+              Start="0,0"
+              End="-167.733333801656,44.1941175652829">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.933981493379" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.933981493379"
+                    Point2="0,20.933981493379"
+                    Point3="-4,20.933981493379" />
+                  <mssgle:LineSegment
+                    End="-163.733333801656,20.933981493379" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-163.733333801656,20.933981493379"
+                    Point2="-167.733333801656,20.933981493379"
+                    Point3="-167.733333801656,24.933981493379" />
+                  <mssgle:LineSegment
+                    End="-167.733333801656,44.1941175652829" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-133.524245025828,25.933981493379,99.31515625,11.7119140625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SA Preparation\Prepare Employees\Validate employees.Paths[Derived Column Output]"
+          TopLeft="197.214285912714,241.952941000853">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.105882275187"
+              Start="0,0"
+              End="0,39.605882275187">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.605882275187" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SA Preparation\Prepare Employees\Validate employees.Paths[OLE DB Source Output]"
+          TopLeft="339.74285770089,61.4823529237488">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="55.5428572219246,45.5764705118217"
+              Start="0,0"
+              End="55.5428572219246,38.0764705118217">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.7882352559109" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.7882352559109"
+                    Point2="0,22.7882352559109"
+                    Point3="4,22.7882352559109" />
+                  <mssgle:LineSegment
+                    End="51.5428572219246,22.7882352559109" />
+                  <mssgle:CubicBezierSegment
+                    Point1="51.5428572219246,22.7882352559109"
+                    Point2="55.5428572219246,22.7882352559109"
+                    Point3="55.5428572219246,26.7882352559109" />
+                  <mssgle:LineSegment
+                    End="55.5428572219246,38.0764705118217" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SA Preparation\Prepare Employees\Validate employees\Write employees DQP">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\SA Preparation\Prepare Employees\Validate employees\Read employees">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -21467,37 +21614,37 @@ where [refTable].[ZoneCode] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup Match Output2]"
-          TopLeft="912.066656906406,608.199991580844">
+          TopLeft="683.799991610646,311.599995976687">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="49.6333300923308,81.7999981373548"
+              EndConnector="253.599996006489,73.3999982863665"
               Start="0,0"
-              End="49.6333300923308,74.2999981373548">
+              End="253.599996006489,65.8999982863665">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,29.1256190804164" />
+                    End="0,25.7412980069433" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,29.1256190804164"
-                    Point2="0,33.1256190804164"
-                    Point3="4,33.1256190804164" />
+                    Point1="0,25.7412980069433"
+                    Point2="0,29.7412980069433"
+                    Point3="4,29.7412980069433" />
                   <mssgle:LineSegment
-                    End="45.6333300923308,33.1256190804164" />
+                    End="249.599996006489,29.7412980069433" />
                   <mssgle:CubicBezierSegment
-                    Point1="45.6333300923308,33.1256190804164"
-                    Point2="49.6333300923308,33.1256190804164"
-                    Point3="49.6333300923308,37.1256190804164" />
+                    Point1="249.599996006489,29.7412980069433"
+                    Point2="253.599996006489,29.7412980069433"
+                    Point3="253.599996006489,33.7412980069433" />
                   <mssgle:LineSegment
-                    End="49.6333300923308,74.2999981373548" />
+                    End="253.599996006489,65.8999982863665" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-23.3747216725846,38.1256190804164,96.3827734375,11.609375"
+              BoundingBox="78.6086112844945,34.7412980069433,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -21539,37 +21686,37 @@ where [refTable].[ZoneCode] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup Match Output]"
-          TopLeft="683.799991610646,311.599995976687">
+          TopLeft="912.066656906406,608.199991580844">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="253.599996006489,73.3999982863665"
+              EndConnector="49.6333300923308,81.7999981373548"
               Start="0,0"
-              End="253.599996006489,65.8999982863665">
+              End="49.6333300923308,74.2999981373548">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.7412980069433" />
+                    End="0,29.1256190804164" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,25.7412980069433"
-                    Point2="0,29.7412980069433"
-                    Point3="4,29.7412980069433" />
+                    Point1="0,29.1256190804164"
+                    Point2="0,33.1256190804164"
+                    Point3="4,33.1256190804164" />
                   <mssgle:LineSegment
-                    End="249.599996006489,29.7412980069433" />
+                    End="45.6333300923308,33.1256190804164" />
                   <mssgle:CubicBezierSegment
-                    Point1="249.599996006489,29.7412980069433"
-                    Point2="253.599996006489,29.7412980069433"
-                    Point3="253.599996006489,33.7412980069433" />
+                    Point1="45.6333300923308,33.1256190804164"
+                    Point2="49.6333300923308,33.1256190804164"
+                    Point3="49.6333300923308,37.1256190804164" />
                   <mssgle:LineSegment
-                    End="253.599996006489,65.8999982863665" />
+                    End="49.6333300923308,74.2999981373548" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="78.6086112844945,34.7412980069433,96.3827734375,11.609375"
+              BoundingBox="-23.3747216725846,38.1256190804164,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -21979,143 +22126,6 @@ where [refTable].[ZoneCode] = ?</property>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\SA Preparation\Prepare Employees\Validate employees">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="155.2,41.6"
-          Id="Package\SA Preparation\Prepare Employees\Validate employees\Read employees"
-          TopLeft="262.14285770089,19.8823529237488" />
-        <NodeLayout
-          Size="192,41.6"
-          Id="Package\SA Preparation\Prepare Employees\Validate employees\Validate employee fields"
-          TopLeft="299.285714922815,107.058823435571" />
-        <EdgeLayout
-          Id="Package\SA Preparation\Prepare Employees\Validate employees.Paths[OLE DB Source Output]"
-          TopLeft="339.74285770089,61.4823529237488">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="55.5428572219246,45.5764705118217"
-              Start="0,0"
-              End="55.5428572219246,38.0764705118217">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,18.7882352559109" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,18.7882352559109"
-                    Point2="0,22.7882352559109"
-                    Point3="4,22.7882352559109" />
-                  <mssgle:LineSegment
-                    End="51.5428572219246,22.7882352559109" />
-                  <mssgle:CubicBezierSegment
-                    Point1="51.5428572219246,22.7882352559109"
-                    Point2="55.5428572219246,22.7882352559109"
-                    Point3="55.5428572219246,26.7882352559109" />
-                  <mssgle:LineSegment
-                    End="55.5428572219246,38.0764705118217" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="235.2,41.6"
-          Id="Package\SA Preparation\Prepare Employees\Validate employees\Add missing employee fields DQP"
-          TopLeft="79.2857144544927,200.352941000853" />
-        <EdgeLayout
-          Id="Package\SA Preparation\Prepare Employees\Validate employees.Paths[Missing required fields]"
-          TopLeft="364.619048256148,148.658823435571">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-167.733333801656,51.6941175652829"
-              Start="0,0"
-              End="-167.733333801656,44.1941175652829">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.933981493379" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.933981493379"
-                    Point2="0,20.933981493379"
-                    Point3="-4,20.933981493379" />
-                  <mssgle:LineSegment
-                    End="-163.733333801656,20.933981493379" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-163.733333801656,20.933981493379"
-                    Point2="-167.733333801656,20.933981493379"
-                    Point3="-167.733333801656,24.933981493379" />
-                  <mssgle:LineSegment
-                    End="-167.733333801656,44.1941175652829" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-133.524245025828,25.933981493379,99.31515625,11.7119140625"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="180.8,41.6"
-          Id="Package\SA Preparation\Prepare Employees\Validate employees\Write employees DQP"
-          TopLeft="107.142857370936,289.058823276041" />
-        <EdgeLayout
-          Id="Package\SA Preparation\Prepare Employees\Validate employees.Paths[Derived Column Output]"
-          TopLeft="197.214285912714,241.952941000853">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,47.105882275187"
-              Start="0,0"
-              End="0,39.605882275187">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,39.605882275187" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\SA Preparation\Prepare Employees\Validate employees\Read employees">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\SA Preparation\Prepare Employees\Validate employees\Write employees DQP">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

@@ -4,8 +4,8 @@ BEGIN
 		[DateKey] [int] NOT NULL,
 		[SourceCurrencyKey] [int] NOT NULL,
 		[DestinationCurrencyKey] [int] NOT NULL,
-		[SourceDestinationExchangeRate] [numeric](19,8) NOT NULL,
-		[DestinationSourceExchangeRate] [numeric](19,8) NOT NULL,
+		[SourceDestinationExchangeRate] [numeric](19,12) NOT NULL,
+		[DestinationSourceExchangeRate] [numeric](19,12) NOT NULL,
 	 CONSTRAINT [PK_FactCurrencyRate] PRIMARY KEY CLUSTERED
 	(
 		[DateKey] ASC,
