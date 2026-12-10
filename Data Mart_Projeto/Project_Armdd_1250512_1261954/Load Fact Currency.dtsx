@@ -4291,7 +4291,7 @@ WHERE [DateKey] = ?
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrency\Lookup DestinationCurrencyKey">
+    design-time-name="Package\Load FactCurrency\Fact Already Exists?">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -4301,7 +4301,7 @@ WHERE [DateKey] = ?
       <Property>
         <Name>UsedTableName</Name>
         <Value
-          type="q3:string">[dbo].[DimCurrency]</Value>
+          type="q3:string">[dbo].[FactCurrencyRate]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
