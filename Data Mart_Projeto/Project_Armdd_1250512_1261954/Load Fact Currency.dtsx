@@ -11,8 +11,9 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Load Fact Currency"
   DTS:PackageType="5"
-  DTS:VersionBuild="18"
-  DTS:VersionGUID="{36D9A7DD-D7B0-465B-9D6F-BDF901A5578F}">
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="19"
+  DTS:VersionGUID="{21C59F11-B987-4902-9ABC-27D797F7B7BC}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -3424,9 +3425,9 @@ WHERE [DateKey] = ?
               startId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[InvalidReciprocal]" />
             <path
               refId="Package\Load FactCurrency.Paths[Lookup Error Output2]"
-              endId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Inputs[Derived Column Input]"
+              endId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup Error Output"
-              startId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Outputs[Lookup Error Output]" />
+              startId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Error Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Lookup Error Output1]"
               endId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Inputs[Derived Column Input]"
@@ -3434,9 +3435,9 @@ WHERE [DateKey] = ?
               startId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Outputs[Lookup Error Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Lookup Error Output]"
-              endId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]"
+              endId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup Error Output"
-              startId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Error Output]" />
+              startId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Outputs[Lookup Error Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Lookup Match Output]"
               endId="Package\Load FactCurrency\Fact Equal?.Inputs[Lookup Input]"
@@ -3982,7 +3983,7 @@ WHERE [DateKey] = ?
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Error Output2]"
+          Id="Package\Load FactCurrency.Paths[Lookup Error Output]"
           TopLeft="392.285714635435,480.356862422686">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -4030,7 +4031,7 @@ WHERE [DateKey] = ?
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Error Output]"
+          Id="Package\Load FactCurrency.Paths[Lookup Error Output2]"
           TopLeft="349.828571836073,312.917646802771">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -4287,29 +4288,6 @@ WHERE [DateKey] = ?
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrency\Fact Already Exists?">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:string">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[dbo].[FactCurrencyRate]</Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:string">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
