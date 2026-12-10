@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Load Fact Currency"
   DTS:PackageType="5"
-  DTS:VersionBuild="12"
-  DTS:VersionGUID="{E0334B7F-9684-473E-AE48-AFF13FECD8D6}">
+  DTS:VersionBuild="18"
+  DTS:VersionGUID="{36D9A7DD-D7B0-465B-9D6F-BDF901A5578F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -39,25 +39,25 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="RateDate"
-              DTS:DTSID="{3D39E1E0-71E4-4B64-8499-4C1FAB96D35E}"
+              DTS:DTSID="{FAD8251E-36DA-4A0F-BCED-2FEB09CD5EFC}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
               DTS:ColumnDelimiter="_x003B_"
-              DTS:MaximumWidth="50"
+              DTS:MaximumWidth="3"
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SourceCurrencyCode"
-              DTS:DTSID="{A35166E7-D412-4BD6-822B-B8880D4F341B}"
+              DTS:DTSID="{7DE6FCE1-8ED6-44C0-859C-C1B982EC2A88}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
               DTS:ColumnDelimiter="_x003B_"
-              DTS:MaximumWidth="50"
+              DTS:MaximumWidth="3"
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DestinationCurrencyCode"
-              DTS:DTSID="{25697083-1FB9-43CB-8584-001F6D743A43}"
+              DTS:DTSID="{11F525B8-35BE-4630-AAEE-7ACF9D70CC2B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="SourceDestinationExchangeRate"
-              DTS:DTSID="{EB16EA0B-BB25-4D79-B63E-0252D5D34CB0}"
+              DTS:DTSID="{8172AECC-E2E0-4479-B6EE-459975C9FA9C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="DestinationSourceExchangeRate"
-              DTS:DTSID="{FF551913-66E7-4E60-AE8C-E5880896FB25}"
+              DTS:DTSID="{4515EAFF-2237-4A1B-B9E1-70DCD0DBC3D3}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -98,6 +98,474 @@
         <pipeline
           version="1">
           <components>
+            <component
+              refId="Package\Load FactCurrency\Add invalid exchange rate DQP"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add invalid exchange rate DQP"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrency\Add invalid exchange rate DQP.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrency\Add invalid exchange rate DQP.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load FactCurrency\Add invalid exchange rate DQP.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add invalid exchange rate DQP.Outputs[Derived Column Output].Columns[DQP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="33"
+                      lineageId="Package\Load FactCurrency\Add invalid exchange rate DQP.Outputs[Derived Column Output].Columns[DQP]"
+                      name="DQP"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"Exchange rates are not reciprocal"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"Exchange rates are not reciprocal"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrency\Add invalid exchange rate DQP.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load FactCurrency\Add invalid exchange rate DQP.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add invalid exchange rate DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Add invalid exchange rate DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add invalid exchange rate DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Add invalid exchange rate DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add Lookup DateKey Failure DQP"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Outputs[Derived Column Output].Columns[DQP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="38"
+                      lineageId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Outputs[Derived Column Output].Columns[DQP]"
+                      name="DQP"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"DateKey lookup failed on DimDate table"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"DateKey lookup failed on DimDate table"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add Lookup DestinationCurrencyKey Failure DQP"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Output].Columns[DQP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="57"
+                      lineageId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Output].Columns[DQP]"
+                      name="DQP"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"DestinationCurrencyKey lookup failed on DimCurrency table"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"DestinationCurrencyKey lookup failed on DimCurrency table"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add Lookup SourceCurrencyKey Failure DQP"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Outputs[Derived Column Output].Columns[DQP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="52"
+                      lineageId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Outputs[Derived Column Output].Columns[DQP]"
+                      name="DQP"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"SourceCurrencyKey lookup failed on DimCurrency table"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"SourceCurrencyKey lookup failed on DimCurrency table"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactCurrency\Add Rate Invalid DQP"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add Rate Invalid DQP"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrency\Add Rate Invalid DQP.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load FactCurrency\Add Rate Invalid DQP.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Output].Columns[DQP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="37"
+                      lineageId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Output].Columns[DQP]"
+                      name="DQP"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"Missing or non-positive exchange rate"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"Missing or non-positive exchange rate"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load FactCurrency\Add Rate Invalid DQP.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactCurrency\Check Reciprocal Rates"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check Reciprocal Rates"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrency\Check Reciprocal Rates.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Check Reciprocal Rates.Inputs[Conditional Split Input].Columns[Conversion_SourceDestinationExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_SourceDestinationExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]" />
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Check Reciprocal Rates.Inputs[Conditional Split Input].Columns[Conversion_DestinationSourceExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_DestinationSourceExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[InvalidReciprocal]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="InvalidReciprocal"
+                  synchronousInputId="Package\Load FactCurrency\Check Reciprocal Rates.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[ABS](((DT_R8)#{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]} * (DT_R8)#{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]}) - (DT_R8)1.0) &gt; (DT_R8)0.000001</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">ABS(((DT_R8)Conversion_SourceDestinationExchangeRate * (DT_R8)Conversion_DestinationSourceExchangeRate) - (DT_R8)1.0) &gt; (DT_R8)0.000001</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[Valid]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Valid"
+                  synchronousInputId="Package\Load FactCurrency\Check Reciprocal Rates.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load FactCurrency\Check Reciprocal Rates.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
             <component
               refId="Package\Load FactCurrency\CSV FactCurrency Rate"
               componentClassID="Microsoft.FlatFileSource"
@@ -158,7 +626,7 @@
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].ExternalColumns[SourceCurrencyCode]"
-                      length="50"
+                      length="3"
                       lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[SourceCurrencyCode]"
                       name="SourceCurrencyCode"
                       truncationRowDisposition="FailComponent">
@@ -180,7 +648,7 @@
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].ExternalColumns[DestinationCurrencyCode]"
-                      length="50"
+                      length="3"
                       lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[DestinationCurrencyCode]"
                       name="DestinationCurrencyCode"
                       truncationRowDisposition="FailComponent">
@@ -252,13 +720,13 @@
                       refId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].ExternalColumns[SourceCurrencyCode]"
                       codePage="1252"
                       dataType="str"
-                      length="50"
+                      length="3"
                       name="SourceCurrencyCode" />
                     <externalMetadataColumn
                       refId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].ExternalColumns[DestinationCurrencyCode]"
                       codePage="1252"
                       dataType="str"
-                      length="50"
+                      length="3"
                       name="DestinationCurrencyCode" />
                     <externalMetadataColumn
                       refId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].ExternalColumns[SourceDestinationExchangeRate]"
@@ -340,14 +808,14 @@
                       refId="Package\Load FactCurrency\Data Conversion.Inputs[Data Conversion Input].Columns[SourceCurrencyCode]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="50"
+                      cachedLength="3"
                       cachedName="SourceCurrencyCode"
                       lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[SourceCurrencyCode]" />
                     <inputColumn
                       refId="Package\Load FactCurrency\Data Conversion.Inputs[Data Conversion Input].Columns[DestinationCurrencyCode]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="50"
+                      cachedLength="3"
                       cachedName="DestinationCurrencyCode"
                       lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[DestinationCurrencyCode]" />
                   </inputColumns>
@@ -1038,6 +1506,189 @@ where [refTable].[SourceDestinationExchangeRate] = ? and [refTable].[Destination
               </outputs>
             </component>
             <component
+              refId="Package\Load FactCurrency\FactCurrencyDQP"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="FactCurrencyDQP"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactCurrencyRateDQP]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactCurrency\FactCurrencyDQP.Connections[OleDbConnection]"
+                  connectionManagerID="{D6C48AB8-055B-4E6E-9CB4-CC5B557AD2EE}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].Columns[RateDate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RateDate"
+                      externalMetadataColumnId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[RateDate]"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate]" />
+                    <inputColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].Columns[SourceCurrencyCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SourceCurrencyCode"
+                      externalMetadataColumnId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[SourceCurrencyCode]"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceCurrencyCode]" />
+                    <inputColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].Columns[DestinationCurrencyCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DestinationCurrencyCode"
+                      externalMetadataColumnId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[DestinationCurrencyCode]"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationCurrencyCode]" />
+                    <inputColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].Columns[SourceDestinationExchangeRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SourceDestinationExchangeRate"
+                      externalMetadataColumnId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[SourceDestinationExchangeRate]"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceDestinationExchangeRate]" />
+                    <inputColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].Columns[DestinationSourceExchangeRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DestinationSourceExchangeRate"
+                      externalMetadataColumnId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[DestinationSourceExchangeRate]"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationSourceExchangeRate]" />
+                    <inputColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].Columns[DQP]"
+                      cachedDataType="wstr"
+                      cachedLength="57"
+                      cachedName="DQP"
+                      externalMetadataColumnId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[DQP]"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DQP]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[RateDate]"
+                      dataType="dbDate"
+                      name="RateDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[SourceCurrencyCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="SourceCurrencyCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[DestinationCurrencyCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="DestinationCurrencyCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[SourceDestinationExchangeRate]"
+                      dataType="numeric"
+                      name="SourceDestinationExchangeRate"
+                      precision="19"
+                      scale="8" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[DestinationSourceExchangeRate]"
+                      dataType="numeric"
+                      name="DestinationSourceExchangeRate"
+                      precision="19"
+                      scale="8" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input].ExternalColumns[DQP]"
+                      dataType="wstr"
+                      length="100"
+                      name="DQP" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrency\FactCurrencyDQP.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\FactCurrencyDQP.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\FactCurrencyDQP.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\FactCurrencyDQP.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\Load FactCurrency\Lookup Date Key"
               componentClassID="Microsoft.Lookup"
               contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
@@ -1141,7 +1792,7 @@ where [refTable].[FullDate] = ?</property>
                 <output
                   refId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
-                  errorRowDisposition="FailComponent"
+                  errorRowDisposition="RedirectRow"
                   exclusionGroup="1"
                   name="Lookup Match Output"
                   synchronousInputId="Package\Load FactCurrency\Lookup Date Key.Inputs[Lookup Input]">
@@ -1300,7 +1951,7 @@ where [refTable].[Code] = ?</property>
                 <output
                   refId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
-                  errorRowDisposition="FailComponent"
+                  errorRowDisposition="RedirectRow"
                   exclusionGroup="1"
                   name="Lookup Match Output"
                   synchronousInputId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Inputs[Lookup Input]">
@@ -1459,7 +2110,7 @@ where [refTable].[Code] = ?</property>
                 <output
                   refId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
-                  errorRowDisposition="FailComponent"
+                  errorRowDisposition="RedirectRow"
                   exclusionGroup="1"
                   name="Lookup Match Output"
                   synchronousInputId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Inputs[Lookup Input]">
@@ -1508,6 +2159,1041 @@ where [refTable].[Code] = ?</property>
                       lineageId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactCurrency\Rate valid"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Rate valid"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrency\Rate valid.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Rate valid.Inputs[Conditional Split Input].Columns[Conversion_SourceDestinationExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_SourceDestinationExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]" />
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Rate valid.Inputs[Conditional Split Input].Columns[Conversion_DestinationSourceExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_DestinationSourceExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrency\Rate valid.Outputs[InvalidRate]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="InvalidRate"
+                  synchronousInputId="Package\Load FactCurrency\Rate valid.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[ISNULL](#{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]}) || #{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]} &lt;= (DT_NUMERIC,19,8)0 || [ISNULL](#{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]}) || #{Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]} &lt;= (DT_NUMERIC,19,8)0</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">ISNULL(Conversion_SourceDestinationExchangeRate) || Conversion_SourceDestinationExchangeRate &lt;= (DT_NUMERIC,19,8)0 || ISNULL(Conversion_DestinationSourceExchangeRate) || Conversion_DestinationSourceExchangeRate &lt;= (DT_NUMERIC,19,8)0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrency\Rate valid.Outputs[Valid]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Valid"
+                  synchronousInputId="Package\Load FactCurrency\Rate valid.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactCurrency\Rate valid.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load FactCurrency\Rate valid.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Rate valid.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Rate valid.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Rate valid.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactCurrency\Rate valid.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactCurrency\Union All"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="Union All"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1]"
+                  name="Union All Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1].Columns[RateDate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RateDate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[RateDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1].Columns[SourceCurrencyCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="SourceCurrencyCode"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[SourceCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1].Columns[DestinationCurrencyCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="DestinationCurrencyCode"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[DestinationCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1].Columns[SourceDestinationExchangeRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SourceDestinationExchangeRate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[SourceDestinationExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceDestinationExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1].Columns[DestinationSourceExchangeRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DestinationSourceExchangeRate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[DestinationSourceExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationSourceExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1].Columns[RateDate_DBDate]"
+                      cachedDataType="dbDate"
+                      cachedName="RateDate_DBDate"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[RateDate_DBDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate_DBDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1].Columns[Conversion_SourceDestinationExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_SourceDestinationExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceDestinationExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1].Columns[Conversion_DestinationSourceExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_DestinationSourceExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationSourceExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1].Columns[Conversion_SourceCurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="11"
+                      cachedName="Conversion_SourceCurrencyCode"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1].Columns[Conversion_DestinationCurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="11"
+                      cachedName="Conversion_DestinationCurrencyCode"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1].Columns[DQP]"
+                      cachedDataType="wstr"
+                      cachedLength="37"
+                      cachedName="DQP"
+                      lineageId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Output].Columns[DQP]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DQP]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2]"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2].Columns[RateDate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RateDate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[RateDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2].Columns[SourceCurrencyCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="SourceCurrencyCode"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[SourceCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2].Columns[DestinationCurrencyCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="DestinationCurrencyCode"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[DestinationCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2].Columns[SourceDestinationExchangeRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SourceDestinationExchangeRate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[SourceDestinationExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceDestinationExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2].Columns[DestinationSourceExchangeRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DestinationSourceExchangeRate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[DestinationSourceExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationSourceExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2].Columns[RateDate_DBDate]"
+                      cachedDataType="dbDate"
+                      cachedName="RateDate_DBDate"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[RateDate_DBDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate_DBDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2].Columns[Conversion_SourceDestinationExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_SourceDestinationExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceDestinationExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2].Columns[Conversion_DestinationSourceExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_DestinationSourceExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationSourceExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2].Columns[Conversion_SourceCurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="11"
+                      cachedName="Conversion_SourceCurrencyCode"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2].Columns[Conversion_DestinationCurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="11"
+                      cachedName="Conversion_DestinationCurrencyCode"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2].Columns[DQP]"
+                      cachedDataType="wstr"
+                      cachedLength="33"
+                      cachedName="DQP"
+                      lineageId="Package\Load FactCurrency\Add invalid exchange rate DQP.Outputs[Derived Column Output].Columns[DQP]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DQP]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3]"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3].Columns[RateDate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RateDate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[RateDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3].Columns[SourceCurrencyCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="SourceCurrencyCode"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[SourceCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3].Columns[DestinationCurrencyCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="DestinationCurrencyCode"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[DestinationCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3].Columns[SourceDestinationExchangeRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SourceDestinationExchangeRate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[SourceDestinationExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceDestinationExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3].Columns[DestinationSourceExchangeRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DestinationSourceExchangeRate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[DestinationSourceExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationSourceExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3].Columns[RateDate_DBDate]"
+                      cachedDataType="dbDate"
+                      cachedName="RateDate_DBDate"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[RateDate_DBDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate_DBDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3].Columns[Conversion_SourceDestinationExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_SourceDestinationExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceDestinationExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3].Columns[Conversion_DestinationSourceExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_DestinationSourceExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationSourceExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3].Columns[Conversion_SourceCurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="11"
+                      cachedName="Conversion_SourceCurrencyCode"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3].Columns[Conversion_DestinationCurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="11"
+                      cachedName="Conversion_DestinationCurrencyCode"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3].Columns[DQP]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="DQP"
+                      lineageId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Outputs[Derived Column Output].Columns[DQP]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DQP]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4]"
+                  hasSideEffects="true"
+                  name="Union All Input 4">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4].Columns[RateDate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RateDate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[RateDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4].Columns[SourceCurrencyCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="SourceCurrencyCode"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[SourceCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4].Columns[DestinationCurrencyCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="DestinationCurrencyCode"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[DestinationCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4].Columns[SourceDestinationExchangeRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SourceDestinationExchangeRate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[SourceDestinationExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceDestinationExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4].Columns[DestinationSourceExchangeRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DestinationSourceExchangeRate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[DestinationSourceExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationSourceExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4].Columns[RateDate_DBDate]"
+                      cachedDataType="dbDate"
+                      cachedName="RateDate_DBDate"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[RateDate_DBDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate_DBDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4].Columns[Conversion_SourceDestinationExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_SourceDestinationExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceDestinationExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4].Columns[Conversion_DestinationSourceExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_DestinationSourceExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationSourceExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4].Columns[Conversion_SourceCurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="11"
+                      cachedName="Conversion_SourceCurrencyCode"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4].Columns[Conversion_DestinationCurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="11"
+                      cachedName="Conversion_DestinationCurrencyCode"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4].Columns[DQP]"
+                      cachedDataType="wstr"
+                      cachedLength="52"
+                      cachedName="DQP"
+                      lineageId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Outputs[Derived Column Output].Columns[DQP]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DQP]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5]"
+                  hasSideEffects="true"
+                  name="Union All Input 5">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5].Columns[RateDate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RateDate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[RateDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5].Columns[SourceCurrencyCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="SourceCurrencyCode"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[SourceCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5].Columns[DestinationCurrencyCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="DestinationCurrencyCode"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[DestinationCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5].Columns[SourceDestinationExchangeRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SourceDestinationExchangeRate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[SourceDestinationExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceDestinationExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5].Columns[DestinationSourceExchangeRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DestinationSourceExchangeRate"
+                      lineageId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output].Columns[DestinationSourceExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationSourceExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5].Columns[RateDate_DBDate]"
+                      cachedDataType="dbDate"
+                      cachedName="RateDate_DBDate"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[RateDate_DBDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate_DBDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5].Columns[Conversion_SourceDestinationExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_SourceDestinationExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceDestinationExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceDestinationExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5].Columns[Conversion_DestinationSourceExchangeRate]"
+                      cachedDataType="numeric"
+                      cachedName="Conversion_DestinationSourceExchangeRate"
+                      cachedPrecision="19"
+                      cachedScale="8"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationSourceExchangeRate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationSourceExchangeRate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5].Columns[Conversion_SourceCurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="11"
+                      cachedName="Conversion_SourceCurrencyCode"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_SourceCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5].Columns[Conversion_DestinationCurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="11"
+                      cachedName="Conversion_DestinationCurrencyCode"
+                      lineageId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output].Columns[Conversion_DestinationCurrencyCode]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationCurrencyCode]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5].Columns[DQP]"
+                      cachedDataType="wstr"
+                      cachedLength="57"
+                      cachedName="DQP"
+                      lineageId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Output].Columns[DQP]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DQP]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load FactCurrency\Union All.Inputs[Union All Input 6]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 6">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate]"
+                      name="RateDate" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceCurrencyCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceCurrencyCode]"
+                      name="SourceCurrencyCode" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationCurrencyCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationCurrencyCode]"
+                      name="DestinationCurrencyCode" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceDestinationExchangeRate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[SourceDestinationExchangeRate]"
+                      name="SourceDestinationExchangeRate" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationSourceExchangeRate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DestinationSourceExchangeRate]"
+                      name="DestinationSourceExchangeRate" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate_DBDate]"
+                      dataType="dbDate"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[RateDate_DBDate]"
+                      name="RateDate_DBDate" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceDestinationExchangeRate]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceDestinationExchangeRate]"
+                      name="Conversion_SourceDestinationExchangeRate"
+                      precision="19"
+                      scale="8" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationSourceExchangeRate]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationSourceExchangeRate]"
+                      name="Conversion_DestinationSourceExchangeRate"
+                      precision="19"
+                      scale="8" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceCurrencyCode]"
+                      dataType="wstr"
+                      length="11"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_SourceCurrencyCode]"
+                      name="Conversion_SourceCurrencyCode" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationCurrencyCode]"
+                      dataType="wstr"
+                      length="11"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[Conversion_DestinationCurrencyCode]"
+                      name="Conversion_DestinationCurrencyCode" />
+                    <outputColumn
+                      refId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DQP]"
+                      dataType="wstr"
+                      length="57"
+                      lineageId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1].Columns[DQP]"
+                      name="DQP" />
                   </outputColumns>
                   <externalMetadataColumns />
                 </output>
@@ -1693,34 +3379,84 @@ WHERE [DateKey] = ?
           <paths>
             <path
               refId="Package\Load FactCurrency.Paths[Data Conversion Output]"
-              endId="Package\Load FactCurrency\Lookup Date Key.Inputs[Lookup Input]"
+              endId="Package\Load FactCurrency\Rate valid.Inputs[Conditional Split Input]"
               name="Data Conversion Output"
               startId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Derived Column Output]"
+              endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4]"
+              name="Derived Column Output"
+              startId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Derived Column Output1]"
+              endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3]"
+              name="Derived Column Output"
+              startId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Derived Column Output2]"
+              endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2]"
+              name="Derived Column Output"
+              startId="Package\Load FactCurrency\Add invalid exchange rate DQP.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Derived Column Output3]"
+              endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1]"
+              name="Derived Column Output"
+              startId="Package\Load FactCurrency\Add Rate Invalid DQP.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Derived Column Output4]"
+              endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5]"
+              name="Derived Column Output"
+              startId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Flat File Source Output]"
               endId="Package\Load FactCurrency\Data Conversion.Inputs[Data Conversion Input]"
               name="Flat File Source Output"
               startId="Package\Load FactCurrency\CSV FactCurrency Rate.Outputs[Flat File Source Output]" />
             <path
+              refId="Package\Load FactCurrency.Paths[InvalidRate]"
+              endId="Package\Load FactCurrency\Add Rate Invalid DQP.Inputs[Derived Column Input]"
+              name="InvalidRate"
+              startId="Package\Load FactCurrency\Rate valid.Outputs[InvalidRate]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[InvalidReciprocal]"
+              endId="Package\Load FactCurrency\Add invalid exchange rate DQP.Inputs[Derived Column Input]"
+              name="InvalidReciprocal"
+              startId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[InvalidReciprocal]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Lookup Error Output2]"
+              endId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Inputs[Derived Column Input]"
+              name="Lookup Error Output"
+              startId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Outputs[Lookup Error Output]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Lookup Error Output1]"
+              endId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Inputs[Derived Column Input]"
+              name="Lookup Error Output"
+              startId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Outputs[Lookup Error Output]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Lookup Error Output]"
+              endId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]"
+              name="Lookup Error Output"
+              startId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Error Output]" />
+            <path
               refId="Package\Load FactCurrency.Paths[Lookup Match Output]"
-              endId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Inputs[Lookup Input]"
+              endId="Package\Load FactCurrency\Fact Equal?.Inputs[Lookup Input]"
               name="Lookup Match Output"
-              startId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Match Output]" />
+              startId="Package\Load FactCurrency\Fact Already Exists?.Outputs[Lookup Match Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Lookup Match Output1]"
-              endId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Inputs[Lookup Input]"
-              name="Lookup Match Output"
-              startId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Outputs[Lookup Match Output]" />
-            <path
-              refId="Package\Load FactCurrency.Paths[Lookup Match Output2]"
               endId="Package\Load FactCurrency\Fact Already Exists?.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Lookup Match Output3]"
-              endId="Package\Load FactCurrency\Fact Equal?.Inputs[Lookup Input]"
+              refId="Package\Load FactCurrency.Paths[Lookup Match Output2]"
+              endId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Inputs[Lookup Input]"
               name="Lookup Match Output"
-              startId="Package\Load FactCurrency\Fact Already Exists?.Outputs[Lookup Match Output]" />
+              startId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Lookup Match Output3]"
+              endId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Match Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Lookup No Match Output]"
               endId="Package\Load FactCurrency\FactCurrency.Inputs[OLE DB Destination Input]"
@@ -1731,6 +3467,21 @@ WHERE [DateKey] = ?
               endId="Package\Load FactCurrency\Update FactCurrency.Inputs[OLE DB Command Input]"
               name="Lookup No Match Output"
               startId="Package\Load FactCurrency\Fact Equal?.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Union All Output 1]"
+              endId="Package\Load FactCurrency\FactCurrencyDQP.Inputs[OLE DB Destination Input]"
+              name="Union All Output 1"
+              startId="Package\Load FactCurrency\Union All.Outputs[Union All Output 1]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Valid]"
+              endId="Package\Load FactCurrency\Check Reciprocal Rates.Inputs[Conditional Split Input]"
+              name="Valid"
+              startId="Package\Load FactCurrency\Rate valid.Outputs[Valid]" />
+            <path
+              refId="Package\Load FactCurrency.Paths[Valid1]"
+              endId="Package\Load FactCurrency\Lookup Date Key.Inputs[Lookup Input]"
+              name="Valid"
+              startId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[Valid]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -1759,333 +3510,731 @@ WHERE [DateKey] = ?
     design-time-name="Package\Load FactCurrency">
     <LayoutInfo>
       <GraphLayout
-        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="186.4,41.6"
-          Id="Package\Load FactCurrency\CSV FactCurrency Rate"
-          TopLeft="175.714286088335,38.999999965815" />
-        <NodeLayout
-          Size="155.2,41.6"
-          Id="Package\Load FactCurrency\Data Conversion"
-          TopLeft="190.00000040446,131.529411649415" />
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Flat File Source Output]"
-          TopLeft="268.257143246398,80.599999965815">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,50.9294116836002"
-              Start="0,0"
-              End="0,43.4294116836002">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,43.4294116836002" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="158.4,41.6"
-          Id="Package\Load FactCurrency\Lookup Date Key"
-          TopLeft="191.428571836073,211.823529226093" />
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Data Conversion Output]"
-          TopLeft="269.114286120266,173.129411649415">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,38.6941175766778"
-              Start="0,0"
-              End="0,31.1941175766778">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.1941175766778" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="177.6,41.6"
-          Id="Package\Load FactCurrency\Lookup SourceCurrencyKey"
-          TopLeft="180.714286098979,303.247058566136" />
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Match Output]"
-          TopLeft="270.071428967526,253.423529226093">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,49.8235293400433"
-              Start="0,0"
-              End="0,42.3235293400433">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,42.3235293400433" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,15.3570771700217,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="228,41.6"
-          Id="Package\Load FactCurrency\Lookup DestinationCurrencyKey"
-          TopLeft="164.285714635435,379.917646814166" />
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Match Output1]"
-          TopLeft="269.514286098979,344.847058566136">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="8.77142853645643,35.0705882480297"
-              Start="0,0"
-              End="8.77142853645643,27.5705882480297">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,13.5352941240148" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,13.5352941240148"
-                    Point2="0,17.5352941240148"
-                    Point3="4,17.5352941240148" />
-                  <mssgle:LineSegment
-                    End="4.77142853645643,17.5352941240148" />
-                  <mssgle:CubicBezierSegment
-                    Point1="4.77142853645643,17.5352941240148"
-                    Point2="8.77142853645643,17.5352941240148"
-                    Point3="8.77142853645643,21.5352941240148" />
-                  <mssgle:LineSegment
-                    End="8.77142853645643,27.5705882480297" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-43.8056724505218,22.5352941240148,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="132,41.6"
+          Id="Package\Load FactCurrency\Fact Equal?"
+          TopLeft="456.428572400188,672.905882081471" />
         <NodeLayout
           Size="140,41.6"
           Id="Package\Load FactCurrency\FactCurrency"
-          TopLeft="197.857143278329,565.99999965815" />
+          TopLeft="197.857143278329,667.705881921941" />
+        <NodeLayout
+          Size="287.2,41.6"
+          Id="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP"
+          TopLeft="492.857143906306,377.078431114486" />
+        <NodeLayout
+          Size="120,41.6"
+          Id="Package\Load FactCurrency\Union All"
+          TopLeft="942.857144864238,290.921568429714" />
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\Load FactCurrency\Lookup SourceCurrencyKey"
+          TopLeft="182.142857530591,372.835293799257" />
+        <NodeLayout
+          Size="186.4,41.6"
+          Id="Package\Load FactCurrency\CSV FactCurrency Rate"
+          TopLeft="170.000000361885,0.764705881682669" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\Load FactCurrency\FactCurrencyDQP"
+          TopLeft="1227.38095499372,308.588235153356" />
+        <NodeLayout
+          Size="308,41.6"
+          Id="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP"
+          TopLeft="503.5714296434,457.372548691164" />
+        <NodeLayout
+          Size="228,41.6"
+          Id="Package\Load FactCurrency\Lookup DestinationCurrencyKey"
+          TopLeft="164.285714635435,461.741176154209" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\Load FactCurrency\Data Conversion"
+          TopLeft="182.142857530591,67.2941175880727" />
+        <NodeLayout
+          Size="124.8,41.6"
+          Id="Package\Load FactCurrency\Rate valid"
+          TopLeft="188.571428972848,146.858823401386" />
+        <NodeLayout
+          Size="158.4,41.6"
+          Id="Package\Load FactCurrency\Lookup Date Key"
+          TopLeft="191.428571836073,292.117646802771" />
+        <NodeLayout
+          Size="235.2,41.6"
+          Id="Package\Load FactCurrency\Add Lookup DateKey Failure DQP"
+          TopLeft="463.095239081046,300.607842946221" />
+        <NodeLayout
+          Size="187.2,41.6"
+          Id="Package\Load FactCurrency\Check Reciprocal Rates"
+          TopLeft="178.57142895156,222.705882161237" />
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\Load FactCurrency\Update FactCurrency"
+          TopLeft="432.142858062776,751.741176131419" />
         <NodeLayout
           Size="172,41.6"
           Id="Package\Load FactCurrency\Fact Already Exists?"
-          TopLeft="190.714286120266,468.541176313739" />
+          TopLeft="192.142857551878,556.482352707243" />
+        <NodeLayout
+          Size="224,41.6"
+          Id="Package\Load FactCurrency\Add invalid exchange rate DQP"
+          TopLeft="453.571429536963,224.137254777956" />
+        <NodeLayout
+          Size="180,41.6"
+          Id="Package\Load FactCurrency\Add Rate Invalid DQP"
+          TopLeft="417.857143746651,138.745097990061" />
         <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Match Output2]"
-          TopLeft="277.500000377851,421.517646814166">
+          Id="Package\Load FactCurrency.Paths[Derived Column Output2]"
+          TopLeft="565.571429536963,265.737254777956">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,47.0235294995733"
+              EndConnector="455.952381993942,25.1843136517577"
               Start="0,0"
-              End="0,39.5235294995733">
+              End="455.952381993942,17.6843136517577">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,39.5235294995733" />
+                    End="0,10.911764662225" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.911764662225"
+                    Point2="0,14.911764662225"
+                    Point3="4,14.911764662225" />
+                  <mssgle:LineSegment
+                    End="451.952381993942,14.911764662225" />
+                  <mssgle:CubicBezierSegment
+                    Point1="451.952381993942,14.911764662225"
+                    Point2="455.952381993942,14.911764662225"
+                    Point3="455.952381993942,18.911764662225" />
+                  <mssgle:LineSegment
+                    End="455.952381993942,17.6843136517577" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output1]"
+          TopLeft="698.295239081046,321.407842946221">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="244.561905783192,-9.6862745165069"
+              Start="0,0"
+              End="237.061905783192,-9.6862745165069">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="118.280952891596,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="118.280952891596,0"
+                    Point2="122.280952891596,0"
+                    Point3="122.280952891596,-4" />
+                  <mssgle:LineSegment
+                    End="122.280952891596,-5.6862745165069" />
+                  <mssgle:CubicBezierSegment
+                    Point1="122.280952891596,-5.6862745165069"
+                    Point2="122.280952891596,-9.6862745165069"
+                    Point3="126.280952891596,-9.6862745165069" />
+                  <mssgle:LineSegment
+                    End="237.061905783192,-9.6862745165069" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output]"
+          TopLeft="636.457143906306,377.078431114486">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="366.400000957932,-44.5568626847716"
+              Start="0,0"
+              End="366.400000957932,-37.0568626847716">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-18.2784313423858" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-18.2784313423858"
+                    Point2="0,-22.2784313423858"
+                    Point3="4,-22.2784313423858" />
+                  <mssgle:LineSegment
+                    End="362.400000957932,-22.2784313423858" />
+                  <mssgle:CubicBezierSegment
+                    Point1="362.400000957932,-22.2784313423858"
+                    Point2="366.400000957932,-22.2784313423858"
+                    Point3="366.400000957932,-26.2784313423858" />
+                  <mssgle:LineSegment
+                    End="366.400000957932,-37.0568626847716" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Data Conversion Output]"
+          TopLeft="259.742857530591,108.894117588073">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-8.77142855774383,37.9647058133129"
+              Start="0,0"
+              End="-8.77142855774383,30.4647058133129">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.9823529066565" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.9823529066565"
+                    Point2="0,18.9823529066565"
+                    Point3="-4,18.9823529066565" />
+                  <mssgle:LineSegment
+                    End="-4.77142855774383,18.9823529066565" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-4.77142855774383,18.9823529066565"
+                    Point2="-8.77142855774383,18.9823529066565"
+                    Point3="-8.77142855774383,22.9823529066565" />
+                  <mssgle:LineSegment
+                    End="-8.77142855774383,30.4647058133129" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Valid1]"
+          TopLeft="271.400000393817,264.305882161237">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.811764641534"
+              Start="0,0"
+              End="0,20.311764641534">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.311764641534" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,13.9570772497867,96.3827734375,11.609375"
+              BoundingBox="-11.351171875,5.28137060201701,22.70234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Valid]"
+          TopLeft="250.971428972848,188.458823401386">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="21.1999999787127,34.2470587598514"
+              Start="0,0"
+              End="21.1999999787127,26.7470587598514">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.1235293799257" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.1235293799257"
+                    Point2="0,17.1235293799257"
+                    Point3="4,17.1235293799257" />
+                  <mssgle:LineSegment
+                    End="17.1999999787127,17.1235293799257" />
+                  <mssgle:CubicBezierSegment
+                    Point1="17.1999999787127,17.1235293799257"
+                    Point2="21.1999999787127,17.1235293799257"
+                    Point3="21.1999999787127,21.1235293799257" />
+                  <mssgle:LineSegment
+                    End="21.1999999787127,26.7470587598514" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-0.75117188564365,22.1235293799257,22.70234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Union All Output 1]"
+          TopLeft="1062.85714486424,311.721568429714">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="164.523810129486,17.6666667236418"
+              Start="0,0"
+              End="157.023810129486,17.6666667236418">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="78.261905064743,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="78.261905064743,0"
+                    Point2="82.261905064743,0"
+                    Point3="82.261905064743,4" />
+                  <mssgle:LineSegment
+                    End="82.261905064743,13.6666667236418" />
+                  <mssgle:CubicBezierSegment
+                    Point1="82.261905064743,13.6666667236418"
+                    Point2="82.261905064743,17.6666667236418"
+                    Point3="86.261905064743,17.6666667236418" />
+                  <mssgle:LineSegment
+                    End="157.023810129486,17.6666667236418" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Lookup No Match Output1]"
+          TopLeft="521.485715231482,714.505882081471">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.235294049948"
+              Start="0,0"
+              End="0,29.735294049948">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.735294049948" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,9.06295952497402,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load FactCurrency.Paths[Lookup No Match Output]"
-          TopLeft="276.714286120266,510.141176313739">
+          TopLeft="250.809524218545,598.082352707243">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-8.85714284193745,55.8588233444105"
+              EndConnector="17.0476190597838,69.6235292146984"
               Start="0,0"
-              End="-8.85714284193745,48.3588233444105">
+              End="17.0476190597838,62.1235292146984">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,23.9294116722052" />
+                    End="0,24.2344265939791" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,23.9294116722052"
-                    Point2="0,27.9294116722052"
-                    Point3="-4,27.9294116722052" />
+                    Point1="0,24.2344265939791"
+                    Point2="0,28.2344265939791"
+                    Point3="4,28.2344265939791" />
                   <mssgle:LineSegment
-                    End="-4.85714284193745,27.9294116722052" />
+                    End="13.0476190597838,28.2344265939791" />
                   <mssgle:CubicBezierSegment
-                    Point1="-4.85714284193745,27.9294116722052"
-                    Point2="-8.85714284193745,27.9294116722052"
-                    Point3="-8.85714284193745,31.9294116722052" />
+                    Point1="13.0476190597838,28.2344265939791"
+                    Point2="17.0476190597838,28.2344265939791"
+                    Point3="17.0476190597838,32.2344265939791" />
                   <mssgle:LineSegment
-                    End="-8.85714284193745,48.3588233444105" />
+                    End="17.0476190597838,62.1235292146984" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-60.2349581397187,32.9294116722052,111.6127734375,11.609375"
+              BoundingBox="-47.2825771888581,33.2344265939791,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="132,41.6"
-          Id="Package\Load FactCurrency\Fact Equal?"
-          TopLeft="455.000000968576,563.552941000853" />
         <EdgeLayout
           Id="Package\Load FactCurrency.Paths[Lookup Match Output3]"
-          TopLeft="304.0476194536,510.141176313739">
+          TopLeft="270.785714683332,333.717646802771">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="216.952381514976,53.4117646871139"
+              EndConnector="0,39.1176469964857"
               Start="0,0"
-              End="216.952381514976,45.9117646871139">
+              End="0,31.6176469964857">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,17.6600704721937" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,17.6600704721937"
-                    Point2="0,21.6600704721937"
-                    Point3="4,21.6600704721937" />
-                  <mssgle:LineSegment
-                    End="212.952381514976,21.6600704721937" />
-                  <mssgle:CubicBezierSegment
-                    Point1="212.952381514976,21.6600704721937"
-                    Point2="216.952381514976,21.6600704721937"
-                    Point3="216.952381514976,25.6600704721937" />
-                  <mssgle:LineSegment
-                    End="216.952381514976,45.9117646871139" />
+                    End="0,31.6176469964857" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="60.284804038738,26.6600704721937,96.3827734375,11.609375"
+              BoundingBox="-48.19138671875,10.0041359982428,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="176.8,41.6"
-          Id="Package\Load FactCurrency\Update FactCurrency"
-          TopLeft="432.142858062776,645.376470340897" />
         <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup No Match Output1]"
-          TopLeft="520.771429515676,605.152941000853">
+          Id="Package\Load FactCurrency.Paths[Lookup Match Output2]"
+          TopLeft="274.614286083013,414.435293799257">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,40.2235293400432"
+              EndConnector="0,47.3058823549524"
               Start="0,0"
-              End="0,32.7235293400432">
+              End="0,39.8058823549524">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,32.7235293400432" />
+                    End="0,39.8058823549524" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,10.5570771700216,111.6127734375,11.609375"
+              BoundingBox="-48.19138671875,14.0982536774762,96.3827734375,11.609375"
               RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Lookup Match Output1]"
+          TopLeft="278.214286093657,503.341176154209">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53.1411765530339"
+              Start="0,0"
+              End="0,45.6411765530339">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.6411765530339" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,17.015900776517,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Lookup Match Output]"
+          TopLeft="305.476190885212,598.082352707243">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="216.952381514977,74.8235293742279"
+              Start="0,0"
+              End="216.952381514977,67.3235293742279">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.3431824190417" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.3431824190417"
+                    Point2="0,30.3431824190417"
+                    Point3="4,30.3431824190417" />
+                  <mssgle:LineSegment
+                    End="212.952381514977,30.3431824190417" />
+                  <mssgle:CubicBezierSegment
+                    Point1="212.952381514977,30.3431824190417"
+                    Point2="216.952381514977,30.3431824190417"
+                    Point3="216.952381514977,34.3431824190417" />
+                  <mssgle:LineSegment
+                    End="216.952381514977,67.3235293742279" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="60.2848040387383,35.3431824190417,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Lookup Error Output2]"
+          TopLeft="392.285714635435,480.356862422686">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="111.285715007965,0"
+              Start="0,0"
+              End="103.785715007965,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="103.785715007965,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="6.02647078523252,5,91.7327734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Lookup Error Output1]"
+          TopLeft="359.742857530591,395.756862456871">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="133.114286375715,0"
+              Start="0,0"
+              End="125.614286375715,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="125.614286375715,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="16.9407564691074,5,91.7327734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Lookup Error Output]"
+          TopLeft="349.828571836073,312.917646802771">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="113.266667244973,8.49019614344996"
+              Start="0,0"
+              End="105.766667244973,8.49019614344996">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="52.6333336224866,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="52.6333336224866,0"
+                    Point2="56.6333336224866,0"
+                    Point3="56.6333336224866,4" />
+                  <mssgle:LineSegment
+                    End="56.6333336224866,4.49019614344996" />
+                  <mssgle:CubicBezierSegment
+                    Point1="56.6333336224866,4.49019614344996"
+                    Point2="56.6333336224866,8.49019614344996"
+                    Point3="60.6333336224866,8.49019614344996" />
+                  <mssgle:LineSegment
+                    End="105.766667244973,8.49019614344996" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="10.7669469037366,-17.609375,91.7327734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[InvalidReciprocal]"
+          TopLeft="365.77142895156,244.221568469597">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87.8000005854027,0"
+              Start="0,0"
+              End="80.3000005854027,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="80.3000005854027,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="2.35626982395135,5,75.5874609375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[InvalidRate]"
+          TopLeft="313.371428972848,167.658823401386">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="104.485714773804,-8.11372541132485"
+              Start="0,0"
+              End="96.9857147738036,-8.11372541132485">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="48.2428573869018,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="48.2428573869018,0"
+                    Point2="52.2428573869018,0"
+                    Point3="52.2428573869018,-4" />
+                  <mssgle:LineSegment
+                    End="52.2428573869018,-4.11372541132485" />
+                  <mssgle:CubicBezierSegment
+                    Point1="52.2428573869018,-4.11372541132485"
+                    Point2="52.2428573869018,-8.11372541132485"
+                    Point3="56.2428573869018,-8.11372541132485" />
+                  <mssgle:LineSegment
+                    End="96.9857147738036,-8.11372541132485" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="26.7449081681518,1,50.9958984375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Flat File Source Output]"
+          TopLeft="261.471428946238,42.3647058816827">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24.92941170639"
+              Start="0,0"
+              End="0,17.42941170639">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.42941170639" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output4]"
+          TopLeft="657.5714296434,457.372548691164">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="363.952381887505,-124.850980261449"
+              Start="0,0"
+              End="363.952381887505,-117.350980261449">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-69.9249225232266" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-69.9249225232266"
+                    Point2="0,-73.9249225232266"
+                    Point3="4,-73.9249225232266" />
+                  <mssgle:LineSegment
+                    End="359.952381887505,-73.9249225232266" />
+                  <mssgle:CubicBezierSegment
+                    Point1="359.952381887505,-73.9249225232266"
+                    Point2="363.952381887505,-73.9249225232266"
+                    Point3="363.952381887505,-77.9249225232266" />
+                  <mssgle:LineSegment
+                    End="363.952381887505,-117.350980261449" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output3]"
+          TopLeft="507.857143746651,180.345097990061">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="495.000001117587,110.576470439653"
+              Start="0,0"
+              End="495.000001117587,103.076470439653">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.2882352198267" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,51.2882352198267"
+                    Point2="0,55.2882352198267"
+                    Point3="4,55.2882352198267" />
+                  <mssgle:LineSegment
+                    End="491.000001117587,55.2882352198267" />
+                  <mssgle:CubicBezierSegment
+                    Point1="491.000001117587,55.2882352198267"
+                    Point2="495.000001117587,55.2882352198267"
+                    Point3="495.000001117587,59.2882352198267" />
+                  <mssgle:LineSegment
+                    End="495.000001117587,103.076470439653" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrency\Lookup Date Key">
+    design-time-name="Package\Load FactCurrency\Fact Equal?">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
         <Value
-          type="q3:string">[dbo].[DimDate]</Value>
+          type="q3:string">[dbo].[FactCurrencyRate]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrency\Lookup SourceCurrencyKey">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[dbo].[DimCurrency]</Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrency\Lookup DestinationCurrencyKey">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[dbo].[DimCurrency]</Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -2106,22 +4255,22 @@ WHERE [DateKey] = ?
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrency\Fact Already Exists?">
+    design-time-name="Package\Load FactCurrency\Lookup SourceCurrencyKey">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
         <Value
-          type="q3:string">[dbo].[FactCurrencyRate]</Value>
+          type="q3:string">[dbo].[DimCurrency]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -2129,12 +4278,71 @@ WHERE [DateKey] = ?
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load FactCurrency\Fact Equal?">
+    design-time-name="Package\Load FactCurrency\FactCurrencyDQP">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactCurrency\Lookup DestinationCurrencyKey">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DimCurrency]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactCurrency\Lookup Date Key">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DimDate]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactCurrency\Fact Already Exists?">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -2144,7 +4352,7 @@ WHERE [DateKey] = ?
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
