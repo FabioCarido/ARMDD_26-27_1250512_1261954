@@ -12,8 +12,8 @@
   DTS:ObjectName="Load Business Dimensions"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="43"
-  DTS:VersionGUID="{DBA4E85C-CCAD-4E97-A1CC-DAB8D1E14D66}">
+  DTS:VersionBuild="44"
+  DTS:VersionGUID="{1860EE87-7F62-4ACA-86E0-5A6BA634A968}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -22,6 +22,8 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{DB5C217D-4B15-4D96-914A-62B30C587205}"
       DTS:ObjectName="CSV DimCurrency">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\Files\\DimCurrency.csv"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"

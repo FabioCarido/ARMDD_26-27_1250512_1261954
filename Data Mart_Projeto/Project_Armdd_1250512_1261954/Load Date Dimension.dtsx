@@ -12,8 +12,8 @@
   DTS:ObjectName="Load Date Dimension"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="10"
-  DTS:VersionGUID="{629F9B02-F309-472C-AC5C-A18E74320DB3}">
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{91D13415-AA67-42AB-8708-D11FDD8DC4FA}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -246,8 +246,8 @@
               <connections>
                 <connection
                   refId="Package\Is DimDate Empty?\DimDate.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[(local).MoreRhythm_DataMart]"
-                  connectionManagerRefId="Package.ConnectionManagers[(local).MoreRhythm_DataMart]"
+                  connectionManagerID="{58FC85FD-C554-4D82-8075-A416C6767C41}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[(local).Data Mart]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -1382,13 +1382,13 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="119.2,41.6"
-          Id="Package\Is DimDate Empty?\DimDate"
-          TopLeft="245.714286237347,34.4117646757191" />
-        <NodeLayout
           Size="129.6,41.6"
           Id="Package\Is DimDate Empty?\Row Count"
           TopLeft="231.428571921222,127.705882241002" />
+        <NodeLayout
+          Size="119.2,41.6"
+          Id="Package\Is DimDate Empty?\DimDate"
+          TopLeft="245.714286237347,34.4117646757191" />
         <EdgeLayout
           Id="Package\Is DimDate Empty?.Paths[OLE DB Source Output]"
           TopLeft="305.314286237347,76.0117646757191">

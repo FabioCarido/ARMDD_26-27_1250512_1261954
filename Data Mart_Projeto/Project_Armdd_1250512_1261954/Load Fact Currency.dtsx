@@ -12,8 +12,8 @@
   DTS:ObjectName="Load Fact Currency"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="51"
-  DTS:VersionGUID="{F9FC8C76-DA7A-4091-BC60-604115CFA54F}">
+  DTS:VersionBuild="52"
+  DTS:VersionGUID="{47C6E3F6-80C6-48F3-BB74-F8C3756C5ADA}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -22,6 +22,8 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{498D1AB6-177C-4572-B036-B23892C4B1E9}"
       DTS:ObjectName="CSV FactCurrency Rate">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\Files\\FactCurrencyRate.csv"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -3371,27 +3373,27 @@ WHERE [DateKey] = ?
               name="Data Conversion Output"
               startId="Package\Load FactCurrency\Data Conversion.Outputs[Data Conversion Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Derived Column Output3]"
+              refId="Package\Load FactCurrency.Paths[Derived Column Output]"
               endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 4]"
               name="Derived Column Output"
               startId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Derived Column Output2]"
+              refId="Package\Load FactCurrency.Paths[Derived Column Output1]"
               endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 3]"
               name="Derived Column Output"
               startId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Derived Column Output1]"
+              refId="Package\Load FactCurrency.Paths[Derived Column Output2]"
               endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 2]"
               name="Derived Column Output"
               startId="Package\Load FactCurrency\Add invalid exchange rate DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Derived Column Output4]"
+              refId="Package\Load FactCurrency.Paths[Derived Column Output3]"
               endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 5]"
               name="Derived Column Output"
               startId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Derived Column Output]"
+              refId="Package\Load FactCurrency.Paths[Derived Column Output4]"
               endId="Package\Load FactCurrency\Union All.Inputs[Union All Input 1]"
               name="Derived Column Output"
               startId="Package\Load FactCurrency\Add Rate inValid DQP.Outputs[Derived Column Output]" />
@@ -3411,37 +3413,37 @@ WHERE [DateKey] = ?
               name="InvalidReciprocal"
               startId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[InvalidReciprocal]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Lookup Error Output]"
-              endId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]"
+              refId="Package\Load FactCurrency.Paths[Lookup Error Output2]"
+              endId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup Error Output"
-              startId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Error Output]" />
+              startId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Outputs[Lookup Error Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Lookup Error Output1]"
               endId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup Error Output"
               startId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Outputs[Lookup Error Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Lookup Error Output2]"
-              endId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Inputs[Derived Column Input]"
+              refId="Package\Load FactCurrency.Paths[Lookup Error Output]"
+              endId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup Error Output"
-              startId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Outputs[Lookup Error Output]" />
+              startId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Error Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Lookup Match Output3]"
+              refId="Package\Load FactCurrency.Paths[Lookup Match Output]"
               endId="Package\Load FactCurrency\Fact Equal?.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactCurrency\Fact Already Exists?.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Lookup Match Output2]"
+              refId="Package\Load FactCurrency.Paths[Lookup Match Output1]"
               endId="Package\Load FactCurrency\Fact Already Exists?.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Lookup Match Output1]"
+              refId="Package\Load FactCurrency.Paths[Lookup Match Output2]"
               endId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactCurrency.Paths[Lookup Match Output]"
+              refId="Package\Load FactCurrency.Paths[Lookup Match Output3]"
               endId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Outputs[Lookup Match Output]" />
@@ -3512,9 +3514,9 @@ WHERE [DateKey] = ?
           Id="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP"
           TopLeft="486.904762941254,396.196078156552" />
         <NodeLayout
-          Size="176.8,41.6"
-          Id="Package\Load FactCurrency\Update FactCurrency"
-          TopLeft="432.142858062776,751.741176131419" />
+          Size="120,41.6"
+          Id="Package\Load FactCurrency\Union All"
+          TopLeft="921.428573390051,309.705882081472" />
         <NodeLayout
           Size="177.6,41.6"
           Id="Package\Load FactCurrency\Lookup SourceCurrencyKey"
@@ -3556,6 +3558,10 @@ WHERE [DateKey] = ?
           Id="Package\Load FactCurrency\Check Reciprocal Rates"
           TopLeft="178.57142895156,222.705882161237" />
         <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\Load FactCurrency\Update FactCurrency"
+          TopLeft="432.142858062776,751.741176131419" />
+        <NodeLayout
           Size="172,41.6"
           Id="Package\Load FactCurrency\Fact Already Exists?"
           TopLeft="192.142857551878,556.482352707243" />
@@ -3567,6 +3573,210 @@ WHERE [DateKey] = ?
           Size="180,41.6"
           Id="Package\Load FactCurrency\Add Rate inValid DQP"
           TopLeft="444.285715231482,122.352941069223" />
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output4]"
+          TopLeft="534.285715231482,163.952941069223">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="447.142858158569,145.752941012249"
+              Start="0,0"
+              End="447.142858158569,138.252941012249">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,68.8764705061245" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,68.8764705061245"
+                    Point2="0,72.8764705061245"
+                    Point3="4,72.8764705061245" />
+                  <mssgle:LineSegment
+                    End="443.142858158569,72.8764705061245" />
+                  <mssgle:CubicBezierSegment
+                    Point1="443.142858158569,72.8764705061245"
+                    Point2="447.142858158569,72.8764705061245"
+                    Point3="447.142858158569,76.8764705061245" />
+                  <mssgle:LineSegment
+                    End="447.142858158569,138.252941012249" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output3]"
+          TopLeft="665.904762994473,485.411764352861">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="334.190477062245,-134.105882271389"
+              Start="0,0"
+              End="334.190477062245,-126.605882271389">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-75.4047987133224" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-75.4047987133224"
+                    Point2="0,-79.4047987133224"
+                    Point3="4,-79.4047987133224" />
+                  <mssgle:LineSegment
+                    End="330.190477062245,-79.4047987133224" />
+                  <mssgle:CubicBezierSegment
+                    Point1="330.190477062245,-79.4047987133224"
+                    Point2="334.190477062245,-79.4047987133224"
+                    Point3="334.190477062245,-83.4047987133224" />
+                  <mssgle:LineSegment
+                    End="334.190477062245,-126.605882271389" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output2]"
+          TopLeft="569.142858115994,260.639215566738">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="430.952381940724,49.0666665147339"
+              Start="0,0"
+              End="430.952381940724,41.5666665147339">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.0526314889872" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.0526314889872"
+                    Point2="0,29.0526314889872"
+                    Point3="4,29.0526314889872" />
+                  <mssgle:LineSegment
+                    End="426.952381940724,29.0526314889872" />
+                  <mssgle:CubicBezierSegment
+                    Point1="426.952381940724,29.0526314889872"
+                    Point2="430.952381940724,29.0526314889872"
+                    Point3="430.952381940724,33.0526314889872" />
+                  <mssgle:LineSegment
+                    End="430.952381940724,41.5666665147339" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output1]"
+          TopLeft="698.295239081046,321.407842946221">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="223.133334309005,9.09803913525093"
+              Start="0,0"
+              End="215.633334309005,9.09803913525093">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="107.566667154502,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="107.566667154502,0"
+                    Point2="111.566667154502,0"
+                    Point3="111.566667154502,4" />
+                  <mssgle:LineSegment
+                    End="111.566667154502,5.09803913525093" />
+                  <mssgle:CubicBezierSegment
+                    Point1="111.566667154502,5.09803913525093"
+                    Point2="111.566667154502,9.09803913525093"
+                    Point3="115.566667154502,9.09803913525093" />
+                  <mssgle:LineSegment
+                    End="215.633334309005,9.09803913525093" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Derived Column Output]"
+          TopLeft="630.504762941254,396.196078156552">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="350.923810448797,-44.89019607508"
+              Start="0,0"
+              End="350.923810448797,-37.39019607508">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-18.44509803754" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-18.44509803754"
+                    Point2="0,-22.44509803754"
+                    Point3="4,-22.44509803754" />
+                  <mssgle:LineSegment
+                    End="346.923810448797,-22.44509803754" />
+                  <mssgle:CubicBezierSegment
+                    Point1="346.923810448797,-22.44509803754"
+                    Point2="350.923810448797,-22.44509803754"
+                    Point3="350.923810448797,-26.44509803754" />
+                  <mssgle:LineSegment
+                    End="350.923810448797,-37.39019607508" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Data Conversion Output]"
+          TopLeft="265.695238495643,113.99215679929">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-14.7238095227949,32.8666666020956"
+              Start="0,0"
+              End="-14.7238095227949,25.3666666020956">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.4333333010478" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.4333333010478"
+                    Point2="0,16.4333333010478"
+                    Point3="-4,16.4333333010478" />
+                  <mssgle:LineSegment
+                    End="-10.7238095227949,16.4333333010478" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-10.7238095227949,16.4333333010478"
+                    Point2="-14.7238095227949,16.4333333010478"
+                    Point3="-14.7238095227949,20.4333333010478" />
+                  <mssgle:LineSegment
+                    End="-14.7238095227949,25.3666666020956" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load FactCurrency.Paths[Valid1]"
           TopLeft="250.971428972848,188.458823401386">
@@ -3625,6 +3835,28 @@ WHERE [DateKey] = ?
             <mssgm:EdgeLabel
               BoundingBox="-11.351171875,5.28137060201698,22.70234375,9.7490234375"
               RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Union All Output 1]"
+          TopLeft="1041.42857339005,329.947058617414">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="185.952381603669,0"
+              Start="0,0"
+              End="178.452381603669,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="178.452381603669,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -3689,6 +3921,78 @@ WHERE [DateKey] = ?
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Load FactCurrency.Paths[Lookup Match Output3]"
+          TopLeft="274.614286083013,414.435293799257">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.305882354952"
+              Start="0,0"
+              End="0,39.805882354952">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.805882354952" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,14.098253677476,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Lookup Match Output2]"
+          TopLeft="270.785714683332,333.717646802771">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.117646996486"
+              Start="0,0"
+              End="0,31.617646996486">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.617646996486" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,10.004135998243,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Lookup Match Output1]"
+          TopLeft="278.214286093656,503.341176154209">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53.141176553034"
+              Start="0,0"
+              End="0,45.641176553034">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.641176553034" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,17.015900776517,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactCurrency.Paths[Lookup Match Output]"
           TopLeft="305.476190885212,598.082352707243">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -3720,78 +4024,6 @@ WHERE [DateKey] = ?
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
               BoundingBox="60.2848040387385,35.3431824190417,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Match Output2]"
-          TopLeft="278.214286093656,503.341176154209">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,53.141176553034"
-              Start="0,0"
-              End="0,45.641176553034">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,45.641176553034" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,17.015900776517,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Match Output1]"
-          TopLeft="270.785714683332,333.717646802771">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,39.117646996486"
-              Start="0,0"
-              End="0,31.617646996486">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.617646996486" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,10.004135998243,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Match Output]"
-          TopLeft="274.614286083013,414.435293799257">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,47.305882354952"
-              Start="0,0"
-              End="0,39.805882354952">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,39.805882354952" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,14.098253677476,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -3977,236 +4209,6 @@ WHERE [DateKey] = ?
                   Capacity="5">
                   <mssgle:LineSegment
                     End="0,22.5274509176077" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Data Conversion Output]"
-          TopLeft="265.695238495643,113.99215679929">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-14.7238095227949,32.8666666020956"
-              Start="0,0"
-              End="-14.7238095227949,25.3666666020956">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,12.4333333010478" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,12.4333333010478"
-                    Point2="0,16.4333333010478"
-                    Point3="-4,16.4333333010478" />
-                  <mssgle:LineSegment
-                    End="-10.7238095227949,16.4333333010478" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-10.7238095227949,16.4333333010478"
-                    Point2="-14.7238095227949,16.4333333010478"
-                    Point3="-14.7238095227949,20.4333333010478" />
-                  <mssgle:LineSegment
-                    End="-14.7238095227949,25.3666666020956" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="120,41.6"
-          Id="Package\Load FactCurrency\Union All"
-          TopLeft="921.428573390051,309.705882081472" />
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Derived Column Output]"
-          TopLeft="534.285715231482,163.952941069223">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="447.142858158569,145.752941012249"
-              Start="0,0"
-              End="447.142858158569,138.252941012249">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,68.8764705061245" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,68.8764705061245"
-                    Point2="0,72.8764705061245"
-                    Point3="4,72.8764705061245" />
-                  <mssgle:LineSegment
-                    End="443.142858158569,72.8764705061245" />
-                  <mssgle:CubicBezierSegment
-                    Point1="443.142858158569,72.8764705061245"
-                    Point2="447.142858158569,72.8764705061245"
-                    Point3="447.142858158569,76.8764705061245" />
-                  <mssgle:LineSegment
-                    End="447.142858158569,138.252941012249" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Derived Column Output1]"
-          TopLeft="569.142858115994,260.639215566738">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="430.952381940724,49.0666665147339"
-              Start="0,0"
-              End="430.952381940724,41.5666665147339">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,25.0526314889872" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,25.0526314889872"
-                    Point2="0,29.0526314889872"
-                    Point3="4,29.0526314889872" />
-                  <mssgle:LineSegment
-                    End="426.952381940724,29.0526314889872" />
-                  <mssgle:CubicBezierSegment
-                    Point1="426.952381940724,29.0526314889872"
-                    Point2="430.952381940724,29.0526314889872"
-                    Point3="430.952381940724,33.0526314889872" />
-                  <mssgle:LineSegment
-                    End="430.952381940724,41.5666665147339" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Derived Column Output2]"
-          TopLeft="698.295239081046,321.407842946221">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="223.133334309005,9.09803913525093"
-              Start="0,0"
-              End="215.633334309005,9.09803913525093">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="107.566667154502,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="107.566667154502,0"
-                    Point2="111.566667154502,0"
-                    Point3="111.566667154502,4" />
-                  <mssgle:LineSegment
-                    End="111.566667154502,5.09803913525093" />
-                  <mssgle:CubicBezierSegment
-                    Point1="111.566667154502,5.09803913525093"
-                    Point2="111.566667154502,9.09803913525093"
-                    Point3="115.566667154502,9.09803913525093" />
-                  <mssgle:LineSegment
-                    End="215.633334309005,9.09803913525093" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Derived Column Output3]"
-          TopLeft="630.504762941254,396.196078156552">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="350.923810448797,-44.89019607508"
-              Start="0,0"
-              End="350.923810448797,-37.39019607508">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,-18.44509803754" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,-18.44509803754"
-                    Point2="0,-22.44509803754"
-                    Point3="4,-22.44509803754" />
-                  <mssgle:LineSegment
-                    End="346.923810448797,-22.44509803754" />
-                  <mssgle:CubicBezierSegment
-                    Point1="346.923810448797,-22.44509803754"
-                    Point2="350.923810448797,-22.44509803754"
-                    Point3="350.923810448797,-26.44509803754" />
-                  <mssgle:LineSegment
-                    End="350.923810448797,-37.39019607508" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Derived Column Output4]"
-          TopLeft="665.904762994473,485.411764352861">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="334.190477062245,-134.105882271389"
-              Start="0,0"
-              End="334.190477062245,-126.605882271389">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,-75.4047987133224" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,-75.4047987133224"
-                    Point2="0,-79.4047987133224"
-                    Point3="4,-79.4047987133224" />
-                  <mssgle:LineSegment
-                    End="330.190477062245,-79.4047987133224" />
-                  <mssgle:CubicBezierSegment
-                    Point1="330.190477062245,-79.4047987133224"
-                    Point2="334.190477062245,-79.4047987133224"
-                    Point3="334.190477062245,-83.4047987133224" />
-                  <mssgle:LineSegment
-                    End="334.190477062245,-126.605882271389" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Union All Output 1]"
-          TopLeft="1041.42857339005,329.947058617414">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="185.952381603669,0"
-              Start="0,0"
-              End="178.452381603669,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="178.452381603669,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
