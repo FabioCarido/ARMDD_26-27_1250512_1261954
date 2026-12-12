@@ -12,8 +12,8 @@
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="30"
-  DTS:VersionGUID="{C7813220-EDED-4BB8-B5D1-E13AC406AA2E}">
+  DTS:VersionBuild="31"
+  DTS:VersionGUID="{8911CF92-3C0C-4AFB-831C-9A33335DF3F7}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -21,6 +21,7 @@
     <DTS:Executable
       DTS:refId="Package\Load FactSales"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{B12F8B5B-1A21-40E8-A9D6-AFA6DC00FA9A}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -6259,55 +6260,55 @@ WHERE InvoiceLineID_DD = ?;</property>
               name="Check Invoices"
               startId="Package\Load FactSales\Valid Amounts?.Outputs[Check Invoices]" />
             <path
-              refId="Package\Load FactSales.Paths[Derived Column Output8]"
-              endId="Package\Load FactSales\Union All.Inputs[Union All Input 7]"
-              name="Derived Column Output"
-              startId="Package\Load FactSales\Add Lookup EmployeeKey Failure DQP.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load FactSales.Paths[Derived Column Output7]"
-              endId="Package\Load FactSales\Union All.Inputs[Union All Input 1]"
-              name="Derived Column Output"
-              startId="Package\Load FactSales\Add Duplicate DQP.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load FactSales.Paths[Derived Column Output6]"
-              endId="Package\Load FactSales\Union All.Inputs[Union All Input 2]"
-              name="Derived Column Output"
-              startId="Package\Load FactSales\Add Invalid Amount DQP.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load FactSales.Paths[Derived Column Output5]"
-              endId="Package\Load FactSales\Union All.Inputs[Union All Input 3]"
-              name="Derived Column Output"
-              startId="Package\Load FactSales\Add Invalid Line Amount DQP.Outputs[Derived Column Output]" />
-            <path
               refId="Package\Load FactSales.Paths[Derived Column Output9]"
-              endId="Package\Load FactSales\Union All.Inputs[Union All Input 8]"
+              endId="Package\Load FactSales\Union All.Inputs[Union All Input 4]"
               name="Derived Column Output"
-              startId="Package\Load FactSales\Add negative numbers DQP.Outputs[Derived Column Output]" />
+              startId="Package\Load FactSales\Add Lookup DateKey Failure DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactSales.Paths[Derived Column Output3]"
-              endId="Package\Load FactSales\Union All.Inputs[Union All Input 5]"
-              name="Derived Column Output"
-              startId="Package\Load FactSales\Add Lookup ProductKey Failure DQP.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load FactSales.Paths[Derived Column Output2]"
-              endId="Package\Load FactSales\Union All.Inputs[Union All Input 6]"
-              name="Derived Column Output"
-              startId="Package\Load FactSales\Add Lookup CostumerKey Failure DQP.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load FactSales.Paths[Derived Column Output1]"
-              endId="Package\Load FactSales\Fact Already Exists?.Inputs[Lookup Input]"
-              name="Derived Column Output"
-              startId="Package\Load FactSales\RateToEUR.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load FactSales.Paths[Derived Column Output]"
+              refId="Package\Load FactSales.Paths[Derived Column Output8]"
               endId="Package\Load FactSales\Lookup CurrencyKey.Inputs[Lookup Input]"
               name="Derived Column Output"
               startId="Package\Load FactSales\Normalizar InvoiceCurrency.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactSales.Paths[Derived Column Output4]"
-              endId="Package\Load FactSales\Union All.Inputs[Union All Input 4]"
+              refId="Package\Load FactSales.Paths[Derived Column Output6]"
+              endId="Package\Load FactSales\Union All.Inputs[Union All Input 6]"
               name="Derived Column Output"
-              startId="Package\Load FactSales\Add Lookup DateKey Failure DQP.Outputs[Derived Column Output]" />
+              startId="Package\Load FactSales\Add Lookup CostumerKey Failure DQP.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Derived Column Output5]"
+              endId="Package\Load FactSales\Union All.Inputs[Union All Input 5]"
+              name="Derived Column Output"
+              startId="Package\Load FactSales\Add Lookup ProductKey Failure DQP.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Derived Column Output7]"
+              endId="Package\Load FactSales\Fact Already Exists?.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\Load FactSales\RateToEUR.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Derived Column Output3]"
+              endId="Package\Load FactSales\Union All.Inputs[Union All Input 3]"
+              name="Derived Column Output"
+              startId="Package\Load FactSales\Add Invalid Line Amount DQP.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Derived Column Output2]"
+              endId="Package\Load FactSales\Union All.Inputs[Union All Input 2]"
+              name="Derived Column Output"
+              startId="Package\Load FactSales\Add Invalid Amount DQP.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Derived Column Output1]"
+              endId="Package\Load FactSales\Union All.Inputs[Union All Input 1]"
+              name="Derived Column Output"
+              startId="Package\Load FactSales\Add Duplicate DQP.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Derived Column Output]"
+              endId="Package\Load FactSales\Union All.Inputs[Union All Input 7]"
+              name="Derived Column Output"
+              startId="Package\Load FactSales\Add Lookup EmployeeKey Failure DQP.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Derived Column Output4]"
+              endId="Package\Load FactSales\Union All.Inputs[Union All Input 8]"
+              name="Derived Column Output"
+              startId="Package\Load FactSales\Add negative numbers DQP.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load FactSales.Paths[Duplicate]"
               endId="Package\Load FactSales\Add Duplicate DQP.Inputs[Derived Column Input]"
@@ -6330,56 +6331,56 @@ WHERE InvoiceLineID_DD = ?;</property>
               startId="Package\Load FactSales\Valid Amounts?.Outputs[InvalidVatTotal]" />
             <path
               refId="Package\Load FactSales.Paths[Lookup Error Output4]"
-              endId="Package\Load FactSales\Add Lookup CurrencyKey Failure DQP.Inputs[Derived Column Input]"
-              name="Lookup Error Output"
-              startId="Package\Load FactSales\Lookup CurrencyKey.Outputs[Lookup Error Output]" />
-            <path
-              refId="Package\Load FactSales.Paths[Lookup Error Output2]"
-              endId="Package\Load FactSales\Add Lookup CostumerKey Failure DQP.Inputs[Derived Column Input]"
-              name="Lookup Error Output"
-              startId="Package\Load FactSales\Lookup CustomerKey.Outputs[Lookup Error Output]" />
-            <path
-              refId="Package\Load FactSales.Paths[Lookup Error Output1]"
-              endId="Package\Load FactSales\Add Lookup ProductKey Failure DQP.Inputs[Derived Column Input]"
-              name="Lookup Error Output"
-              startId="Package\Load FactSales\Lookup ProductKey.Outputs[Lookup Error Output]" />
-            <path
-              refId="Package\Load FactSales.Paths[Lookup Error Output]"
-              endId="Package\Load FactSales\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]"
-              name="Lookup Error Output"
-              startId="Package\Load FactSales\Lookup DateKey.Outputs[Lookup Error Output]" />
-            <path
-              refId="Package\Load FactSales.Paths[Lookup Error Output3]"
               endId="Package\Load FactSales\Add Lookup EmployeeKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup Error Output"
               startId="Package\Load FactSales\Lookup EmployeeKey.Outputs[Lookup Error Output]" />
             <path
-              refId="Package\Load FactSales.Paths[Lookup Match Output1]"
+              refId="Package\Load FactSales.Paths[Lookup Error Output3]"
+              endId="Package\Load FactSales\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]"
+              name="Lookup Error Output"
+              startId="Package\Load FactSales\Lookup DateKey.Outputs[Lookup Error Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Lookup Error Output]"
+              endId="Package\Load FactSales\Add Lookup CurrencyKey Failure DQP.Inputs[Derived Column Input]"
+              name="Lookup Error Output"
+              startId="Package\Load FactSales\Lookup CurrencyKey.Outputs[Lookup Error Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Lookup Error Output1]"
+              endId="Package\Load FactSales\Add Lookup CostumerKey Failure DQP.Inputs[Derived Column Input]"
+              name="Lookup Error Output"
+              startId="Package\Load FactSales\Lookup CustomerKey.Outputs[Lookup Error Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Lookup Error Output2]"
+              endId="Package\Load FactSales\Add Lookup ProductKey Failure DQP.Inputs[Derived Column Input]"
+              name="Lookup Error Output"
+              startId="Package\Load FactSales\Lookup ProductKey.Outputs[Lookup Error Output]" />
+            <path
+              refId="Package\Load FactSales.Paths[Lookup Match Output]"
               endId="Package\Load FactSales\RateToEUR.Inputs[Derived Column Input]"
               name="Lookup Match Output"
               startId="Package\Load FactSales\Lookup CurrencyKey.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactSales.Paths[Lookup Match Output2]"
+              refId="Package\Load FactSales.Paths[Lookup Match Output1]"
               endId="Package\Load FactSales\Normalizar InvoiceCurrency.Inputs[Derived Column Input]"
               name="Lookup Match Output"
               startId="Package\Load FactSales\Lookup EmployeeKey.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactSales.Paths[Lookup Match Output3]"
+              refId="Package\Load FactSales.Paths[Lookup Match Output2]"
               endId="Package\Load FactSales\Lookup EmployeeKey.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactSales\Lookup CustomerKey.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactSales.Paths[Lookup Match Output4]"
+              refId="Package\Load FactSales.Paths[Lookup Match Output3]"
               endId="Package\Load FactSales\Lookup CustomerKey.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactSales\Lookup ProductKey.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactSales.Paths[Lookup Match Output5]"
+              refId="Package\Load FactSales.Paths[Lookup Match Output4]"
               endId="Package\Load FactSales\Lookup ProductKey.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactSales\Lookup DateKey.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactSales.Paths[Lookup Match Output]"
+              refId="Package\Load FactSales.Paths[Lookup Match Output5]"
               endId="Package\Load FactSales\Fact Equal?.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactSales\Fact Already Exists?.Outputs[Lookup Match Output]" />
@@ -6667,7 +6668,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Lookup Match Output5]"
+          Id="Package\Load FactSales.Paths[Lookup Match Output4]"
           TopLeft="290.642857589132,394.575489920866">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6691,7 +6692,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Lookup Match Output4]"
+          Id="Package\Load FactSales.Paths[Lookup Match Output3]"
           TopLeft="293.385714725907,478.693136905957">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6715,7 +6716,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Lookup Match Output3]"
+          Id="Package\Load FactSales.Paths[Lookup Match Output2]"
           TopLeft="296.14285758381,561.410783925234">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6739,7 +6740,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Lookup Match Output2]"
+          Id="Package\Load FactSales.Paths[Lookup Match Output1]"
           TopLeft="299.457143288973,637.516666280186">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6763,7 +6764,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Lookup Match Output1]"
+          Id="Package\Load FactSales.Paths[Lookup Match Output]"
           TopLeft="294.457143320904,808.363725097015">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6787,7 +6788,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Lookup Match Output]"
+          Id="Package\Load FactSales.Paths[Lookup Match Output5]"
           TopLeft="320.476190917143,968.328431115437">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6823,7 +6824,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Lookup Error Output4]"
+          Id="Package\Load FactSales.Paths[Lookup Error Output]"
           TopLeft="381.628571868004,785.445517855627">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6847,7 +6848,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Lookup Error Output3]"
+          Id="Package\Load FactSales.Paths[Lookup Error Output4]"
           TopLeft="388.400000447035,615.57380918508">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6871,7 +6872,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Lookup Error Output2]"
+          Id="Package\Load FactSales.Paths[Lookup Error Output1]"
           TopLeft="381.885714720585,540.742156555247">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6895,7 +6896,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Lookup Error Output1]"
+          Id="Package\Load FactSales.Paths[Lookup Error Output2]"
           TopLeft="378.085714731229,455.618627091758">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6919,7 +6920,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Lookup Error Output]"
+          Id="Package\Load FactSales.Paths[Lookup Error Output3]"
           TopLeft="365.200000447035,374.687254613678">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7051,7 +7052,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Derived Column Output8]"
+          Id="Package\Load FactSales.Paths[Derived Column Output]"
           TopLeft="630.110205147088,593.630952089973">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7085,7 +7086,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Derived Column Output7]"
+          Id="Package\Load FactSales.Paths[Derived Column Output1]"
           TopLeft="560.470749314452,125.884313661254">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7119,7 +7120,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Derived Column Output6]"
+          Id="Package\Load FactSales.Paths[Derived Column Output2]"
           TopLeft="584.504762941254,253.653921392396">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7153,7 +7154,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Derived Column Output5]"
+          Id="Package\Load FactSales.Paths[Derived Column Output3]"
           TopLeft="605.118368402619,334.312184627017">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7187,7 +7188,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Derived Column Output4]"
+          Id="Package\Load FactSales.Paths[Derived Column Output9]"
           TopLeft="724.485715327275,375.59901930649">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7221,7 +7222,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Derived Column Output3]"
+          Id="Package\Load FactSales.Paths[Derived Column Output5]"
           TopLeft="740.466667713296,453.344117277559">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7255,7 +7256,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Derived Column Output2]"
+          Id="Package\Load FactSales.Paths[Derived Column Output6]"
           TopLeft="626.138776568056,520.073529185261">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7289,7 +7290,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Derived Column Output1]"
+          Id="Package\Load FactSales.Paths[Derived Column Output7]"
           TopLeft="294.014286178807,900.846078032158">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7311,7 +7312,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Derived Column Output]"
+          Id="Package\Load FactSales.Paths[Derived Column Output8]"
           TopLeft="296.871428999457,722.799019215332">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7449,7 +7450,7 @@ WHERE InvoiceLineID_DD = ?;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactSales.Paths[Derived Column Output9]"
+          Id="Package\Load FactSales.Paths[Derived Column Output4]"
           TopLeft="681.000000851495,202.188235153356">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7486,7 +7487,7 @@ WHERE InvoiceLineID_DD = ?;</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load FactSales\Lookup CustomerKey">
+    design-time-name="Package\Load FactSales\FactSales">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -7504,7 +7505,7 @@ WHERE InvoiceLineID_DD = ?;</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -7514,23 +7515,10 @@ WHERE InvoiceLineID_DD = ?;</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load FactSales\FactSales">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -7548,7 +7536,7 @@ WHERE InvoiceLineID_DD = ?;</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -7558,10 +7546,23 @@ WHERE InvoiceLineID_DD = ?;</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactSales\Lookup CustomerKey">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

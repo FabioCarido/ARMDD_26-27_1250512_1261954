@@ -12,8 +12,8 @@
   DTS:ObjectName="Create DM Database and Tables"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="16"
-  DTS:VersionGUID="{C74E27F3-E3A7-4725-8D35-DE7BE35FEE97}">
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{4FACDD76-64B0-475F-B302-89BF00D749B8}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -45,6 +45,7 @@
     <DTS:Executable
       DTS:refId="Package\Create Data Mart Database"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{9D6E6EEA-2221-4611-A974-C9E24324FC1A}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"

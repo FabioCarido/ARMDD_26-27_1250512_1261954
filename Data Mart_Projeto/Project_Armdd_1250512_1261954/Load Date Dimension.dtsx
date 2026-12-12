@@ -12,8 +12,8 @@
   DTS:ObjectName="Load Date Dimension"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="13"
-  DTS:VersionGUID="{91D13415-AA67-42AB-8708-D11FDD8DC4FA}">
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{35C5770F-1865-4581-B776-C3246CC94AEA}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -184,6 +184,7 @@
     <DTS:Executable
       DTS:refId="Package\Is DimDate Empty?"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{B2282C68-8E5F-4549-98B8-05C9E442E16B}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -596,6 +597,7 @@
     <DTS:Executable
       DTS:refId="Package\Load DimDate"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{F597CC3D-3AD7-4D9F-951D-EADF2D69FAFC}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -1355,21 +1357,21 @@
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,44.811764630139"
+              EndConnector="0,44.8117646301394"
               Start="0,0"
-              End="0,37.311764630139">
+              End="0,37.3117646301394">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,37.311764630139" />
+                    End="0,37.3117646301394" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-8,10.6558823150695,16,16"
+              BoundingBox="-8,10.6558823150697,16,16"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>

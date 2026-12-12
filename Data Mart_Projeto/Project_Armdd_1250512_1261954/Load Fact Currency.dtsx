@@ -12,8 +12,8 @@
   DTS:ObjectName="Load Fact Currency"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="52"
-  DTS:VersionGUID="{47C6E3F6-80C6-48F3-BB74-F8C3756C5ADA}">
+  DTS:VersionBuild="53"
+  DTS:VersionGUID="{BC9FCFFC-A413-4C0E-8150-A1884B496120}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -90,6 +90,7 @@
     <DTS:Executable
       DTS:refId="Package\Load FactCurrency"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{95B99BCF-CC52-4E0A-91D2-77BD4E225B26}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -3414,9 +3415,9 @@ WHERE [DateKey] = ?
               startId="Package\Load FactCurrency\Check Reciprocal Rates.Outputs[InvalidReciprocal]" />
             <path
               refId="Package\Load FactCurrency.Paths[Lookup Error Output2]"
-              endId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Inputs[Derived Column Input]"
+              endId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup Error Output"
-              startId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Outputs[Lookup Error Output]" />
+              startId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Error Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Lookup Error Output1]"
               endId="Package\Load FactCurrency\Add Lookup SourceCurrencyKey Failure DQP.Inputs[Derived Column Input]"
@@ -3424,9 +3425,9 @@ WHERE [DateKey] = ?
               startId="Package\Load FactCurrency\Lookup SourceCurrencyKey.Outputs[Lookup Error Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Lookup Error Output]"
-              endId="Package\Load FactCurrency\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]"
+              endId="Package\Load FactCurrency\Add Lookup DestinationCurrencyKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup Error Output"
-              startId="Package\Load FactCurrency\Lookup Date Key.Outputs[Lookup Error Output]" />
+              startId="Package\Load FactCurrency\Lookup DestinationCurrencyKey.Outputs[Lookup Error Output]" />
             <path
               refId="Package\Load FactCurrency.Paths[Lookup Match Output]"
               endId="Package\Load FactCurrency\Fact Equal?.Inputs[Lookup Input]"
@@ -4028,7 +4029,7 @@ WHERE [DateKey] = ?
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Error Output2]"
+          Id="Package\Load FactCurrency.Paths[Lookup Error Output]"
           TopLeft="392.285714635435,482.541176154209">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -4100,7 +4101,7 @@ WHERE [DateKey] = ?
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactCurrency.Paths[Lookup Error Output]"
+          Id="Package\Load FactCurrency.Paths[Lookup Error Output2]"
           TopLeft="349.828571836073,312.917646802771">
           <EdgeLayout.Curve>
             <mssgle:Curve

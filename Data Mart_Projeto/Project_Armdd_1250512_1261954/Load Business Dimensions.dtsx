@@ -12,8 +12,8 @@
   DTS:ObjectName="Load Business Dimensions"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="44"
-  DTS:VersionGUID="{1860EE87-7F62-4ACA-86E0-5A6BA634A968}">
+  DTS:VersionBuild="47"
+  DTS:VersionGUID="{AB9869A9-007F-47C3-9524-A07AD8C61C79}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -32,7 +32,7 @@
           DTS:ColumnNamesInFirstDataRow="True"
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
-          DTS:CodePage="1252"
+          DTS:CodePage="65001"
           DTS:ConnectionString="C:\Users\fabio\Documents\isep\Engenharia de Dados\ARMDD\ARMDD_26-27_1250512_1261954\Data Mart_Projeto\Files\DimCurrency.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
@@ -42,7 +42,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Code"
-              DTS:DTSID="{861FB238-20E3-4334-8816-265847DCA330}"
+              DTS:DTSID="{8087365B-4B04-4E1F-AABC-88289F893067}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -51,7 +51,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Name"
-              DTS:DTSID="{59A1B412-A7E4-4250-9D1C-A02D3B546214}"
+              DTS:DTSID="{7855CC5C-12F1-4398-8A68-548ECA44CB6E}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -60,7 +60,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Symbol"
-              DTS:DTSID="{088E75E5-D919-4A6D-921A-DEDBB712CF9E}"
+              DTS:DTSID="{60F26409-5CA2-4004-A19C-0D41FAC58110}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -82,6 +82,7 @@
     <DTS:Executable
       DTS:refId="Package\Is DimCurrency Empty?"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{F49D3678-8B90-46BF-A0EA-672D8F915257}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -305,6 +306,7 @@
     <DTS:Executable
       DTS:refId="Package\Load DimCurrency"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{7E3F5472-1011-4606-8FF3-40011239C354}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -616,6 +618,7 @@
     <DTS:Executable
       DTS:refId="Package\Load DimCustomer"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{E83FC968-F1EE-4952-A584-C46A64EB40E2}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -3491,6 +3494,7 @@ CROSS APPLY (VALUES (CHARINDEX(' ', p.FullZipCode))) AS s(SpacePosition);</prope
     <DTS:Executable
       DTS:refId="Package\Load DimEmployee"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{FBB80D96-274A-4616-B316-8CD2580FE721}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -5115,6 +5119,7 @@ LEFT JOIN dbo.employees AS m
     <DTS:Executable
       DTS:refId="Package\Load DimProduct"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{004D4345-756E-4ED6-87E7-FED932AAD35C}"
       DTS:ExecutableType="Microsoft.Pipeline"

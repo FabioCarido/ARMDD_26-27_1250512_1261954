@@ -12,8 +12,8 @@
   DTS:ObjectName="Load Staging Area"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="188"
-  DTS:VersionGUID="{0848C14F-E50B-4E15-982A-8721789CCE28}">
+  DTS:VersionBuild="190"
+  DTS:VersionGUID="{18C15DD2-E053-4787-81BE-987F9F094EBE}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -21,6 +21,7 @@
     <DTS:Executable
       DTS:refId="Package\SA Extraction"
       DTS:CreationName="STOCK:SEQUENCE"
+      DTS:DelayValidation="True"
       DTS:Description="Sequence Container"
       DTS:DTSID="{81CBB299-E708-4928-9DD3-8F1486ADE8AE}"
       DTS:ExecutableType="STOCK:SEQUENCE"
@@ -5920,6 +5921,7 @@ FROM dbo.zones;</property>
     <DTS:Executable
       DTS:refId="Package\SA Preparation"
       DTS:CreationName="STOCK:SEQUENCE"
+      DTS:DelayValidation="True"
       DTS:Description="Sequence Container"
       DTS:DTSID="{6047F0E6-37EB-48B8-B996-95E3B0B7CAE0}"
       DTS:ExecutableType="STOCK:SEQUENCE"
@@ -5930,6 +5932,7 @@ FROM dbo.zones;</property>
         <DTS:Executable
           DTS:refId="Package\SA Preparation\Prepapre Customers"
           DTS:CreationName="STOCK:SEQUENCE"
+          DTS:DelayValidation="True"
           DTS:Description="Sequence Container"
           DTS:DTSID="{FDA26A47-AC9D-4DCD-817D-301B4282C3B2}"
           DTS:ExecutableType="STOCK:SEQUENCE"
@@ -5946,7 +5949,7 @@ FROM dbo.zones;</property>
               DTS:LocaleID="-1"
               DTS:ObjectName="Clean approximate customer results"
               DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-              DTS:ThreadHint="0">
+              DTS:ThreadHint="1">
               <DTS:Variables />
               <DTS:ObjectData>
                 <SQLTask:SqlTaskData
@@ -5963,7 +5966,7 @@ FROM dbo.zones;</property>
               DTS:LocaleID="-1"
               DTS:ObjectName="Clean customer dedup"
               DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-              DTS:ThreadHint="0">
+              DTS:ThreadHint="1">
               <DTS:Variables />
               <DTS:ObjectData>
                 <SQLTask:SqlTaskData
@@ -5980,7 +5983,7 @@ FROM dbo.zones;</property>
               DTS:LocaleID="-1"
               DTS:ObjectName="Clean customer DQP"
               DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-              DTS:ThreadHint="0">
+              DTS:ThreadHint="1">
               <DTS:Variables />
               <DTS:ObjectData>
                 <SQLTask:SqlTaskData
@@ -11454,7 +11457,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
               DTS:ExecutableType="Microsoft.ExecuteSQLTask"
               DTS:LocaleID="-1"
               DTS:ObjectName="Quarantine conflicting customer NIFs"
-              DTS:ThreadHint="0">
+              DTS:ThreadHint="1">
               <DTS:Variables />
               <DTS:ObjectData>
                 <SQLTask:SqlTaskData
@@ -11471,7 +11474,7 @@ WHERE NULLIF(LTRIM(RTRIM([name])), '') IS NOT NULL;</property>
               DTS:LocaleID="-1"
               DTS:ObjectName="Remove rejected customers"
               DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-              DTS:ThreadHint="0">
+              DTS:ThreadHint="1">
               <DTS:Variables />
               <DTS:ObjectData>
                 <SQLTask:SqlTaskData
@@ -13699,6 +13702,7 @@ AND NOT EXISTS
         <DTS:Executable
           DTS:refId="Package\SA Preparation\Prepare Employees"
           DTS:CreationName="STOCK:SEQUENCE"
+          DTS:DelayValidation="True"
           DTS:Description="Sequence Container"
           DTS:DTSID="{39819C96-6152-48B2-8002-464C3E5A869D}"
           DTS:ExecutableType="STOCK:SEQUENCE"
@@ -13709,13 +13713,14 @@ AND NOT EXISTS
             <DTS:Executable
               DTS:refId="Package\SA Preparation\Prepare Employees\Clean employees DQP"
               DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:DelayValidation="True"
               DTS:Description="Execute SQL Task"
               DTS:DTSID="{6128FAC7-8839-496A-AA4C-6C5E5E07046B}"
               DTS:ExecutableType="Microsoft.ExecuteSQLTask"
               DTS:LocaleID="-1"
               DTS:ObjectName="Clean employees DQP"
               DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-              DTS:ThreadHint="1">
+              DTS:ThreadHint="0">
               <DTS:Variables />
               <DTS:ObjectData>
                 <SQLTask:SqlTaskData
@@ -13726,13 +13731,14 @@ AND NOT EXISTS
             <DTS:Executable
               DTS:refId="Package\SA Preparation\Prepare Employees\Remove rejected employees"
               DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:DelayValidation="True"
               DTS:Description="Execute SQL Task"
               DTS:DTSID="{96C2B7BB-DA86-4E39-BA42-81E791D2E6A5}"
               DTS:ExecutableType="Microsoft.ExecuteSQLTask"
               DTS:LocaleID="-1"
               DTS:ObjectName="Remove rejected employees"
               DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-              DTS:ThreadHint="1">
+              DTS:ThreadHint="0">
               <DTS:Variables />
               <DTS:ObjectData>
                 <SQLTask:SqlTaskData
@@ -13743,6 +13749,7 @@ AND NOT EXISTS
             <DTS:Executable
               DTS:refId="Package\SA Preparation\Prepare Employees\Validate employees"
               DTS:CreationName="Microsoft.Pipeline"
+              DTS:DelayValidation="True"
               DTS:Description="Data Flow Task"
               DTS:DTSID="{867CC49E-A193-4885-B3B1-3CF9CD481BFD}"
               DTS:ExecutableType="Microsoft.Pipeline"
@@ -14586,6 +14593,7 @@ FROM dbo.employees;</property>
         <DTS:Executable
           DTS:refId="Package\SA Preparation\Prepare Products"
           DTS:CreationName="STOCK:SEQUENCE"
+          DTS:DelayValidation="True"
           DTS:Description="Sequence Container"
           DTS:DTSID="{3C25E8F5-40C7-4342-9E9F-A8EE3886A0B8}"
           DTS:ExecutableType="STOCK:SEQUENCE"
@@ -14602,7 +14610,7 @@ FROM dbo.employees;</property>
               DTS:LocaleID="-1"
               DTS:ObjectName="Clean products DQP"
               DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-              DTS:ThreadHint="0">
+              DTS:ThreadHint="1">
               <DTS:Variables />
               <DTS:ObjectData>
                 <SQLTask:SqlTaskData
@@ -14619,7 +14627,7 @@ FROM dbo.employees;</property>
               DTS:LocaleID="-1"
               DTS:ObjectName="Remove rejected products"
               DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-              DTS:ThreadHint="0">
+              DTS:ThreadHint="1">
               <DTS:Variables />
               <DTS:ObjectData>
                 <SQLTask:SqlTaskData
@@ -18420,9 +18428,9 @@ where [refTable].[ZoneCode] = ?</property>
                       startId="Package\SA Preparation\Prepare Products\Validate products\Validate product fields.Outputs[Invalid reference]" />
                     <path
                       refId="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup Match Output2]"
-                      endId="Package\SA Preparation\Prepare Products\Validate products\Lookup product category.Inputs[Lookup Input]"
+                      endId="Package\SA Preparation\Prepare Products\Validate products\Lookup supplier zone.Inputs[Lookup Input]"
                       name="Lookup Match Output"
-                      startId="Package\SA Preparation\Prepare Products\Validate products\Lookup product family.Outputs[Lookup Match Output]" />
+                      startId="Package\SA Preparation\Prepare Products\Validate products\Lookup product supplier.Outputs[Lookup Match Output]" />
                     <path
                       refId="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup Match Output1]"
                       endId="Package\SA Preparation\Prepare Products\Validate products\Lookup product supplier.Inputs[Lookup Input]"
@@ -18430,9 +18438,9 @@ where [refTable].[ZoneCode] = ?</property>
                       startId="Package\SA Preparation\Prepare Products\Validate products\Lookup product category.Outputs[Lookup Match Output]" />
                     <path
                       refId="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup Match Output]"
-                      endId="Package\SA Preparation\Prepare Products\Validate products\Lookup supplier zone.Inputs[Lookup Input]"
+                      endId="Package\SA Preparation\Prepare Products\Validate products\Lookup product category.Inputs[Lookup Input]"
                       name="Lookup Match Output"
-                      startId="Package\SA Preparation\Prepare Products\Validate products\Lookup product supplier.Outputs[Lookup Match Output]" />
+                      startId="Package\SA Preparation\Prepare Products\Validate products\Lookup product family.Outputs[Lookup Match Output]" />
                     <path
                       refId="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup No Match Output]"
                       endId="Package\SA Preparation\Prepare Products\Validate products\Add invalid family DQP.Inputs[Derived Column Input]"
@@ -21172,9 +21180,7 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -21208,9 +21214,7 @@ where [refTable].[ZoneCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -21613,7 +21617,7 @@ where [refTable].[ZoneCode] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup Match Output2]"
+          Id="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup Match Output]"
           TopLeft="683.799991610646,311.599995976687">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -21685,7 +21689,7 @@ where [refTable].[ZoneCode] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup Match Output]"
+          Id="Package\SA Preparation\Prepare Products\Validate products.Paths[Lookup Match Output2]"
           TopLeft="912.066656906406,608.199991580844">
           <EdgeLayout.Curve>
             <mssgle:Curve

@@ -12,8 +12,8 @@
   DTS:ObjectName="main"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="7"
-  DTS:VersionGUID="{9826B3B8-0A71-4A7A-B2A1-40A4A4150E92}">
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{1D3C8852-670B-41D1-AAA4-4174E7FEEAFF}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -35,6 +35,7 @@
     <DTS:Executable
       DTS:refId="Package\Create DM Database and Tables"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{CDA8DB82-9B38-4D24-A4D9-D4A172526BF0}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -52,6 +53,7 @@
     <DTS:Executable
       DTS:refId="Package\Create SA Database and Tables"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{250CF43C-8262-412A-B450-D7D71365D5C7}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -69,6 +71,7 @@
     <DTS:Executable
       DTS:refId="Package\Load Business Dimensions"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{045BC0DB-4CDE-49F4-A870-ABBBBB409039}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -86,6 +89,7 @@
     <DTS:Executable
       DTS:refId="Package\Load Date Dimension"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{0A0A6DD2-EB8B-4B20-BBCF-050B67D96822}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -103,6 +107,7 @@
     <DTS:Executable
       DTS:refId="Package\Load Fact Currency"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{8C651381-5EF0-49B4-9272-199F06B1515C}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -120,6 +125,7 @@
     <DTS:Executable
       DTS:refId="Package\Load Fact Sales"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{FF486D03-DB08-4E8E-B5F5-89FDEE1ABFC9}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -137,6 +143,7 @@
     <DTS:Executable
       DTS:refId="Package\Load Validations"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{B8EA8C28-1FE0-4AB5-AC53-357F5F07EBA0}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -215,25 +222,21 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="226.4,41.6"
-          Id="Package\Create SA Database and Tables"
-          TopLeft="122.142857402867,59.6470587712465" />
-        <NodeLayout
           Size="229.6,41.6"
           Id="Package\Create DM Database and Tables"
           TopLeft="535.000001138874,55.8235293628332" />
         <NodeLayout
-          Size="179.2,41.6"
-          Id="Package\Load Date Dimension"
-          TopLeft="553.571429749837,196.52941159244" />
-        <NodeLayout
-          Size="155.2,41.6"
-          Id="Package\Load Validations"
-          TopLeft="150.714286035117,194.235293947392" />
+          Size="226.4,41.6"
+          Id="Package\Create SA Database and Tables"
+          TopLeft="122.142857402867,59.6470587712465" />
         <NodeLayout
           Size="202.4,41.6"
           Id="Package\Load Business Dimensions"
           TopLeft="330.71428641829,301.294117382963" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Load Date Dimension"
+          TopLeft="553.571429749837,196.52941159244" />
         <NodeLayout
           Size="168.8,41.6"
           Id="Package\Load Fact Currency"
@@ -242,6 +245,10 @@
           Size="152,41.6"
           Id="Package\Load Fact Sales"
           TopLeft="350.714286460864,500.741176165604" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\Load Validations"
+          TopLeft="150.714286035117,194.235293947392" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="231.828571718992,101.247058771246">

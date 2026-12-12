@@ -12,8 +12,8 @@
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="14"
-  DTS:VersionGUID="{471A51CF-7739-4647-BCC7-7B994261A644}">
+  DTS:VersionBuild="15"
+  DTS:VersionGUID="{6B506197-1B08-4FD3-9261-D17297095DED}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -45,6 +45,7 @@
     <DTS:Executable
       DTS:refId="Package\Create Staging Area Database"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{E346C31A-E051-4152-AF2D-1718CAA173A0}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -69,6 +70,7 @@
     <DTS:Executable
       DTS:refId="Package\Foreach SA Create Table Script"
       DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:DelayValidation="True"
       DTS:Description="Foreach Loop Container"
       DTS:DTSID="{52C25822-BB57-43D8-8279-7A394B8E4360}"
       DTS:ExecutableType="STOCK:FOREACHLOOP"
